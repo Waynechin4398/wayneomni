@@ -30,16 +30,43 @@ const {
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const socialImage = Astro.site ? new URL("/og.png", Astro.site) : "/og.png";
 const pageTitle = title.startsWith(site.brand) ? title : `${title} — ${site.brand}`;
+const siteUrl = Astro.site?.toString();
+const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
 const structuredData = {
   "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: site.legalName,
-  alternateName: site.brand,
-  url: Astro.site?.toString(),
-  logo: Astro.site ? new URL("/images/icon-512.png", Astro.site).toString() : "/images/icon-512.png",
-  description,
-  areaServed: ["Malaysia", "Singapore", "Southeast Asia"],
-  knowsAbout: ["AI marketing agents", "AI agent marketing", "Digital marketing", "Paid media", "Social media marketing", "AI video generation", "Email marketing", "Website development", "Landing pages", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)", "CRM and marketing automation"],
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": orgId,
+      name: site.brand,
+      legalName: site.legalName,
+      url: siteUrl,
+      logo: Astro.site ? new URL("/images/icon-512.png", Astro.site).toString() : "/images/icon-512.png",
+      image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
+      description,
+      email: site.contactEmail,
+      telephone: site.phoneE164,
+      sameAs: site.sameAs,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: site.phoneE164,
+        email: site.contactEmail,
+        areaServed: "MY",
+        availableLanguage: ["English", "Chinese", "Malay"],
+      },
+      areaServed: ["Malaysia", "Singapore", "Southeast Asia"],
+      knowsAbout: ["AI marketing agents", "AI agent marketing", "Digital marketing", "Paid media", "Social media marketing", "AI video generation", "Email marketing", "Website development", "Landing pages", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)", "CRM and marketing automation"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl ? `${siteUrl}#website` : "#website",
+      url: siteUrl,
+      name: site.brand,
+      inLanguage: "en",
+      publisher: { "@id": orgId },
+    },
+  ],
 };
 ---
 <!doctype html>

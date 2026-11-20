@@ -8,6 +8,12 @@
   "showWork": false,
   "location": "Malaysia-based · Working across markets",
   "contactEmail": "wayne@wayneomni.com",
+  "phone": "+60 11-2339 4398",
+  "phoneE164": "+601123394398",
+  "sameAs": [
+    "https://www.linkedin.com/company/wayneomni/"
+  ],
+  "linkedinUrl": "https://www.linkedin.com/company/wayneomni/",
   "whatsappUrl": "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20found%20Wayne%20Omni%20and%20would%20like%20to%20discuss%20a%20project.",
   "bookingUrl": "https://calendly.com/waynegtcfx/30min",
   "leadEndpoint": "/api/lead",
