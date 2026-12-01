@@ -274,5 +274,6 @@ If GMV Max looks strong but total profit has barely moved, Wayne Omni can separa
 - **Form:** [Open the guided Wayne Omni project brief form](/contact/#audit) and include the products, test dates and current ROI.
 - **Email:** [Email your GMV Max measurement question](mailto:wayne@wayneomni.com?subject=TikTok%20Shop%20GMV%20Max%20ROI%20audit).
 - **Discovery call:** [Schedule a 30-minute discovery call](https://calendly.com/waynegtcfx/30min) to review the attribution and test design.
+- **Service:** [See how Wayne Omni manages TikTok Ads](/services/tiktok-ads/).
 
 Bring one product's last eight weeks of orders, ad spend, prices, discounts and affiliate activity. That is usually enough to see whether the report is measuring growth—or merely relabelling it.

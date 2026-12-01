@@ -175,3 +175,4 @@ If the ad, page, form and follow-up are managed as separate tasks, start by mapp
 - [Message Wayne on WhatsApp](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20would%20like%20to%20audit%20our%20campaign%20system.).
 - [Review the paid-media service](/services/paid-media/).
 - [See how CRM and automation support follow-up](/services/crm-automation/).
+- [See Google Ads](/services/google-ads/), [Meta Ads](/services/meta-ads/) and [TikTok Ads](/services/tiktok-ads/) management, channel by channel.

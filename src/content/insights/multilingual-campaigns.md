@@ -179,5 +179,6 @@ Wayne Omni can connect multilingual campaign planning with the pages, tracking a
 
 - [Discuss a multilingual campaign](/contact/#audit).
 - [Explore paid-media services](/services/paid-media/).
+- [See Google Ads](/services/google-ads/), [Meta Ads](/services/meta-ads/) and [TikTok Ads](/services/tiktok-ads/) management, channel by channel.
 - [Review the landing-page handoff](/insights/landing-page-friction/).
 - [Message Wayne on WhatsApp](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20would%20like%20to%20plan%20a%20multilingual%20campaign.).
