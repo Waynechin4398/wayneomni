@@ -617,3 +617,15 @@ body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled
 .service-platforms a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--white); color: var(--ink); font: 500 .78rem/1 var(--mono); text-decoration: none; }
 .service-platforms a:hover, .service-platforms a:focus-visible { background: var(--lime); }
 .service-platforms a span { font-size: .9em; }
+
+/* Service pricing block (added Dec 2026) */
+.service-pricing { padding: clamp(5rem, 9vw, 8rem) var(--pad); border-top: 2px solid var(--ink); scroll-margin-top: 152px; }
+.service-pricing .service-section-heading { max-width: 760px; margin-bottom: 2.6rem; }
+.service-pricing .service-section-heading h2 { font-size: clamp(2.1rem, 3.3vw, 3.7rem); margin-top: 1.2rem; }
+.pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.pricing-card { border: 2px solid var(--ink); border-radius: 20px; padding: 1.4rem 1.4rem 1.2rem; background: var(--paper); }
+.pricing-card:first-child { background: var(--lime); }
+.pricing-label { display: block; font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; }
+.pricing-value { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.1; margin: .7rem 0 .6rem; }
+.pricing-card p { margin: 0; font-size: .9rem; line-height: 1.55; }
+.pricing-actions { margin-top: 2rem; }

@@ -19,11 +19,51 @@ const platformPages = allServices
   .filter((item) => item.data.parent === service.id)
   .sort((a, b) => a.data.order - b.data.order);
 const parentService = service.data.parent ? allServices.find((item) => item.id === service.data.parent) : undefined;
+const siteUrl = Astro.site?.toString();
+const pageUrl = Astro.site ? new URL(`/services/${service.id}/`, Astro.site).toString() : undefined;
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: service.data.seoTitle ?? service.data.title,
+      serviceType: service.data.title,
+      description: service.data.seoDescription ?? service.data.intro,
+      url: pageUrl,
+      areaServed: { "@type": "Country", name: "Malaysia" },
+      provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
+      ...(service.data.pricing?.offer && {
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "MYR",
+          price: service.data.pricing.offer.price,
+          description: service.data.pricing.offer.description,
+          priceSpecification: {
+            "@type": "UnitPriceSpecification",
+            priceCurrency: "MYR",
+            price: service.data.pricing.offer.price,
+            unitText: "MONTH",
+            valueAddedTaxIncluded: false,
+          },
+        },
+      }),
+    },
+    {
+      "@type": "FAQPage",
+      mainEntity: service.data.faqs.map((faq: { question: string; answer: string }) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
 const siblingPages = parentService
   ? allServices.filter((item) => item.data.parent === parentService.id && item.id !== service.id).sort((a, b) => a.data.order - b.data.order)
   : [];
 ---
 <BaseLayout title={service.data.seoTitle ?? service.data.title} description={service.data.seoDescription ?? service.data.intro}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
   <PageHero eyebrow={`${service.data.group} · ${service.data.number}`} title={service.data.title} intro={service.data.intro} />
 
   <nav class="service-subnav" aria-label={`${service.data.title} page sections`}>
@@ -31,6 +71,7 @@ const siblingPages = parentService
       <a href="#problems">The problem</a>
       <a href="#solutions">Solutions</a>
       {service.data.agent && <a href="#agent">The agent</a>}
+      {service.data.pricing && <a href="#pricing">Pricing</a>}
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -135,6 +176,29 @@ const siblingPages = parentService
     </div>
     <InteractiveExplorer id="service-process" label="Walk through the engagement" dark items={service.data.process.map((step: { title: string; description: string }) => ({ ...step, label: step.title, eyebrow: "How the work moves" }))} />
   </section>
+
+  {service.data.pricing && (
+    <section class="service-pricing" id="pricing" aria-labelledby="pricing-heading">
+      <div class="service-section-heading">
+        <span class="eyebrow">Pricing</span>
+        <h2 id="pricing-heading">{service.data.pricing.headline}</h2>
+        <p>{service.data.pricing.summary}</p>
+      </div>
+      <div class="pricing-grid">
+        {service.data.pricing.items.map((item: { label: string; value: string; note?: string }) => (
+          <article class="pricing-card" data-reveal="fade-up">
+            <span class="pricing-label">{item.label}</span>
+            <strong class="pricing-value">{item.value}</strong>
+            {item.note && <p>{item.note}</p>}
+          </article>
+        ))}
+      </div>
+      {service.data.pricing.footnote && <p class="service-scope-note">{service.data.pricing.footnote}</p>}
+      <div class="pricing-actions">
+        <a class="button primary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={`service_${service.id}_pricing`}>Get a free account check on WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  )}
 
   <section class="service-faq" id="faq" aria-labelledby="faq-heading">
     <div class="service-section-heading">

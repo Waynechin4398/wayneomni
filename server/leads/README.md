@@ -28,7 +28,7 @@ Secrets / variables:
 
 ## Schema
 
-`migrations/0001_leads.sql` (already applied to the remote database).
+`migrations/0001_leads.sql` (already applied to the remote database). `migrations/0002_lead_source.sql` adds `heard_from` and `first_touch`; until it is applied, the handler saves leads without them.
 
 ## Viewing leads
 

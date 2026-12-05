@@ -39,12 +39,13 @@ function shell({ preheader, body }) {
 </table></td></tr></table></body></html>`;
 }
 
-function detailRows(lead) {
+function detailRows(lead, { internal = false } = {}) {
   const rows = [
     ["Name", escapeHtml(lead.name)],
     ["Email", `<a href="mailto:${escapeHtml(lead.email)}" style="color:${INK}">${escapeHtml(lead.email)}</a>`],
     ["Company", escapeHtml(lead.company || "—")],
     ["Website", lead.website ? `<a href="${escapeHtml(lead.website)}" style="color:${INK}">${escapeHtml(lead.website)}</a>` : "—"],
+    ...(internal ? [["Found via", escapeHtml([lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—")]] : []),
   ];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:0 0 16px;">${rows
     .map(([k, v]) => `<tr><td style="padding:6px 0;color:${MUTED};width:96px;vertical-align:top;font-family:'Courier New',monospace;font-size:12px;text-transform:uppercase;">${k}</td><td style="padding:6px 0;vertical-align:top;">${v}</td></tr>`)
@@ -101,7 +102,7 @@ ${triage.questions.length ? `<p style="margin:10px 0 4px;font-size:14px;"><stron
     preheader: triage?.summary || `${lead.name} sent a project brief.`,
     body: `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'Courier New',monospace;color:${MUTED};">New project brief${isPreview ? " · preview site" : ""}</p>
 <h1 style="margin:0 0 18px;font-size:24px;line-height:1.15;">${escapeHtml(lead.name)}${lead.company ? ` <span style="color:${MUTED};font-weight:400">· ${escapeHtml(lead.company)}</span>` : ""}</h1>
-${detailRows(lead)}${aiHtml}${meta}`,
+${detailRows(lead, { internal: true })}${aiHtml}${meta}`,
   });
 
   const text = [
@@ -111,6 +112,7 @@ ${detailRows(lead)}${aiHtml}${meta}`,
     `Email: ${lead.email}`,
     `Company: ${lead.company || "—"}`,
     `Website: ${lead.website || "—"}`,
+    `Found via: ${[lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—"}`,
     "",
     lead.brief,
     aiText,

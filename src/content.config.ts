@@ -35,6 +35,20 @@ const services = defineCollection({
       daily: z.array(z.string()),
       approval: z.string(),
     }).optional(),
+    pricing: z.object({
+      headline: z.string(),
+      summary: z.string(),
+      items: z.array(z.object({
+        label: z.string(),
+        value: z.string(),
+        note: z.string().optional(),
+      })),
+      footnote: z.string().optional(),
+      offer: z.object({
+        price: z.string(),
+        description: z.string(),
+      }).optional(),
+    }).optional(),
     order: z.number(),
     parent: z.string().optional(),
     seoTitle: z.string().optional(),

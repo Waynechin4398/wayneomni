@@ -30,7 +30,7 @@ const DEFAULTS = {
   REPLY_TO: "wayne@wayneomni.com",
 };
 
-const LIMITS = { name: 120, email: 254, company: 160, website: 300, brief: 1600, page: 200 };
+const LIMITS = { name: 120, email: 254, company: 160, website: 300, brief: 1600, page: 200, heard: 60, firstTouch: 200 };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 const setting = (env, key) => (typeof env[key] === "string" && env[key].trim()) || DEFAULTS[key];
@@ -107,6 +107,8 @@ export function validateLead(body) {
     website: normaliseWebsite(clean(body.website, LIMITS.website)),
     brief: clean(body.brief, LIMITS.brief).replace(/\r\n/g, "\n").replace(/\n{4,}/g, "\n\n\n"),
     source_page: clean(body.page, LIMITS.page) || "/contact/",
+    heard_from: clean(body.heard, LIMITS.heard),
+    first_touch: clean(body.first_touch, LIMITS.firstTouch),
   };
   const consent = body.consent === true || body.consent === "on" || body.consent === "true" || body.consent === "yes";
   const errors = {};
@@ -256,17 +258,25 @@ export async function handleLeadRequest(request, env, waitUntil) {
     country: request.cf?.country || request.headers.get("cf-ipcountry") || null,
   };
 
+  const base = [
+    record.id, record.created_at, record.name, record.email, record.company || null, record.website || null,
+    record.brief, consent ? 1 : 0, `${host}${record.source_page}`.slice(0, 250), record.country, ipHash,
+    clean(request.headers.get("user-agent"), 300) || null,
+  ];
+  const baseSql = "INSERT INTO leads (id, created_at, name, email, company, website, brief, consent, source_page, country, ip_hash, user_agent";
+  const baseValues = "VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12";
+
   try {
-    await env.DB.prepare(
-      `INSERT INTO leads (id, created_at, name, email, company, website, brief, consent, source_page, country, ip_hash, user_agent)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)`,
-    )
-      .bind(
-        record.id, record.created_at, record.name, record.email, record.company || null, record.website || null,
-        record.brief, consent ? 1 : 0, `${host}${record.source_page}`.slice(0, 250), record.country, ipHash,
-        clean(request.headers.get("user-agent"), 300) || null,
-      )
-      .run();
+    try {
+      // Needs migration 0002_lead_source.sql (heard_from, first_touch).
+      await env.DB.prepare(`${baseSql}, heard_from, first_touch) ${baseValues}, ?13, ?14)`)
+        .bind(...base, record.heard_from || null, record.first_touch || null)
+        .run();
+    } catch (error) {
+      if (!/no column|has no column/i.test(String(error?.message || error))) throw error;
+      // Migration 0002 not applied yet: save without the source columns (the alert email still shows them).
+      await env.DB.prepare(`${baseSql}) ${baseValues})`).bind(...base).run();
+    }
   } catch (error) {
     console.error("lead insert failed", error);
     return reply(request, 500, { ok: false, error: "Couldn't save your brief just now. Please try again, or email or WhatsApp me." });
