@@ -24,7 +24,7 @@ interface Props {
 
 const {
   title = `${site.brand} — ${site.descriptor}`,
-  description = "Wayne Omni is an AI agent marketing team in Malaysia. AI agents run your ads, social content, video, email, websites and SEO, AEO and GEO every day, with a human strategist approving every move.",
+  description = "Google Ads, Meta and TikTok ads management and website development for Malaysian businesses. AI agents do the daily work and Wayne approves every change.",
   noindex = false,
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
@@ -56,7 +56,7 @@ const structuredData = {
         availableLanguage: ["English", "Chinese", "Malay"],
       },
       areaServed: ["Malaysia", "Singapore", "Southeast Asia"],
-      knowsAbout: ["AI marketing agents", "AI agent marketing", "Digital marketing", "Paid media", "Social media marketing", "AI video generation", "Email marketing", "Website development", "Landing pages", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)", "CRM and marketing automation"],
+      knowsAbout: ["Google Ads management", "Meta Ads management", "TikTok Ads management", "AI marketing agents", "AI agent marketing", "Digital marketing", "Paid media", "Social media marketing", "AI video generation", "Email marketing", "Website development", "Landing pages", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)", "CRM and marketing automation"],
     },
     {
       "@type": "WebSite",
@@ -110,6 +110,46 @@ const structuredData = {
       }
       if ('requestIdleCallback' in window) window.requestIdleCallback(loadWayneAnalytics, { timeout: 2500 });
       else window.addEventListener('load', function(){ setTimeout(loadWayneAnalytics, 1); }, { once: true });
+    </script>
+    <script is:inline>
+      // First-touch source: remembered for 90 days so WhatsApp messages and the brief form say where a lead came from.
+      (function(){
+        var KEY = 'wo_first_touch';
+        function detect(){
+          var q = new URLSearchParams(location.search);
+          if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || /cpc|ppc|paid/i.test(q.get('utm_medium') || '')) return (q.get('utm_source') || 'google') + ' ads';
+          if (q.get('utm_source')) return q.get('utm_source') + (q.get('utm_medium') ? ' / ' + q.get('utm_medium') : '');
+          if (q.get('fbclid')) return 'facebook';
+          var host = '';
+          try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+          if (!host || host.indexOf('wayneomni.com') > -1) return 'direct';
+          if (/chatgpt\.com|openai\.com/.test(host)) return 'chatgpt';
+          if (/perplexity/.test(host)) return 'perplexity';
+          if (/gemini\.google/.test(host)) return 'gemini';
+          if (/copilot|bing\./.test(host)) return 'bing';
+          if (/^google\.|\.google\./.test(host)) return 'google search';
+          if (/facebook|instagram|fb\.me/.test(host)) return 'facebook';
+          if (/linkedin|lnkd\.in/.test(host)) return 'linkedin';
+          return host;
+        }
+        var touch;
+        try { touch = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+        if (!touch || Date.now() - touch.t > 7776000000 || (touch.s === 'direct' && detect() !== 'direct')) {
+          touch = { s: detect(), p: location.pathname, t: Date.now() };
+          try { localStorage.setItem(KEY, JSON.stringify(touch)); } catch (e) {}
+        }
+        window.woFirstTouch = function(){ return touch.s + ' · ' + touch.p; };
+        document.addEventListener('click', function(event){
+          var link = event.target.closest && event.target.closest('a[href*="wa.me/"]');
+          if (!link) return;
+          try {
+            var url = new URL(link.href);
+            var text = url.searchParams.get('text') || 'Hi Wayne, I found Wayne Omni and would like to discuss my ads.';
+            if (text.indexOf('[ref:') === -1) url.searchParams.set('text', text + ' [ref: ' + touch.s + ' · ' + location.pathname + ']');
+            link.href = url.toString();
+          } catch (e) {}
+        }, true);
+      })();
     </script>
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   </head>

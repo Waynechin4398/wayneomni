@@ -32,6 +32,19 @@ import site from "../data/site.json";
           <input id="brief-site" name="website" type="text" autocomplete="url" inputmode="url" placeholder="example.com" maxlength="300" />
         </div>
         <div class="form-field form-field-wide">
+          <label for="brief-heard">How did you find Wayne Omni?</label>
+          <select id="brief-heard" name="heard">
+            <option value="">Choose one (optional)</option>
+            <option>Google search</option>
+            <option>Google ad</option>
+            <option>ChatGPT or another AI assistant</option>
+            <option>Facebook or Instagram</option>
+            <option>LinkedIn</option>
+            <option>BNI or a referral</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
           <label for="brief-details">What would you like to improve? <span aria-hidden="true">*</span></label>
           <p id="brief-details-hint">Include the current situation, the outcome you want and any useful timing or constraints.</p>
           <textarea id="brief-details" name="brief" rows="8" minlength="15" maxlength="1600" aria-describedby="brief-details-hint" required></textarea>
@@ -146,6 +159,8 @@ import site from "../data/site.json";
       const data: Record<string, string> = {};
       formData.forEach((value, key) => { data[key] = String(value).trim(); });
       data.page = window.location.pathname;
+      const firstTouch = (window as unknown as { woFirstTouch?: () => string }).woFirstTouch;
+      if (firstTouch) data.first_touch = firstTouch();
       if (w.turnstile && turnstileId !== undefined) data["cf-turnstile-response"] = w.turnstile.getResponse(turnstileId) ?? "";
 
       form.dataset.sending = "true";

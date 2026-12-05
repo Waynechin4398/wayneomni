@@ -1,10 +1,10 @@
 {
   "brand": "Wayne Omni",
-  "legalName": "Wayne Omnipotent",
-  "descriptor": "AI Agent Marketing Team, Malaysia",
+  "legalName": "Wayne Omnipotent Trading",
+  "descriptor": "Google Ads, Meta Ads & Websites, Malaysia",
   "tagline": "AI agents do the work. Wayne steers.",
   "heroTitle": "Growth, always on.",
-  "heroIntro": "Wayne Omni is a marketing team of AI agents, led by a human strategist. The agents plan, create, launch and optimise your ads, content, video, email, pages and search visibility every day. I’m Wayne: I set the strategy and approve every move before it reaches your customers.",
+  "heroIntro": "Wayne Omni manages Google Ads, Meta and TikTok ads and builds websites for businesses across Malaysia. AI agents do the daily work (search terms, budgets, reports, creative drafts), so you get more done for a smaller monthly fee. I'm Wayne: I set the strategy and approve every change before it goes live. Google Ads management starts from RM800 a month.",
   "showWork": false,
   "location": "Malaysia-based · Working across markets",
   "contactEmail": "wayne@wayneomni.com",
@@ -14,7 +14,7 @@
     "https://www.linkedin.com/company/wayneomni/"
   ],
   "linkedinUrl": "https://www.linkedin.com/company/wayneomni/",
-  "whatsappUrl": "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20found%20Wayne%20Omni%20and%20would%20like%20to%20discuss%20a%20project.",
+  "whatsappUrl": "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20found%20Wayne%20Omni%20and%20would%20like%20to%20discuss%20my%20ads.",
   "bookingUrl": "https://calendly.com/waynegtcfx/30min",
   "leadEndpoint": "/api/lead",
   "turnstileSiteKey": "",
