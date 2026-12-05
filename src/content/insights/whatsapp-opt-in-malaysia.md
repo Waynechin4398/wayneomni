@@ -195,7 +195,8 @@ If your ad, form, WhatsApp inbox and CRM tell different stories about permission
 
 - **Form:** [Complete the Wayne Omni growth audit](/contact/#audit) and describe where consent or follow-up is unclear.
 - **Email:** Send the current workflow to [wayne@wayneomni.com](mailto:wayne@wayneomni.com?subject=WhatsApp%20follow-up%20workflow).
-- **WhatsApp:** The site does not yet publish a verified WhatsApp destination. Use the form or email to request a WhatsApp reply.
-- **Discovery call:** The booking link is not yet configured. Request a discovery call through the form or email and suggest suitable times.
+- **WhatsApp:** [Message Wayne about your follow-up workflow](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%27d%20like%20help%20with%20our%20WhatsApp%20lead%20follow-up.).
+- **Discovery call:** [Schedule a 30-minute discovery call](https://calendly.com/waynegtcfx/30min).
+- **Service:** [See how CRM and automation handle follow-up](/services/crm-automation/).
 
 Wayne Omni can help map the journey, define the consent record, design stop conditions and connect the human handoff. Before launch, have qualified counsel review the final legal positions.

@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-links">
       <div><span>Explore</span><a href="/ai-agents">AI Agents</a><a href="/ai-visibility">AI Visibility</a><a href="/services">Services</a>{site.showWork && <a href="/work">Work</a>}<a href="/about">About</a><a href="/insights">Insights</a></div>
-      <div><span>Start</span><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a><a href="/contact">Contact Wayne</a><a href="/contact#schedule">Schedule a meeting</a><a href="/admin/">Content CMS</a></div>
+      <div><span>Start</span><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a><a href="/contact">Contact Wayne</a><a href="/contact#schedule">Schedule a meeting</a><a href={site.linkedinUrl} rel="noopener me" target="_blank" data-ga-event="social_click" data-ga-method="linkedin" data-ga-location="footer">LinkedIn</a><a href="/admin/">Content CMS</a></div>
       <div><span>Legal</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/pdpa">PDPA notice</a></div>
     </div>
   </div>

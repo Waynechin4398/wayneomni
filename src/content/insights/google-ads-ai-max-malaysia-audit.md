@@ -289,3 +289,6 @@ The useful response to an AI Max migration is not panic and it is not blind acce
 5. judge the result using qualified business outcomes.
 
 If you want a second pair of eyes, [request a growth audit](/contact/#audit). Wayne Omni can review the campaign settings, destination pages, tracking and lead-quality handoffs as one system.
+
+- [See how Wayne Omni manages Google Ads](/services/google-ads/).
+- [Message Wayne on WhatsApp](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%27d%20like%20a%20review%20of%20AI%20Max%20in%20our%20Google%20Ads%20account.).

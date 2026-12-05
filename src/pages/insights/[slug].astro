@@ -16,25 +16,32 @@ const categorySlug = insight.data.category
   .replace(/[^a-z0-9]+/g, "-")
   .replace(/(^-|-$)/g, "");
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+const siteUrl = Astro.site?.toString();
+const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
+const aboutUrl = Astro.site ? new URL("/about/", Astro.site).toString() : "/about/";
 const articleSchema = {
   "@context": "https://schema.org",
-  "@type": "Article",
+  "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
   headline: insight.data.title,
   description: insight.data.seoDescription ?? insight.data.excerpt,
+  articleSection: insight.data.category,
+  inLanguage: "en",
+  image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
   datePublished: insight.data.publishDate.toISOString(),
   dateModified: (insight.data.updatedDate ?? insight.data.publishDate).toISOString(),
-  mainEntityOfPage: canonicalUrl,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  isPartOf: { "@id": siteUrl ? `${siteUrl}#website` : "#website" },
   author: {
     "@type": "Person",
+    "@id": `${aboutUrl}#wayne`,
     name: insight.data.authorName,
-    url: Astro.site ? new URL("/about/", Astro.site).toString() : "/about/",
+    url: aboutUrl,
     jobTitle: insight.data.authorRole,
+    image: Astro.site ? new URL("/images/wayne-portrait.webp", Astro.site).toString() : "/images/wayne-portrait.webp",
+    worksFor: { "@id": orgId },
   },
-  publisher: {
-    "@type": "Organization",
-    name: "Wayne Omni",
-    url: Astro.site?.toString(),
-  },
+  publisher: { "@id": orgId },
 };
 ---
 <BaseLayout title={insight.data.seoTitle ?? insight.data.title} description={insight.data.seoDescription ?? insight.data.excerpt}>
