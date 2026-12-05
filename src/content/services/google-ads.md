@@ -60,6 +60,8 @@ faqs:
     answer: Use Google Ads when customers already search for what you sell, for example clinics, home services, legal or B2B services. Use Facebook and Instagram ads to create demand for something people are not searching for yet. Many businesses start with Google Search and add Meta later.
   - question: Should I use Search campaigns or Performance Max?
     answer: It depends on your tracking and what you sell. Search gives more control over which queries you pay for. Performance Max and AI Max can find more demand, but they need reliable conversion data and clear brand and location controls. I usually start with Search and add automation once the signal is clean.
+  - question: What results can a small Google Ads budget get in Malaysia?
+    answer: "One example: for KamiDental, a dental clinic, Wayne Omni's Google Search campaigns bring patient enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in ad spend. Cost per lead varies by industry, location and campaign type, so treat this as one real reference point, not a promise."
   - question: Can you guarantee first position or a cost per lead?
     answer: No. Google runs an auction that changes every day, and results depend on your offer, page and follow-up. I commit to transparent decisions, clean tracking and steady testing.
 pricing:

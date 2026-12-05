@@ -3,6 +3,7 @@ title: How much does Google Ads management cost in Malaysia?
 category: Google Ads
 excerpt: What Malaysian businesses actually pay for Google Ads, split into the management fee and the ad budget, with typical ranges, fee models and what should be included.
 publishDate: 2026-12-05
+updatedDate: 2026-12-05
 authorName: Wayne
 authorRole: Strategist and builder, Wayne Omni
 draft: false
@@ -98,6 +99,8 @@ Then ask each provider: "Who will actually work on my account each week, and wha
 Wayne Omni's [Google Ads management](/services/google-ads/) is a **fixed monthly fee from RM800**, not a percentage of spend. The ad budget, from RM1,000 a month, is paid directly to Google from your own account.
 
 The fee is lower than a typical agency because AI agents do the daily checks (search terms, budgets, tracking, report drafts), and I review and approve every change myself. The exact fee depends on how many campaigns, languages and locations you need, and whether tracking needs fixing first. You get it in writing before anything starts.
+
+**A real reference point:** for KamiDental, a dental clinic, the Google Search campaigns I manage bring patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in ad spend. Your cost per lead will depend on your industry, location and campaigns.
 
 ## Frequently asked questions
 
