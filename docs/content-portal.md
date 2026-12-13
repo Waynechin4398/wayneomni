@@ -3,6 +3,9 @@
 The content portal is Decap CMS at `/admin/`, logged in with GitHub. Every save becomes a
 commit or pull request in this repo, and Cloudflare Pages rebuilds the site after a merge.
 
+The portal is private: no page on the public site links to it, and `public/_headers` sends
+`X-Robots-Tag: noindex` for `/admin/*`. Bookmark `https://wayneomni.com/admin/` to open it.
+
 ## What you can edit
 
 | Section | What it controls | File |
