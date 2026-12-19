@@ -7,8 +7,8 @@ updatedDate: 2026-08-29
 authorName: Wayne
 authorRole: Strategist and builder, Wayne Omni
 draft: false
-seoTitle: TikTok GMV Max ROI Malaysia | Real Sales Lift
-seoDescription: "TikTok GMV Max ROI Malaysia explained: separate paid lift from organic and affiliate sales, run a holdout test and calculate incremental profit."
+seoTitle: "TikTok GMV Max ROI in Malaysia: Is the 7x Real?"
+seoDescription: "GMV Max counts organic and affiliate orders too, so its ROI can look far better than your bank balance. How Malaysian sellers test the real lift."
 ---
 
 A TikTok Shop campaign shows 7.0 ROI. Your bank account does not look seven times healthier. Both can be true.
