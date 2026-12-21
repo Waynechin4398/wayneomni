@@ -200,6 +200,15 @@ const siblingPages = parentService
     </section>
   )}
 
+  <aside class="service-lead-offer" aria-labelledby="lead-offer-heading">
+    <div>
+      <span>Or skip the channel decision</span>
+      <h2 id="lead-offer-heading">Want leads, not just {service.data.title.toLowerCase().includes("ads") || service.id === "paid-media" ? "ads management" : "a new page"}?</h2>
+      <p>Tell me how many leads you need each month. Lead packages start from RM2,500 a month with the ad spend, landing page and tracking included, and my AI agents move budget to whichever channel brings the cheapest real leads.</p>
+    </div>
+    <a class="button primary" href="/pricing/" data-ga-event="pricing_cta" data-ga-method="lead_packages" data-ga-location={`service_${service.id}_lead_offer`}>See lead packages <span aria-hidden="true">↗</span></a>
+  </aside>
+
   <section class="service-faq" id="faq" aria-labelledby="faq-heading">
     <div class="service-section-heading">
       <span class="eyebrow">Before we start</span>

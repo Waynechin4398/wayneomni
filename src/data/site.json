@@ -1,10 +1,10 @@
 {
   "brand": "Wayne Omni",
   "legalName": "Wayne Omnipotent Trading",
-  "descriptor": "Google Ads, Meta Ads & Websites, Malaysia",
-  "tagline": "AI agents do the work. Wayne steers.",
-  "heroTitle": "Growth, always on.",
-  "heroIntro": "Wayne Omni manages Google Ads, Meta and TikTok ads and builds websites for businesses across Malaysia. AI agents do the daily work (search terms, budgets, reports, creative drafts), so you get more done for a smaller monthly fee. I'm Wayne: I set the strategy and approve every change before it goes live. Google Ads management starts from RM800 a month.",
+  "descriptor": "Lead Generation, Malaysia",
+  "tagline": "AI agents count every lead. Wayne steers.",
+  "heroTitle": "Leads, counted.",
+  "heroIntro": "Wayne Omni is a lead generation company for Malaysian businesses. Tell me how many leads you need each month. I set the target, choose the channels and pay the ad spend from your monthly fee. My AI agents track the cost of every lead, every day, and move your budget to the campaigns that actually bring enquiries. I approve every change.",
   "showWork": false,
   "location": "Malaysia-based · Working across markets",
   "contactEmail": "wayne@wayneomni.com",
@@ -14,7 +14,7 @@
     "https://www.linkedin.com/company/wayneomni/"
   ],
   "linkedinUrl": "https://www.linkedin.com/company/wayneomni/",
-  "whatsappUrl": "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20found%20Wayne%20Omni%20and%20would%20like%20to%20discuss%20my%20ads.",
+  "whatsappUrl": "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20found%20Wayne%20Omni%20and%20would%20like%20to%20get%20more%20leads.",
   "bookingUrl": "https://calendly.com/waynegtcfx/30min",
   "leadEndpoint": "/api/lead",
   "turnstileSiteKey": "",

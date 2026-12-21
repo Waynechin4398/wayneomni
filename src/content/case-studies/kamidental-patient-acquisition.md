@@ -31,7 +31,7 @@ approvedMetrics:
     period: Reported ongoing campaign average
     evidence: User-provided 2026 professional resume
 resultContext: Result is drawn from the supplied professional project record. Cost per lead reflects the reported campaign average and is not a guarantee of future patient acquisition cost.
-draft: false
+draft: true
 ---
 
 The work links paid search with the clinic's owned web presence instead of treating the advertisement as a standalone result.

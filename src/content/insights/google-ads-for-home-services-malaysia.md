@@ -111,7 +111,7 @@ Then, at least monthly, compare conversions with the jobs your team actually did
 
 For one or two services in one region, about **RM1,000 to RM1,500 a month** in ad spend is a sensible starting point. Busy areas in the Klang Valley and peak seasons can cost more per click, so check Google Keyword Planner for your services and areas first. Our guide to [Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/) explains the management side.
 
-We don't have a home services client result to publish yet, so we won't quote a cost per lead for this industry. Our one published reference is a dental clinic that gets enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in Google Search spend. Home services work in a similar local, high-intent way, but your numbers will depend on your area, service and competition. Judge campaigns on **cost per paid job**, not just cost per call.
+We don't have a home services client result to publish yet, so we won't quote a cost per lead for this industry. Home services are local and high-intent, and your numbers will depend on your area, service and competition. Judge campaigns on **cost per paid job**, not just cost per call.
 
 ## Frequently asked questions
 

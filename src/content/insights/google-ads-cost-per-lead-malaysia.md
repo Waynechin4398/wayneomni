@@ -29,7 +29,6 @@ This guide shows how to calculate your own target CPL, what changes it, the benc
 - **Cost per lead = ad spend ÷ number of real enquiries.** A lead is a WhatsApp chat, call or form from a real potential customer, not a button click.
 - **A good CPL is one you can afford.** Work it out from your average customer value, profit margin and how many leads turn into customers.
 - **Malaysian clicks are usually cheaper than in the US**, so local CPLs are often lower than the US benchmarks you'll see online. Use those benchmarks only as a rough ceiling.
-- A real example: KamiDental, a dental clinic we manage, gets enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend.
 - **The cheapest lead isn't always the best.** Judge Google Ads by cost per customer, not cost per lead alone.
 
 ## How cost per lead is calculated
@@ -96,7 +95,7 @@ The average US click in that report costs **US$5.42**. Malaysian clicks are much
 | Dental and medical | 3 – 12 | 10% | 30 – 120 |
 | Property | 1.50 – 8 | 4% | 38 – 200 |
 
-This is a calculation, not a survey of Malaysian accounts. A well-run, tightly targeted campaign can do much better. KamiDental's RM7 to RM9 per lead is well below the implied dental range because the campaign targets specific treatments in a defined area, with clean tracking.
+This is a calculation, not a survey of Malaysian accounts. A tightly targeted campaign can do better, and a crowded local market can do worse. Treat the ranges as a starting estimate until your own account has a month of data.
 
 ## What pushes cost per lead up or down
 

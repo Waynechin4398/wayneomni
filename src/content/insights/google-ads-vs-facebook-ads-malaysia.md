@@ -73,7 +73,7 @@ A useful test: type your service and your city into Google. If you see several a
 
 Clicks on Facebook are usually cheaper, but cost per click is the wrong number to compare. Compare **cost per qualified enquiry**.
 
-- **Google Ads:** higher CPC, but more of those clicks are ready to buy. As one real reference point, a dental clinic Wayne Omni manages (KamiDental) gets patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend. Your number will depend on your industry and location.
+- **Google Ads:** higher CPC, but more of those clicks are ready to buy. Your cost per lead will depend on your industry and location.
 - **Facebook / Instagram:** reported Malaysian cost per lead ranges from about **RM12 to RM65**, depending on the industry ([Shinjiru](https://www.shinjiru.com.my/blog/facebook-ads-malaysia-vs-tiktok-ads-which-drives-more-leads-for-smes-in-2026/)). Instant-form leads are cheap but include more people who never reply.
 
 For budget, most service businesses should plan **RM1,000 to RM1,500 a month in ad spend** for either platform to collect enough data to learn from. For a full breakdown of fees and budgets, see [how much Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/).

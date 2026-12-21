@@ -27,7 +27,7 @@ This is one of the most common problems Malaysian business owners bring to me. T
 - [6. The offer isn't competitive](#6-the-offer-isnt-competitive)
 - [7. Enquiries come in but nobody follows up](#7-enquiries-come-in-but-nobody-follows-up)
 - [8. Invalid or low-quality clicks](#8-invalid-or-low-quality-clicks)
-- [A real reference point](#a-real-reference-point)
+- [Fix the basics first](#fix-the-basics-first)
 - [Frequently asked questions](#frequently-asked-questions)
 
 ## The short answer
@@ -128,9 +128,9 @@ Some clicks come from bots, accidental taps or competitors. Google says it filte
 
 **Fix:** Turn off Display Network in Search campaigns, review Search Partners, and add IP exclusions if you see repeat clicks from a known source. If you suspect a problem Google missed, use its click quality form. In my experience, though, invalid clicks are rarely the main cause. Causes 1 to 7 usually matter more.
 
-## A real reference point
+## Fix the basics first
 
-For context, one account we manage, a dental clinic, gets enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in Google Search spend. That came from fixing the basics above: tracking calls and WhatsApp, tight treatment-based campaigns, a defined area and weekly search-term cleanup. Your numbers will depend on your industry and area, but the process is the same.
+Most accounts that get clicks but no enquiries improve once the basics above are fixed: tracking calls and WhatsApp, tight treatment-based campaigns, a defined area and weekly search-term cleanup. Your numbers will depend on your industry and area, but the process is the same.
 
 ## Frequently asked questions
 

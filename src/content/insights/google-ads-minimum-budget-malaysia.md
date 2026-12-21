@@ -66,8 +66,6 @@ A worked example for a home-services business in Selangor:
 
 If your clicks cost RM6 instead, the same goal needs about RM2,400 a month. That is why a single "minimum" number can mislead.
 
-A real reference point: a dental clinic Wayne Omni manages (KamiDental) gets patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend. That works because the campaign is narrow: specific treatments, a defined area and clean tracking.
-
 ## Typical starting budgets by industry
 
 Typical cost-per-click ranges reported for Malaysia ([2Stallions](https://2stallions.com/my/blog/google-ads-costs-malaysia-guide/), [Hashmeta](https://hashmeta.com/my/google-ads-cost-malaysia)), and the starting budget they imply:

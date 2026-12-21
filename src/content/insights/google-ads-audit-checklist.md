@@ -133,8 +133,6 @@ Most audits turn up 10 to 20 issues. Fix them in this order:
 | 4 | Ads and landing pages | Improves conversion rate |
 | 5 | Bidding and budget changes | Works best once 1–4 are fixed |
 
-For reference, one account we manage, a dental clinic, gets enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in spend. That comes from the basics on this list done consistently: clean tracking, a defined area and weekly search-term cleanup.
-
 ## Frequently asked questions
 
 ### How often should I audit my Google Ads account?

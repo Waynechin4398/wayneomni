@@ -1,20 +1,28 @@
 {
   "agents": [
     {
+      "id": "reporting",
+      "name": "Measurement Agent",
+      "channel": "Spend · Leads · Lead quality",
+      "daily": "Reads spend and leads for every campaign each day, works out the cost per lead, checks lead quality against your feedback and proposes where the budget should move next.",
+      "approval": "Every budget move and the priorities for next week.",
+      "href": "/pricing/#measure-title"
+    },
+    {
       "id": "ads",
       "name": "Ads Agent",
       "channel": "Meta · Google · TikTok · LinkedIn",
-      "daily": "Reads spend, cost per lead and creative performance every day. Flags fatigue, drafts new angles and variants, and proposes where the budget should move next.",
+      "daily": "Runs the paid campaigns on Google, Meta, TikTok and LinkedIn. Watches cost per lead and creative fatigue, drafts new angles and moves spend toward the ads that bring real enquiries.",
       "approval": "Budget changes, new campaigns and every ad before it goes live.",
       "href": "/services/paid-media/"
     },
     {
-      "id": "social",
-      "name": "Social & Content Agent",
-      "channel": "Facebook · Instagram · TikTok · Redbook",
-      "daily": "Tracks trends and competitor content, drafts posts and captions in English, Chinese and Malay, and keeps the content calendar full.",
-      "approval": "Every post published under your brand name.",
-      "href": "/services/social-media/"
+      "id": "web",
+      "name": "Web & Landing Page Agent",
+      "channel": "Websites · Campaign pages",
+      "daily": "Builds the landing pages and lead forms, keeps the page matched to the ad that sent the visitor and removes the friction that stops enquiries.",
+      "approval": "Page launches, offers and pricing shown to customers.",
+      "href": "/services/landing-pages/"
     },
     {
       "id": "video",
@@ -25,57 +33,101 @@
       "href": "/ai-agents/#agent-video"
     },
     {
-      "id": "email",
-      "name": "Email Agent",
-      "channel": "Welcome · Nurture · Re-engagement",
-      "daily": "Segments the list, drafts sequences and follow-ups, tests subject lines and watches deliverability and unsubscribes.",
-      "approval": "Every send to your customer list.",
-      "href": "/services/email-marketing/"
+      "id": "social",
+      "name": "Content Agent",
+      "channel": "Facebook · Instagram · TikTok · Redbook",
+      "daily": "Turns your offer into posts, captions and lead magnets in English, Chinese and Malay, so warm audiences keep seeing a reason to enquire.",
+      "approval": "Every post published under your brand name.",
+      "href": "/ai-agents/#agent-social"
     },
     {
-      "id": "web",
-      "name": "Web & Landing Page Agent",
-      "channel": "Websites · Campaign pages",
-      "daily": "Builds and updates pages, keeps the page message matched to the ad that sent the visitor, and finds the friction that stops enquiries.",
-      "approval": "Page launches, offers and pricing shown to customers.",
-      "href": "/services/landing-pages/"
+      "id": "email",
+      "name": "Follow-up Agent",
+      "channel": "Email · WhatsApp · B2B outreach",
+      "daily": "Drafts follow-up for leads that went quiet and, for B2B, writes short outreach sequences to companies that fit your ideal customer.",
+      "approval": "Every message sent under your name or to your list.",
+      "href": "/ai-agents/#agent-email"
     },
     {
       "id": "search",
       "name": "Search Agent",
       "channel": "SEO · AEO · GEO",
-      "daily": "Monitors Google rankings and how ChatGPT, Gemini and AI Overviews answer your buyers’ questions, then drafts answer-first content, FAQs and schema to close the gaps.",
+      "daily": "Builds organic leads from Google and AI assistants: monitors rankings and how ChatGPT, Gemini and AI Overviews answer buyer questions, then drafts the content to close the gaps.",
       "approval": "Published content and every factual claim about your business.",
       "href": "/ai-visibility/"
-    },
-    {
-      "id": "reporting",
-      "name": "Reporting Agent",
-      "channel": "Ads · Site · CRM data",
-      "daily": "Pulls the numbers together each day, writes a plain-language weekly summary and points to the one constraint worth fixing next.",
-      "approval": "Recommendations and the priorities for the next round.",
-      "href": "/services/crm-automation/"
     }
   ],
   "loop": [
-    { "title": "Read the data", "copy": "The Reporting Agent pulls ad, site and lead data every day, not once a month." },
-    { "title": "Decide the next test", "copy": "Agents propose what to test, pause or scale, based on what the numbers actually show." },
-    { "title": "Create the assets", "copy": "Copy, images, short videos, emails and pages are drafted in hours instead of weeks." },
-    { "title": "Wayne reviews", "copy": "Brand, budget and compliance are checked by a human before anything reaches your customers.", "human": true },
-    { "title": "Launch and learn", "copy": "Approved work goes live, results flow back in, and the loop starts again tomorrow." }
+    {
+      "title": "Count every lead",
+      "copy": "The Measurement Agent pulls spend, leads and your lead feedback from every campaign, every day."
+    },
+    {
+      "title": "Compare cost per lead",
+      "copy": "Campaigns are ranked by what one real enquiry costs, not by clicks or likes."
+    },
+    {
+      "title": "Propose the budget move",
+      "copy": "Agents suggest where to add, hold or pause budget, and draft new ads and pages for the winners."
+    },
+    {
+      "title": "Wayne approves",
+      "copy": "Every budget move, ad and page is checked by a person before it goes live.",
+      "human": true
+    },
+    {
+      "title": "Move money, repeat",
+      "copy": "Budget shifts to the campaigns bringing leads. Tomorrow the numbers are counted again."
+    }
   ],
   "compare": [
-    { "label": "Time to launch", "old": "Weeks of briefs, drafts and revisions", "next": "Days, because agents draft while you sleep" },
-    { "label": "Creative testing", "old": "A few versions per month", "next": "A steady pipeline of new angles, formats and videos" },
-    { "label": "Optimisation", "old": "After the monthly report", "next": "Reviewed daily, adjusted as soon as the data is clear" },
-    { "label": "Channels", "old": "Separate teams, separate reports", "next": "One loop, one shared set of data" },
-    { "label": "AI search", "old": "Usually not covered", "next": "SEO, AEO and GEO are part of the system" },
-    { "label": "Who checks the work", "old": "Whoever is assigned that month", "next": "Wayne reviews before anything goes live" }
+    {
+      "label": "What you pay for",
+      "old": "A channel, an ad budget and hours of work",
+      "next": "A monthly lead target"
+    },
+    {
+      "label": "Ad budget",
+      "old": "Spent per channel as planned at the start",
+      "next": "Moved daily to the campaigns with the cheapest real leads"
+    },
+    {
+      "label": "Optimisation",
+      "old": "After the monthly report",
+      "next": "Cost per lead checked every day"
+    },
+    {
+      "label": "Channels",
+      "old": "Fixed in the proposal",
+      "next": "Chosen and changed by the data"
+    },
+    {
+      "label": "Reporting",
+      "old": "Clicks, impressions and reach",
+      "next": "Leads, cost per lead and lead quality"
+    },
+    {
+      "label": "Who checks the work",
+      "old": "Whoever is assigned that month",
+      "next": "Wayne approves every change"
+    }
   ],
   "guardrails": [
-    { "title": "A human approves what customers see", "copy": "Ads, posts, emails and pages are reviewed by Wayne before launch. Agents draft and recommend; they do not publish on their own." },
-    { "title": "Budgets have hard limits", "copy": "Spend caps and change limits are agreed with you first. No agent can raise a budget beyond them." },
-    { "title": "Your data stays yours", "copy": "Customer data is handled in line with Malaysia’s PDPA. You are told which tools process it, and ad accounts and assets remain in your name." },
-    { "title": "No inflated promises", "copy": "AI makes the work faster and the testing broader. It does not guarantee rankings, leads or sales, and I will not say it does." }
+    {
+      "title": "A human approves every change",
+      "copy": "Ads, pages, messages and budget moves are reviewed by Wayne before launch. Agents measure and recommend; they do not publish on their own."
+    },
+    {
+      "title": "Ad spend has a written cap",
+      "copy": "In a lead package the ad spend is included up to a cap in your agreement. No agent can spend beyond it, and you never get a surprise ad bill."
+    },
+    {
+      "title": "Your leads stay yours",
+      "copy": "Leads, customer data and landing page content belong to you and are handled in line with Malaysia’s PDPA. Single-channel clients keep their ad accounts in their own name."
+    },
+    {
+      "title": "A lead means a real lead",
+      "copy": "Leads are counted against a written definition. Invalid ones are replaced free. We commit to leads, not to your sales, and we will not pretend otherwise."
+    }
   ]
 }

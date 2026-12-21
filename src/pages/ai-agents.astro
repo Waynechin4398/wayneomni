@@ -10,36 +10,49 @@ import Guardrails from "../components/Guardrails.astro";
 import GrowthConsole from "../components/GrowthConsole.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import CtaBand from "../components/CtaBand.astro";
+import LeadLedger from "../components/LeadLedger.astro";
 
 const faqs = [
-  { question: "What is an AI agent marketing team?", answer: "It is a set of specialised AI agents, each responsible for one part of your marketing: ads, social content, video, email, web pages, search visibility and reporting. They work every day in one shared loop, reading the data, proposing the next test and drafting the assets. A human strategist, Wayne, sets the direction and approves the work before it goes live." },
-  { question: "Will AI run my ads or post content without a human checking?", answer: "No. Agents draft, analyse and recommend. Ads, posts, emails and pages are reviewed by Wayne before they reach your customers, and budget changes stay inside limits agreed with you in advance." },
-  { question: "How is this different from using ChatGPT myself?", answer: "A chat tool answers one question at a time and forgets your business afterwards. An agent team is set up around your offer, brand, accounts and data, runs a repeatable daily process across every channel, and is supervised by someone with hands-on campaign experience who is accountable for the outcome." },
-  { question: "Will the content sound like generic AI content?", answer: "It should not. The agents work from your brand voice, offer, customer language and past results, and every piece is edited and approved by a human. Content that sounds generic does not get published." },
-  { question: "Which languages can the agents work in?", answer: "English, Chinese and Bahasa Melayu, which covers most campaigns in Malaysia and Singapore. Multilingual campaigns are planned per audience, not translated word for word." },
-  { question: "What happens to my business and customer data?", answer: "Your ad accounts, website, domain and customer lists stay in your name. Customer data is handled in line with Malaysia’s Personal Data Protection Act (PDPA), and you are told which tools process it before work starts." },
-  { question: "Can you guarantee leads, rankings or sales?", answer: "No. Results depend on your market, offer, budget and follow-up. What an agent team changes is the speed of execution and the amount of testing, which gives a good strategy more chances to work. Any agency that guarantees results from AI is overselling." },
-  { question: "Do I need to replace my current team or agency?", answer: "Not necessarily. The agent team can run the whole loop, or take one part such as ad creative testing, content production or search visibility, and work alongside your existing people." },
-  { question: "How do we start?", answer: "Start with the free growth check or a 30-minute call. I look at where growth is stuck, recommend which agents should start first and agree the scope with you. Scope and fees are discussed after that conversation, once I understand what you need." },
+  { question: "How do AI agents improve lead generation?", answer: "They count. Every day the agents read spend, leads and lead quality for every campaign, work out what one real enquiry costs on each, and propose moving budget away from campaigns that don’t bring leads and toward the ones that do. A person, Wayne, approves each move before it happens." },
+  { question: "Will AI run my ads or spend money without a human checking?", answer: "No. Agents measure, draft and recommend. Budget moves, ads, pages and messages are reviewed by Wayne before they go live, and spend stays inside the cap written in your agreement." },
+  { question: "Which channels do the agents use?", answer: "Google Search, Meta (Facebook and Instagram), TikTok, LinkedIn, landing pages and email or WhatsApp follow-up. In a lead package the channel mix is not fixed: it follows the cost per lead the agents measure." },
+  { question: "How do you stop cheap but useless leads from winning?", answer: "Your team marks each lead in a shared sheet every week. The Measurement Agent uses that feedback, so a campaign is judged on the cost of a real, qualified enquiry, not just the cost of a form fill." },
+  { question: "What do I see each week?", answer: "A short lead report: leads delivered against target, cost per lead by campaign, what changed and why, and what the agents propose next." },
+  { question: "How is this different from using ChatGPT myself?", answer: "A chat tool answers one question at a time. The agents are connected to your campaigns and lead data, run the same checks every day, and are supervised by someone accountable for your monthly lead target." },
+  { question: "Which languages can the campaigns run in?", answer: "English, Chinese and Bahasa Melayu, which covers most audiences in Malaysia. Campaigns are planned per audience, not translated word for word." },
+  { question: "What happens to my leads and customer data?", answer: "They belong to you and are handled in line with Malaysia’s Personal Data Protection Act (PDPA). You are told which tools process them before work starts." },
+  { question: "How do we start?", answer: "Take the lead plan check or book a 30-minute call. Tell me how many leads you need and who your customer is. I check whether a package fits your market, then send the fee, target and ad-spend cap in writing." },
 ];
 ---
 <BaseLayout title={pages.aiAgents.title || undefined} description={pages.aiAgents.description || undefined}>
-  <PageHero dark eyebrow="AI agent marketing team · Malaysia" title="Your marketing team, always on." intro="Seven AI agents plan, create, launch and optimise your marketing every day. One human strategist sets the direction and signs off every move. That is the whole model." />
+  <PageHero dark eyebrow="How it works · AI-measured lead generation" title="Every lead counted. Every ringgit placed." intro="My own AI agents track the cost of every lead on every campaign, every day. Money moves to the campaigns that bring real enquiries and away from the ones that don’t. I approve every move. That is the whole model." />
 
   <section class="loop-section section" id="the-loop">
-    <SectionIntro number="01" eyebrow="The agent loop" title="How one day of work runs." copy="An agent loop is a simple idea: read the data, decide the next test, create the assets, get a human review, launch, then repeat. The difference is that it happens daily rather than monthly." />
+    <SectionIntro number="01" eyebrow="The daily loop" title="How one day of work runs." copy="Count the leads, compare the cost per lead, propose the budget move, get a human review, move the money, repeat. Most agencies do this once a month. The agents do it every day." />
     <AgentLoop />
   </section>
 
-  <AgentTeam title="Seven agents. One human in charge." />
+  <section class="pricing-measure section dark-section" aria-labelledby="ledger-title">
+    <div class="pricing-measure-grid">
+      <div class="measure-copy">
+        <span class="eyebrow light">What the numbers look like</span>
+        <h2 id="ledger-title">One table decides where the money goes.</h2>
+        <p>Every week you see the same view the agents work from: spend, leads and cost per lead for each campaign, and the next move. Campaigns are judged on real enquiries, not clicks.</p>
+        <a class="button primary" href="/pricing/">See lead packages <span aria-hidden="true">↗</span></a>
+      </div>
+      <LeadLedger dark />
+    </div>
+  </section>
+
+  <AgentTeam title="Seven agents. One lead target." copy="Each agent owns one part of the work that brings you leads. Every card shows what it does daily, and what still needs Wayne’s approval." />
 
   <section class="console-feature section dark-section">
     <SectionIntro number="02" eyebrow="A day in the loop" title="What the agents hand me each morning." copy="Tap an agent to see the kind of task it completes in a normal day. Every item arrives as a draft or a recommendation, waiting for review." light />
     <div class="console-feature-grid">
       <div class="console-manifesto">
         <span>WAYNE OMNI / AGENT TEAM</span>
-        <p>Agents are fast and tireless. They are not accountable. That is why the strategy and the sign-off stay with a person.</p>
-        <a href="/contact">Talk to Wayne ↗</a>
+        <p>Agents are fast and tireless. They are not accountable. That is why the lead target and the sign-off stay with a person.</p>
+        <a href="/contact">Get my lead plan ↗</a>
       </div>
       <div>
         <GrowthConsole />
@@ -51,12 +64,12 @@ const faqs = [
   <CompareTable />
 
   <section class="dogfood section" aria-labelledby="dogfood-title">
-    <SectionIntro number="03" eyebrow="Built with our own agents" title="We use it before we sell it." copy="The same approach already runs parts of Wayne Omni’s own marketing. These are things built and operating today." />
+    <SectionIntro number="03" eyebrow="Built with our own agents" title="We use it before we sell it." copy="The same agents already run parts of Wayne Omni’s own lead generation. These are things built and operating today." />
     <div class="dogfood-grid">
       <article data-reveal="fade-up">
-        <strong>100+</strong>
-        <h3>Preview websites generated</h3>
-        <p>More than 100 tailored preview websites for local businesses were generated and deployed from one site engine, each with its own content and design direction.</p>
+        <strong>Daily</strong>
+        <h3>Articles written and published</h3>
+        <p>A new guide on cost per lead and paid ads goes live on this site every day, researched and drafted by agents and quality-checked before it is published.</p>
       </article>
       <article data-reveal="fade-up" data-reveal-delay="60">
         <strong>24/7</strong>
@@ -65,15 +78,15 @@ const faqs = [
       </article>
       <article data-reveal="fade-up" data-reveal-delay="120">
         <strong>3</strong>
-        <h3>Working languages</h3>
-        <p>Campaign content is drafted in English, 中文 and Bahasa Melayu, so one loop can serve the audiences most Malaysian businesses actually have.</p>
+        <h3>Campaign languages</h3>
+        <p>Ads and pages are drafted in English, 中文 and Bahasa Melayu, so one loop can reach the audiences most Malaysian businesses actually have.</p>
       </article>
     </div>
   </section>
 
   <Guardrails />
 
-  <FaqBlock faqs={faqs} eyebrow="AI agent marketing, explained" title="Questions worth asking first." />
+  <FaqBlock faqs={faqs} eyebrow="AI lead generation, explained" title="Questions worth asking first." />
 
-  <CtaBand growthCheck eyebrow="Free growth check" title="See where your agent team would start." copy="Answer three quick questions. I’ll show you which part of the loop is likely to move first." />
+  <CtaBand growthCheck eyebrow="Lead plan check" title="How many leads do you need?" copy="Answer three quick questions and see which package fits." />
 </BaseLayout>

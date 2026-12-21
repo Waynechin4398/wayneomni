@@ -104,7 +104,7 @@ Rules change, and this is not legal advice. Confirm current requirements with BO
 
 For one area or one project, about **RM1,000 to RM1,500 a month** in ad spend is a reasonable starting point. Busy areas in the Klang Valley and popular new launches can cost more per click, so check Google Keyword Planner for your areas before you set a budget. Our guide to [how much Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/) explains the management side.
 
-We don't have a property client result to publish yet, so we won't quote a property cost per lead. Our one published reference is from a different industry: a dental clinic getting patient enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month. Property leads behave differently because the decision is bigger and slower, so judge campaigns on **cost per viewing** and **cost per deal**, not just cost per enquiry.
+We don't have a property client result to publish yet, so we won't quote a property cost per lead. Property leads behave differently because the decision is bigger and slower, so judge campaigns on **cost per viewing** and **cost per deal**, not just cost per enquiry.
 
 Give a new campaign the first few weeks to collect search terms and conversion data before making big changes.
 

@@ -2,7 +2,8 @@
 import site from "../data/site.json";
 import Wordmark from "./Wordmark.astro";
 const nav = [
-  { href: "/ai-agents", label: "AI Agents" },
+  { href: "/ai-agents", label: "How it works" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/services", label: "Services" },
   ...(site.showWork ? [{ href: "/work", label: "Work" }] : []),
   { href: "/about", label: "About" },
@@ -10,7 +11,7 @@ const nav = [
 ];
 const pathname = Astro.url.pathname;
 const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-const menuItems = [...nav, { href: "/contact", label: "Start a project" }];
+const menuItems = [...nav, { href: "/contact", label: "Get my lead plan" }];
 ---
 <header class="site-header" transition:persist="site-header">
   <a class="brand" href="/" aria-label="Wayne Omni home">
@@ -18,7 +19,7 @@ const menuItems = [...nav, { href: "/contact", label: "Start a project" }];
   </a>
   <nav class="desktop-nav" aria-label="Main navigation">
     {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>)}
-    <a class="nav-cta" href="/contact"><i class="nav-cta-target" aria-hidden="true"></i>Start a project</a>
+    <a class="nav-cta" href="/contact"><i class="nav-cta-target" aria-hidden="true"></i>Get my lead plan</a>
   </nav>
   <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert>
@@ -44,10 +45,10 @@ const menuItems = [...nav, { href: "/contact", label: "Start a project" }];
           <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="menu">Calendly</a>
         </div>
       </div>
-      <div class="motion-marquee menu-marquee" aria-label="AI agents, human strategy, always on">
+      <div class="motion-marquee menu-marquee" aria-label="Leads counted, budget moved, human approved">
         <div class="motion-marquee-track">
-          <span>AI AGENTS ◎ HUMAN STRATEGY ◎ ALWAYS ON ◎</span>
-          <span aria-hidden="true">AI AGENTS ◎ HUMAN STRATEGY ◎ ALWAYS ON ◎</span>
+          <span>LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎</span>
+          <span aria-hidden="true">LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎</span>
         </div>
       </div>
     </div>

@@ -5,12 +5,12 @@ import PageHero from "../components/PageHero.astro";
 import site from "../data/site.json";
 ---
 <BaseLayout title={pages.contact.title || undefined} description={pages.contact.description || undefined}>
-  <PageHero dark eyebrow="Start a conversation" title="Hello! Let’s talk growth." intro="Book a focused 30-minute meeting or message Wayne directly on WhatsApp." />
+  <PageHero dark eyebrow="Get my lead plan" title="How many leads do you need?" intro="Tell me your monthly lead target and who your customer is. I’ll reply with the package that fits, the price and how the first month runs. Or book a 30-minute call, or message me on WhatsApp." />
   <section class="brief-section" id="audit" aria-labelledby="brief-title">
     <div class="brief-intro">
-      <span class="eyebrow">Guided project brief</span>
-      <h2 id="brief-title">Give the first conversation useful context.</h2>
-      <p>Share the business, website and growth problem you want to solve. It comes straight to me—no email app needed—and I reply personally within one business day.</p>
+      <span class="eyebrow">Lead plan request</span>
+      <h2 id="brief-title">Your target, your customer, your area.</h2>
+      <p>Four quick details are enough for me to check whether a lead package fits your market. It comes straight to me, and I reply personally within one business day with a plan and a price.</p>
       <p>You’ll get a copy of your brief in your inbox, so you have a record of what you sent.</p>
     </div>
     <div class="brief-shell">
@@ -31,6 +31,45 @@ import site from "../data/site.json";
           <label for="brief-site">Website</label>
           <input id="brief-site" name="website" type="text" autocomplete="url" inputmode="url" placeholder="example.com" maxlength="300" />
         </div>
+        <input type="hidden" name="package" value="" data-package-input />
+        <div class="form-field">
+          <label for="brief-audience">Who do you sell to?</label>
+          <select id="brief-audience" name="audience">
+            <option value="">Choose one</option>
+            <option value="B2C">Consumers (B2C)</option>
+            <option value="B2B">Businesses (B2B)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="brief-leads">Leads you need each month</label>
+          <select id="brief-leads" name="leads_needed">
+            <option value="">Choose one</option>
+            <option>Up to 20</option>
+            <option>About 20 to 60</option>
+            <option>About 60 to 120</option>
+            <option>More than 120</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="brief-industry">Industry</label>
+          <input id="brief-industry" name="industry" type="text" maxlength="80" placeholder="e.g. dental clinic, renovation, B2B software" />
+        </div>
+        <div class="form-field">
+          <label for="brief-area">Area you serve</label>
+          <input id="brief-area" name="area" type="text" maxlength="80" placeholder="e.g. Klang Valley, Penang, all Malaysia" />
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="brief-spend">Current monthly ad spend</label>
+          <select id="brief-spend" name="ad_spend">
+            <option value="">Choose one (optional)</option>
+            <option>Not running ads yet</option>
+            <option>Under RM1,000</option>
+            <option>RM1,000 to RM3,000</option>
+            <option>RM3,000 to RM10,000</option>
+            <option>More than RM10,000</option>
+          </select>
+        </div>
         <div class="form-field form-field-wide">
           <label for="brief-heard">How did you find Wayne Omni?</label>
           <select id="brief-heard" name="heard">
@@ -45,8 +84,8 @@ import site from "../data/site.json";
           </select>
         </div>
         <div class="form-field form-field-wide">
-          <label for="brief-details">What would you like to improve? <span aria-hidden="true">*</span></label>
-          <p id="brief-details-hint">Include the current situation, the outcome you want and any useful timing or constraints.</p>
+          <label for="brief-details">Anything else I should know? <span aria-hidden="true">*</span></label>
+          <p id="brief-details-hint">What you sell, your average customer value, what you have tried before and when you want to start.</p>
           <textarea id="brief-details" name="brief" rows="8" minlength="15" maxlength="1600" aria-describedby="brief-details-hint" required></textarea>
         </div>
         <div class="form-hp" aria-hidden="true">
@@ -59,16 +98,16 @@ import site from "../data/site.json";
         </label>
         {site.turnstileSiteKey && <div class="form-turnstile form-field-wide" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
         <div class="form-actions form-field-wide">
-          <button class="button primary" type="submit">Send my brief <span aria-hidden="true">↗</span></button>
+          <button class="button primary" type="submit">Get my lead plan <span aria-hidden="true">↗</span></button>
           <p class="form-note">Required fields are marked *. Your details are only used to reply to you.</p>
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </div>
       </form>
       <div class="brief-success" data-brief-success hidden tabindex="-1" aria-labelledby="brief-success-title">
         <span class="brief-success-mark" aria-hidden="true">✓</span>
-        <span class="eyebrow">Brief received</span>
+        <span class="eyebrow">Request received</span>
         <h3 id="brief-success-title">Thanks<span data-success-name></span>. It’s on my desk.</h3>
-        <p data-success-copy>I’ll read it properly and reply personally within one business day.</p>
+        <p data-success-copy>I’ll check your market and reply personally within one business day with a plan and a price.</p>
         <div class="button-row">
           <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="brief_success">Book a 30-min call now <span aria-hidden="true">↗</span></a>
           <a class="button ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="brief_success">WhatsApp me <span aria-hidden="true">↗</span></a>
@@ -94,11 +133,11 @@ import site from "../data/site.json";
         <span>30 minutes</span>
       </div>
       <h2 id="schedule-title">Schedule a focused meeting.</h2>
-      <p>Choose an available time to discuss your priorities, current marketing setup and the clearest next step.</p>
+      <p>Choose a time to talk through your lead target, your market and which package fits.</p>
       <div class="schedule-details">
         <div><span>Format</span><strong>Online meeting</strong></div>
         <div><span>Duration</span><strong>30 minutes</strong></div>
-        <div><span>Useful for</span><strong>Project fit · Priorities · Next steps</strong></div>
+        <div><span>Useful for</span><strong>Lead target · Package fit · Next steps</strong></div>
       </div>
       <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="View available meeting times on Calendly (opens in a new tab)" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="contact_page">
         View available times <span aria-hidden="true">↗</span>
@@ -136,8 +175,9 @@ import site from "../data/site.json";
 
   const mailtoFallback = (form: HTMLFormElement, data: Record<string, string>) => {
     const to = form.dataset.contactEmail ?? "";
-    const subject = data.company ? `Project brief from ${data.name} — ${data.company}` : `Project brief from ${data.name}`;
-    const body = [`Name: ${data.name}`, `Email: ${data.email}`, `Company: ${data.company || "Not provided"}`, `Website: ${data.website || "Not provided"}`, "", "Project brief:", data.brief].join("\n");
+    const subject = data.company ? `Lead plan request from ${data.name} — ${data.company}` : `Lead plan request from ${data.name}`;
+    const plan = [data.package && `Package: ${data.package}`, data.audience && `Sells to: ${data.audience}`, data.leads_needed && `Leads needed: ${data.leads_needed}`, data.industry && `Industry: ${data.industry}`, data.area && `Area: ${data.area}`, data.ad_spend && `Ad spend: ${data.ad_spend}`].filter(Boolean) as string[];
+    const body = [`Name: ${data.name}`, `Email: ${data.email}`, `Company: ${data.company || "Not provided"}`, `Website: ${data.website || "Not provided"}`, ...plan, "", "Details:", data.brief].join("\n");
     return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
@@ -147,6 +187,14 @@ import site from "../data/site.json";
     form.dataset.briefReady = "true";
     turnstileId = undefined;
     loadTurnstile();
+    const params = new URLSearchParams(window.location.search);
+    const requestedPackage = (params.get("package") ?? "").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
+    const packageInput = form.querySelector<HTMLInputElement>("[data-package-input]");
+    if (packageInput && requestedPackage) {
+      packageInput.value = requestedPackage;
+      const audience = form.querySelector<HTMLSelectElement>("#brief-audience");
+      if (audience && !audience.value) audience.value = requestedPackage.startsWith("b2b") ? "B2B" : "B2C";
+    }
 
     const status = form.querySelector<HTMLElement>("[data-form-status]");
     const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
@@ -188,7 +236,7 @@ import site from "../data/site.json";
           const nameSlot = success.querySelector<HTMLElement>("[data-success-name]");
           if (nameSlot) nameSlot.textContent = firstName ? `, ${firstName}` : "";
           const copy = success.querySelector<HTMLElement>("[data-success-copy]");
-          if (copy && result.copy) copy.textContent = `A copy is on its way to ${data.email}. I’ll read it properly and reply personally within one business day.`;
+          if (copy && result.copy) copy.textContent = `A copy is on its way to ${data.email}. I’ll check your market and reply personally within one business day with a plan and a price.`;
           form.hidden = true;
           success.hidden = false;
           success.focus({ preventScroll: true });
