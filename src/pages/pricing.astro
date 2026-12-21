@@ -1,0 +1,252 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import pages from "../data/pages.json";
+import pricing from "../data/pricing.json";
+import FaqBlock from "../components/FaqBlock.astro";
+import CtaBand from "../components/CtaBand.astro";
+import LeadLedger from "../components/LeadLedger.astro";
+
+const views = [
+  { id: "b2c", label: "B2C", hint: "Selling to consumers", intro: "For businesses that sell to the public. A lead is a real person in your area asking about your service." },
+  { id: "b2b", label: "B2B", hint: "Selling to companies", intro: "For businesses that sell to other companies. A qualified lead is a decision maker at a company that fits your ideal customer." },
+] as const;
+
+const faqs = [
+  { question: "How does Wayne Omni charge for lead generation?", answer: "You pay one monthly fee based on the number of leads you need. The fee already includes the ad spend (up to a cap written in your agreement), the landing page, tracking, daily optimisation and reporting. B2C packages start from RM2,500 a month for 50 leads. B2B starts from RM4,000 a month for 20 qualified leads." },
+  { question: "Why is the first month not a guaranteed number of leads?", answer: "Every market has a different cost per lead. The first month is a calibration month: campaigns run on more than one channel and the AI agents measure which ones bring real enquiries at what cost. From month two the lead target is committed." },
+  { question: "What if leads in my industry cost more than expected?", answer: "Ad spend has a cap in your agreement. If calibration shows your market costs more, we agree on either a lower monthly target at the same fee or a bigger package. You never get a surprise ad bill." },
+  { question: "What counts as a lead?", answer: "A B2C lead is a real, reachable person in your service area asking about a service you offer, not a repeat within 30 days and not spam. A B2B qualified lead also has to fit your agreed ideal customer, be a decision maker or influencer, and ask for a quote, proposal or call. Invalid leads reported within 7 days are replaced free." },
+  { question: "Which channels will you use?", answer: "Whatever brings qualified leads at the lowest cost for your business: Google Search, Meta, TikTok, LinkedIn, email outreach or a mix. The channel is not fixed in advance. The AI agents compare cost per lead every day and move budget to what works, and Wayne approves every change." },
+  { question: "How long is the contract?", answer: "Lead packages have a 3-month minimum: one calibration month plus two months on target. After that they run month to month. Single-channel ads management runs month to month from the start." },
+  { question: "I already have an ad account. Can you just manage it?", answer: "Yes. Single-channel management for Google Ads, Meta Ads or TikTok Ads starts from RM800 a month, with your ad budget (from RM1,000 a month) paid to the platform from your own account. You keep the account in your name." },
+  { question: "Can you guarantee sales?", answer: "No. Lead packages commit to a monthly number of leads that meet the written definition. What happens after a lead arrives, such as reply speed, quoting and closing, stays with your sales team." },
+];
+
+const offerSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Lead generation packages",
+  serviceType: "Lead generation",
+  description: pages.pricing.description,
+  areaServed: { "@type": "Country", name: "Malaysia" },
+  provider: { "@id": Astro.site ? `${Astro.site}#organization` : "#organization" },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Wayne Omni pricing",
+    itemListElement: [
+      ...pricing.packages.filter((p) => p.price > 0).map((p) => ({
+        "@type": "Offer",
+        name: `${p.name}: ${p.leadLabel}`,
+        description: `${p.bestFor} ${p.topUp}.`,
+        priceCurrency: "MYR",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "MYR", unitText: "MONTH", valueAddedTaxIncluded: false },
+      })),
+      {
+        "@type": "Offer",
+        name: "Google Ads management",
+        description: "Single-channel Google Ads management. Ad budget from RM1,000 a month, paid to Google by the client.",
+        priceCurrency: "MYR",
+        priceSpecification: { "@type": "UnitPriceSpecification", minPrice: 800, priceCurrency: "MYR", unitText: "MONTH", valueAddedTaxIncluded: false },
+      },
+    ],
+  },
+};
+---
+<BaseLayout title={pages.pricing.title || undefined} description={pages.pricing.description || undefined}>
+  <section class="page-hero dark pricing-hero" data-page-hero>
+    <span class="eyebrow light">Pricing · Lead generation · Malaysia</span>
+    <h1>Pay for leads, not for channels.</h1>
+    <p>Tell me how many leads you need each month. One fee covers the ad spend, the landing page, tracking and the daily work. I choose the channels, and my AI agents keep moving budget to the campaigns that bring real enquiries.</p>
+  </section>
+
+  <section class="pricing-plans" aria-labelledby="plans-title" data-pricing-views>
+    <div class="pricing-plans-head">
+      <div>
+        <span class="eyebrow">Lead packages</span>
+        <h2 id="plans-title">Choose how you sell.</h2>
+      </div>
+      <div class="view-switch" role="tablist" aria-label="Who do you sell to?">
+        {views.map((view, index) => (
+          <a
+            href={`/pricing/?view=${view.id}#plans`}
+            class="view-tab"
+            role="tab"
+            id={`tab-${view.id}`}
+            aria-controls={`view-${view.id}`}
+            aria-selected={index === 0 ? "true" : "false"}
+            data-view-tab={view.id}
+          >
+            <b>{view.label}</b><span>{view.hint}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+    <span id="plans" class="pricing-anchor" aria-hidden="true"></span>
+
+    {views.map((view) => (
+      <div class="pricing-view" id={`view-${view.id}`} role="tabpanel" aria-labelledby={`tab-${view.id}`} data-view-panel={view.id}>
+        <h3 class="pricing-view-title"><span>{view.label}</span> {view.hint}</h3>
+        <p class="pricing-view-intro">{view.intro}</p>
+        <div class="plan-grid">
+          {pricing.packages.filter((p) => p.audience === view.id).map((plan) => (
+            <article class:list={["plan-card", { "is-featured": plan.featured }]}>
+              {plan.featured && <span class="plan-flag">{view.id === "b2c" ? "Lowest cost per lead" : "Most chosen"}</span>}
+              <h4>{plan.name}</h4>
+              <p class="plan-leads">{plan.leadLabel}</p>
+              <p class="plan-price">
+                {plan.price > 0 ? (<><small>from</small> {plan.priceLabel}<small>/month</small></>) : plan.priceLabel}
+              </p>
+              <p class="plan-per">{plan.perLead} · all-in</p>
+              <p class="plan-best">{plan.bestFor}</p>
+              <ul class="plan-included">
+                {plan.price > 0 ? pricing.included.map((item) => <li>{item}</li>) : (
+                  <>
+                    <li>Everything in the B2B package</li>
+                    <li>LinkedIn and email outreach at higher volume</li>
+                    <li>Targets set per market or product line</li>
+                  </>
+                )}
+                <li class="plan-topup">{plan.topUp}</li>
+              </ul>
+              <a class:list={["button", plan.featured ? "primary" : "ghost"]} href={`/contact/?package=${plan.id}#audit`} data-ga-event="pricing_cta" data-ga-method={plan.id} data-ga-location="pricing_card">
+                Get my lead plan <span aria-hidden="true">↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="lead-definition" aria-labelledby={`def-${view.id}`}>
+          <h3 id={`def-${view.id}`}>What counts as a {view.id === "b2b" ? "qualified lead" : "lead"}</h3>
+          <ul>
+            {pricing.leadDefinition[view.id].map((item) => <li>{item}</li>)}
+          </ul>
+          <p><b>Replacement.</b> {pricing.leadDefinition.replacement}</p>
+        </div>
+      </div>
+    ))}
+    <p class="pricing-footnote">Prices are monthly in Malaysian ringgit and depend on your industry, area and lead target. You get the exact fee, lead target and ad-spend cap in writing before anything starts. {pricing.leadDefinition.yourPart}</p>
+  </section>
+
+  <section class="pricing-steps section dark-section" aria-labelledby="steps-title">
+    <div class="service-section-heading">
+      <span class="eyebrow light">How a lead package runs</span>
+      <h2 id="steps-title">Target first. Then the leads.</h2>
+    </div>
+    <ol class="pricing-step-list">
+      {pricing.steps.map((step, index) => (
+        <li data-reveal="fade-up" data-reveal-delay={index * 60}>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="pricing-measure section" aria-labelledby="measure-title">
+    <div class="pricing-measure-grid">
+      <div class="measure-copy">
+        <span class="eyebrow">Measured every day</span>
+        <h2 id="measure-title">Every ringgit is counted.</h2>
+        <p>My AI agents read the cost of every lead, on every campaign, every day. Campaigns that bring cheap, real enquiries get more budget. Campaigns that don’t are paused. I review and approve each change, and you see it in the weekly report.</p>
+        <a class="button ghost" href="/ai-agents/">See how it works <span aria-hidden="true">↗</span></a>
+      </div>
+      <LeadLedger />
+    </div>
+  </section>
+
+  <section class="pricing-rules section" aria-labelledby="rules-title">
+    <div class="service-section-heading">
+      <span class="eyebrow">The fine print, upfront</span>
+      <h2 id="rules-title">Clear terms before you pay.</h2>
+    </div>
+    <div class="pricing-grid">
+      {pricing.rules.map((rule) => (
+        <article class="pricing-card">
+          <span class="pricing-label">{rule.label}</span>
+          <strong class="pricing-value">{rule.value}</strong>
+          <p>{rule.note}</p>
+        </article>
+      ))}
+    </div>
+    <p class="service-scope-note">Full lead package terms are in the <a href="/terms/#lead-packages">Terms of Service</a>.</p>
+  </section>
+
+  <section class="single-channel section" id="single-channel" aria-labelledby="single-title">
+    <div class="service-section-heading">
+      <span class="eyebrow">Single-channel ads management</span>
+      <h2 id="single-title">Already have an ad account?</h2>
+      <p>If you want an expert to run one platform and you pay the ad budget yourself, choose single-channel management. Fixed monthly fee, month to month, and the ad account stays in your name.</p>
+    </div>
+    <div class="single-grid">
+      {pricing.singleChannel.map((item) => (
+        <a class="single-card" href={item.href}>
+          <span class="pricing-label">{item.name}</span>
+          <strong>{item.price}</strong>
+          <p>{item.budget}</p>
+          <i aria-hidden="true">↗</i>
+        </a>
+      ))}
+    </div>
+
+    <div class="compare-plans" role="table" aria-label="Lead package compared with single-channel management">
+      <div class="compare-plans-row is-head" role="row">
+        <span role="columnheader"><span class="sr-only">Question</span></span>
+        <span role="columnheader">Lead package</span>
+        <span role="columnheader">Single-channel</span>
+      </div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">You pay for</strong><span role="cell">A monthly lead target</span><span role="cell">Management of one platform</span></div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">Ad spend</strong><span role="cell">Included, with a cap</span><span role="cell">Paid by you to the platform</span></div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">Channels</strong><span role="cell">Chosen and changed by the data</span><span role="cell">The one you pick</span></div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">Commitment</strong><span role="cell">Lead target from month two</span><span role="cell">Transparent work, no lead number</span></div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">Term</strong><span role="cell">3-month minimum</span><span role="cell">Month to month</span></div>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} eyebrow="Pricing questions" title="Straight answers on price." />
+
+  <CtaBand growthCheck eyebrow="Lead plan check" title="How many leads do you need?" copy="Answer three quick questions and see which package fits. Or message me on WhatsApp and I’ll work it out with you." />
+</BaseLayout>
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(offerSchema)}></script>
+
+<script>
+  const initPricingViews = () => {
+    const root = document.querySelector<HTMLElement>("[data-pricing-views]");
+    if (!root || root.dataset.viewsReady === "true") return;
+    root.dataset.viewsReady = "true";
+    root.classList.add("is-enhanced");
+    const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-view-tab]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-view-panel]"));
+    const select = (id: string, updateUrl: boolean) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.viewTab === id;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+      panels.forEach((panel) => { panel.hidden = panel.dataset.viewPanel !== id; });
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("view", id);
+        url.hash = "";
+        history.replaceState(history.state, "", url);
+      }
+      const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+      analytics.gtag?.("event", "pricing_view", { pricing_view: id });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", (event) => { event.preventDefault(); select(tab.dataset.viewTab ?? "b2c", true); });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = tabs[(index + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        select(next.dataset.viewTab ?? "b2c", true);
+      });
+    });
+    const requested = new URLSearchParams(window.location.search).get("view");
+    select(requested === "b2b" ? "b2b" : "b2c", false);
+  };
+  document.addEventListener("astro:page-load", initPricingViews);
+  if (document.readyState !== "loading") initPricingViews();
+</script>

@@ -1,115 +1,142 @@
 ---
-import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import pages from "../data/pages.json";
-import GrowthConsole from "../components/GrowthConsole.astro";
+import pricing from "../data/pricing.json";
 import SectionIntro from "../components/SectionIntro.astro";
-import RelatedWork from "../components/RelatedWork.astro";
 import CtaBand from "../components/CtaBand.astro";
 import ResultsStrip from "../components/ResultsStrip.astro";
 import HeroCharacter from "../components/HeroCharacter.astro";
 import SignalValues from "../components/SignalValues.astro";
-import ServiceRows from "../components/ServiceRows.astro";
 import AgentTeam from "../components/AgentTeam.astro";
 import AgentLoop from "../components/AgentLoop.astro";
 import CompareTable from "../components/CompareTable.astro";
 import Guardrails from "../components/Guardrails.astro";
+import LeadLedger from "../components/LeadLedger.astro";
+import FaqBlock from "../components/FaqBlock.astro";
 import site from "../data/site.json";
 
-const services = (await getCollection("services", ({ data }) => !data.draft && !data.parent)).sort((a, b) => a.data.order - b.data.order);
-const featuredWork = ["singapore-luxury-homes", "propertylab-webinar-acquisition", "summercharter-summermarine"];
-const portfolio = (await getCollection("caseStudies", ({ data }) => !data.draft))
-  .sort((a, b) => a.data.order - b.data.order);
+const previewPlans = ["b2c-starter", "b2c-growth", "b2b"].map((id) => pricing.packages.find((p) => p.id === id)!);
+const faqs = [
+  { question: "What does Wayne Omni do?", answer: "Wayne Omni is a lead generation company in Malaysia. You tell us how many leads you need each month. We set the target, choose the channels (Google, Meta, TikTok, LinkedIn or outreach), pay the ad spend from your monthly fee and deliver leads that meet a written definition." },
+  { question: "How much does lead generation cost?", answer: "B2C packages start from RM2,500 a month for 50 leads and RM4,800 a month for 120 leads. B2B starts from RM4,000 a month for 20 qualified leads. Ad spend is included up to a cap in your agreement. Extra leads are billed at the package rate." },
+  { question: "How do the AI agents help?", answer: "They read spend and leads on every campaign every day, work out the real cost per lead, and propose moving budget from campaigns that do not bring enquiries to the ones that do. Wayne reviews and approves every change, so the money keeps going to the right campaigns." },
+  { question: "Do you guarantee the number of leads?", answer: "The first month is a calibration month to find your real cost per lead. From month two the monthly lead target is committed, and invalid leads are replaced free. We commit to leads, not to sales, because closing stays with your team." },
+  { question: "Can I hire you for one channel only?", answer: "Yes. Google Ads, Meta Ads or TikTok Ads management starts from RM800 a month, with your ad budget (from RM1,000 a month) paid to the platform from your own account." },
+];
 ---
 <BaseLayout title={pages.home.title || undefined} description={pages.home.description || undefined}>
   <section class="signal-hero" aria-labelledby="hero-title">
-    <span class="eyebrow">AI agent marketing team · Steered by Wayne · Malaysia</span>
+    <span class="eyebrow">Lead generation · Measured by AI agents · Malaysia</span>
     <h1 id="hero-title" class="signal-hero-title" data-no-stagger>
-      <span class="sr-only">Growth, always on. </span>
+      <span class="sr-only">Leads, counted. Lead generation agency in Malaysia. </span>
       <span class="signal-hero-display" aria-hidden="true">
-        <span class="line">Growth,</span>
-        <span class="line"><span class="hero-word">always</span><HeroCharacter />n.</span>
+        <span class="line">Leads,</span>
+        <span class="line"><span class="hero-word">c</span><HeroCharacter />unted.</span>
       </span>
     </h1>
     <div class="signal-hero-bottom">
       <div>
         <p>{site.heroIntro}</p>
         <div class="button-row">
-          <a class="button primary" href="#growth-check">Get my free growth check <span aria-hidden="true">↗</span></a>
-          <a class="button ghost" href="/ai-agents/">Meet the agents <span aria-hidden="true">↗</span></a>
+          <a class="button primary" href="#growth-check">Get my lead plan <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="/pricing/">See pricing <span aria-hidden="true">↗</span></a>
         </div>
-        <ul class="hero-proofline" aria-label="What the agent team covers">
-          <li>Ads</li><li>Social</li><li>Video</li><li>Email</li><li>Web</li><li>SEO · AEO · GEO</li>
+        <ul class="hero-proofline" aria-label="Pricing at a glance">
+          <li>B2C from RM2,500/mo</li><li>B2B from RM4,000/mo</li><li>Ad spend included</li><li>Google Ads from RM800</li>
         </ul>
       </div>
-      <a class="hero-sticker" href="#growth-check" aria-label="Take the 30-second growth check">
+      <a class="hero-sticker" href="#growth-check" aria-label="Take the 30-second lead plan check">
         <svg viewBox="0 0 160 160" aria-hidden="true">
           <defs><path id="sticker-ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"></path></defs>
           <circle class="sticker-bg" cx="80" cy="80" r="77"></circle>
-          <g class="sticker-spin"><text><textPath href="#sticker-ring" textLength="360" lengthAdjust="spacing">30-second growth check ◎ take it now ◎</textPath></text></g>
+          <g class="sticker-spin"><text><textPath href="#sticker-ring" textLength="360" lengthAdjust="spacing">30-second lead plan check ◎ try it ◎</textPath></text></g>
         </svg>
         <b aria-hidden="true">↗</b>
       </a>
     </div>
   </section>
 
-  <section class="proof-strip motion-marquee" aria-label="What the Wayne Omni agent team runs">
+  <section class="proof-strip motion-marquee" aria-label="How Wayne Omni works">
     <div class="motion-marquee-track">
-      <div class="motion-marquee-item"><span>AI agents do the work. Wayne steers.</span><i></i><span>Ads</span><i></i><span>Social</span><i></i><span>Video</span><i></i><span>Email</span><i></i><span>Web</span><i></i><span>Search</span><i></i></div>
-      <div class="motion-marquee-item" aria-hidden="true"><span>AI agents do the work. Wayne steers.</span><i></i><span>Ads</span><i></i><span>Social</span><i></i><span>Video</span><i></i><span>Email</span><i></i><span>Web</span><i></i><span>Search</span><i></i></div>
+      <div class="motion-marquee-item"><span>Tell us the number. We bring the leads.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google</span><i></i><span>Meta</span><i></i><span>TikTok</span><i></i><span>LinkedIn</span><i></i></div>
+      <div class="motion-marquee-item" aria-hidden="true"><span>Tell us the number. We bring the leads.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google</span><i></i><span>Meta</span><i></i><span>TikTok</span><i></i><span>LinkedIn</span><i></i></div>
     </div>
   </section>
 
   {site.showWork && <ResultsStrip />}
 
-  <SignalValues />
-
-  <section class="loop-section section" id="the-loop">
-    <SectionIntro number="01" eyebrow="The agent loop" title="One loop. Every day." copy="Most marketing improves once a month, after the report. Here the agents read the data, propose the next test, create the assets and wait for my approval, every single day." />
-    <AgentLoop />
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="section-intro">
+      <div><span class="section-number">01</span><span class="eyebrow">How it works</span></div>
+      <div><h2 id="how-title">You set the number. I deliver it.</h2><p>You don’t need to know which channel works for your business. That is my job, and the agents’ data decides it.</p></div>
+    </div>
+    <ol class="lead-steps">
+      {pricing.steps.slice(0, 3).map((step, index) => (
+        <li data-reveal="fade-up" data-reveal-delay={index * 70}>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.copy}</p>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <AgentTeam showLink />
+  <SignalValues />
+
+  <section class="home-measure section dark-section" id="measured" aria-labelledby="measure-home-title">
+    <div class="pricing-measure-grid">
+      <div>
+        <div class="section-intro light">
+          <div><span class="section-number">02</span><span class="eyebrow">My own AI agents</span></div>
+          <div><h2 id="measure-home-title">The right money on the right campaign.</h2></div>
+        </div>
+        <ul class="home-measure-points">
+          <li><b>01</b><span>Every campaign’s cost per lead is counted every day, not at month end.</span></li>
+          <li><b>02</b><span>Lead quality from your team’s feedback is counted too, so cheap junk leads don’t win.</span></li>
+          <li><b>03</b><span>Budget moves from campaigns that don’t bring enquiries to the ones that do.</span></li>
+          <li><b>04</b><span>I approve every move. You see it in the weekly lead report.</span></li>
+        </ul>
+        <a class="button primary" href="/ai-agents/">See how the agents work <span aria-hidden="true">↗</span></a>
+      </div>
+      <LeadLedger dark />
+    </div>
+  </section>
+
+  <section class="home-plans section" id="plans" aria-labelledby="plans-home-title">
+    <div class="section-intro">
+      <div><span class="section-number">03</span><span class="eyebrow">Lead packages</span></div>
+      <div><h2 id="plans-home-title">One fee. Ad spend included.</h2><p>Separate packages for businesses that sell to consumers (B2C) and to companies (B2B). Extra leads are billed at the package rate.</p></div>
+    </div>
+    <div class="plan-grid">
+      {previewPlans.map((plan) => (
+        <article class:list={["plan-card", { "is-featured": plan.id === "b2c-growth" }]} data-reveal="fade-up">
+          <h4>{plan.name.replace(/^(B2C|B2B) /, "")}<span>{plan.audience.toUpperCase()}</span></h4>
+          <p class="plan-leads">{plan.leadLabel}</p>
+          <p class="plan-price"><small>from</small> {plan.priceLabel}<small>/month</small></p>
+          <p class="plan-per">{plan.perLead} · all-in</p>
+          <p class="plan-best">{plan.bestFor}</p>
+          <a class:list={["button", plan.id === "b2c-growth" ? "primary" : "ghost"]} href={`/pricing/?view=${plan.audience}#plans`}>See what’s included <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+    <div class="home-plans-foot">
+      <p><b>Only need one channel?</b> Google Ads, Meta Ads or TikTok Ads management from RM800 a month, with the ad budget paid by you.</p>
+      <a class="button ghost" href="/pricing/#single-channel">Single-channel pricing <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 
   <CompareTable />
 
-  <section class="console-feature section dark-section">
-    <SectionIntro number="02" eyebrow="Watch the agents work" title="One brain. Seven agents." copy="Each agent owns one channel, and they all share the same data. So the promise in the ad still makes sense on the page, in the email and in the follow-up." light />
-    <div class="console-feature-grid">
-      <div class="console-manifesto">
-        <span>WAYNE OMNI / AGENT TEAM</span>
-        <p>Most growth problems happen in the handoffs between channels. A team of agents that shares one brain does not drop them.</p>
-        <a href="/ai-agents/">See how the agent team works ↗</a>
-      </div>
-      <div>
-        <GrowthConsole />
-        <p class="console-demo-note">Illustrative examples of daily agent tasks, not live client data.</p>
-      </div>
-    </div>
+  <section class="loop-section section" id="the-loop">
+    <SectionIntro number="04" eyebrow="The daily loop" title="Counted, compared, moved. Every day." copy="Most agencies optimise once a month, after the report. Here the agents count the leads and propose the next budget move every day, and nothing changes until I approve it." />
+    <AgentLoop />
   </section>
 
-  {site.showWork && (
-  <section class="work-preview section">
-    <SectionIntro number="03" eyebrow="Selected work" title="Proof, not promises." copy="Documented project contexts, the role I played, the systems created and, where the measurement context is available, the reported result. This is the experience the agents are trained on and steered by." />
-    <RelatedWork slugs={featuredWork} />
-    <div class="client-chips">
-      <span>In the portfolio</span>
-      <ul>
-        {portfolio.map((project) => <li><a href={`/work/${project.id}/`}>{project.data.client}</a></li>)}
-      </ul>
-      <a class="button ghost" href="/work/">View all work <span aria-hidden="true">↗</span></a>
-    </div>
-  </section>
-  )}
+  <AgentTeam showLink title="Seven agents. One lead target." copy="Each agent owns one part of the work that brings you leads. Every card shows what it does daily, and what still needs Wayne’s approval." />
 
   <Guardrails />
 
-  <ServiceRows
-    services={services}
-    eyebrow="Or start with one service"
-    copy="You do not have to hire the whole agent team at once. Pick the part of your customer journey that needs to work harder first."
-    showAllLink
-  />
+  <FaqBlock faqs={faqs} eyebrow="Lead generation, explained" title="Straight answers first." />
 
-  <CtaBand growthCheck eyebrow="Free growth check" title="Hello. Let’s grow." copy="Answer three quick questions and see where an agent team would start. No pitch deck, no obligation." />
+  <CtaBand growthCheck eyebrow="Lead plan check" title="How many leads do you need?" copy="Answer three quick questions and see which package fits. No pitch deck, no obligation." />
 </BaseLayout>

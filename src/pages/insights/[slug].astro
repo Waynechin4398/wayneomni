@@ -2,6 +2,7 @@
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import ArticleLeadCta from "../../components/ArticleLeadCta.astro";
 
 export async function getStaticPaths() {
   const insights = await getCollection("insights", ({ data }) => !data.draft);
@@ -62,6 +63,7 @@ const articleSchema = {
       </p>
     </div>
     <Content />
+    <ArticleLeadCta />
   </article>
   <CtaBand />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />

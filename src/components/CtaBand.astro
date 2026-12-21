@@ -11,9 +11,9 @@ interface Props {
 }
 
 const {
-  eyebrow = "Start a project",
-  title = "Hello. Let’s grow.",
-  copy = "Tell me where growth is getting stuck. I’ll start there.",
+  eyebrow = "Get my lead plan",
+  title = "How many leads do you need?",
+  copy = "Tell me your monthly target. I’ll show you the package, the price and how the first month runs.",
   serviceId,
   growthCheck = false,
 } = Astro.props;
@@ -50,7 +50,7 @@ const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
       </a>
     </div>
   ) : (
-    <a class="button light-button" href="/contact">Start a project <span>↗</span></a>
+    <a class="button light-button" href="/contact">Get my lead plan <span>↗</span></a>
   )}
   </div>
   {growthCheck && <GrowthCheck location="growth_check_cta" />}

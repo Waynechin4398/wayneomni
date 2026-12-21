@@ -1,20 +1,25 @@
 ---
-// Traditional agency vs the Wayne Omni agent loop. Qualitative on purpose: no unsupported numbers.
+// Channel-based agency vs Wayne Omni lead generation. Qualitative on purpose: no unsupported numbers.
 import data from "../data/agents.json";
-interface Props { headingId?: string }
-const { headingId = "compare-title" } = Astro.props;
+interface Props { headingId?: string; eyebrow?: string; title?: string; copy?: string }
+const {
+  headingId = "compare-title",
+  eyebrow = "Why buy leads",
+  title = "Stop paying for channels. Pay for leads.",
+  copy = "Most agencies sell a channel and a set of hours, then report clicks. You care about enquiries. So that is what you pay for, and what the agents measure every day.",
+} = Astro.props;
 ---
 <section class="compare-section section" aria-labelledby={headingId}>
   <div class="compare-head">
-    <span class="eyebrow">Why change</span>
-    <h2 id={headingId}>Same goals. A faster way to reach them.</h2>
-    <p>Traditional marketing is limited by how many hours a team has. An agent team is limited by how good the strategy and the review are, which is where a human belongs.</p>
+    <span class="eyebrow">{eyebrow}</span>
+    <h2 id={headingId}>{title}</h2>
+    <p>{copy}</p>
   </div>
-  <div class="compare-table" role="table" aria-label="Traditional agency compared with the Wayne Omni agent loop">
+  <div class="compare-table" role="table" aria-label="Channel-based agency compared with Wayne Omni lead generation">
     <div class="compare-row compare-row-head" role="row">
       <span role="columnheader" class="sr-only">Area</span>
-      <span role="columnheader">Traditional agency</span>
-      <span role="columnheader">Wayne Omni agent loop</span>
+      <span role="columnheader">Channel-based agency</span>
+      <span role="columnheader">Wayne Omni lead generation</span>
     </div>
     {data.compare.map((row) => (
       <div class="compare-row" role="row" data-reveal="fade-up">

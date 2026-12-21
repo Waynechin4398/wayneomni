@@ -16,7 +16,7 @@ const {
   services,
   tone = "lime",
   eyebrow = "Services",
-  title = "Six services, now agent-run.",
+  title = "Single-channel services.",
   copy,
   headingId = "services-showcase-title",
   showAllLink = false,
@@ -29,17 +29,17 @@ const {
     {copy && <p>{copy}</p>}
   </div>
   <ul class="service-rows">
-    {services.map((service) => (
+    {services.map((service, index) => (
       <li data-reveal="fade-up">
         <a
           class="service-row"
           href={`/services/${service.id}/`}
           data-preview-title={service.data.title}
           data-preview-group={service.data.group}
-          data-preview-number={service.data.number}
+          data-preview-number={String(index + 1).padStart(2, "0")}
           data-preview-short={service.data.short}
         >
-          <span class="service-row-num">{service.data.number}</span>
+          <span class="service-row-num">{String(index + 1).padStart(2, "0")}</span>
           <span class="service-row-title">{service.data.title}</span>
           <span class="service-row-short">{service.data.short}</span>
           <span class="service-row-group">{service.data.group}</span>

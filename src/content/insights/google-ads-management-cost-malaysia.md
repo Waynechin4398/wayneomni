@@ -100,8 +100,6 @@ Wayne Omni's [Google Ads management](/services/google-ads/) is a **fixed monthly
 
 The fee is lower than a typical agency because AI agents do the daily checks (search terms, budgets, tracking, report drafts), and I review and approve every change myself. The exact fee depends on how many campaigns, languages and locations you need, and whether tracking needs fixing first. You get it in writing before anything starts.
 
-**A real reference point:** for KamiDental, a dental clinic, the Google Search campaigns I manage bring patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in ad spend. Your cost per lead will depend on your industry, location and campaigns.
-
 ## Frequently asked questions
 
 ### What is the cheapest way to run Google Ads in Malaysia?

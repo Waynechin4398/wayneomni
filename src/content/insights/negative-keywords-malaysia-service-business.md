@@ -23,7 +23,6 @@ Malaysian accounts need more of them than most, because people search in English
 - [Industry-specific additions](#industry-specific-additions)
 - [Be careful not to block real customers](#be-careful-not-to-block-real-customers)
 - [How to keep the list up to date](#how-to-keep-the-list-up-to-date)
-- [A real reference point](#a-real-reference-point)
 - [Frequently asked questions](#frequently-asked-questions)
 
 ## The short answer
@@ -125,10 +124,6 @@ After adding a batch, watch impressions and conversions for a week. If conversio
 4. **After any big change:** new campaign, new match types, AI Max or Performance Max turned on. Search terms often widen.
 
 If your account gets clicks but few enquiries, negative keywords are only one of the causes. Our guide to [Google Ads clicks but no enquiries](/insights/google-ads-clicks-but-no-enquiries/) covers the full checklist.
-
-## A real reference point
-
-One account we manage, a dental clinic, gets enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in Google Search spend. Weekly search-term cleanup with a growing negative list is one of the routines behind that number.
 
 ## Frequently asked questions
 

@@ -71,7 +71,7 @@ agent:
     - "Watches deliverability, unsubscribes and replies"
   approval: "Every send to your customer list is reviewed by Wayne first, and consent rules under PDPA are followed."
 order: 5
-draft: false
+draft: true
 ---
 
 Lead-nurture and lifecycle communication designed around intent, timing and useful handoffs.

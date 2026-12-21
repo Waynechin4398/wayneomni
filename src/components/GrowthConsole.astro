@@ -1,13 +1,13 @@
 <div class="console" data-growth-console aria-label="Interactive agent console (illustrative)">
   <div class="console-top"><span class="console-kicker">Agent console <b>01</b></span><span class="status"><i></i> Agents working</span></div>
   <div class="console-tabs" role="tablist" aria-label="AI agents">
-    {["Ads", "Social", "Video", "Email", "Web", "Search"].map((channel, index) => (
+    {["Measure", "Ads", "Web", "Video", "Content", "Follow-up"].map((channel, index) => (
       <button role="tab" data-channel={channel} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>{channel}</button>
     ))}
   </div>
   <div class="console-stage cobalt" data-console-stage aria-live="polite">
     <div class="console-axis" aria-hidden="true"><span>Read</span><span>Create</span><span>Review</span></div>
-    <div class="signal-card"><span data-console-label>Ads Agent · today</span><strong data-console-value>Pause → replace</strong><p data-console-detail>Two tired creatives flagged. Three new angles drafted for Wayne’s review.</p></div>
+    <div class="signal-card"><span data-console-label>Measurement Agent · today</span><strong data-console-value>RM65 → pause</strong><p data-console-detail>One campaign costs three times more per lead than the rest. Budget move drafted for Wayne’s review.</p></div>
     <div class="signal-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="console-orbit" aria-hidden="true"><b></b><b></b><b></b></div>
   </div>
@@ -15,12 +15,12 @@
 </div>
 <script>
   const channelData = {
-    Ads: ["Ads Agent · today", "Pause → replace", "Two tired creatives flagged. Three new angles drafted for Wayne’s review.", "cobalt"],
-    Social: ["Social Agent · today", "Trend → draft", "Next week’s posts drafted in English, 中文 and Bahasa Melayu.", "coral"],
-    Video: ["Video Agent · today", "Hook → cut", "Best-performing hook turned into three short-video variations.", "lime"],
-    Email: ["Email Agent · today", "Lead → follow-up", "Follow-up sequence drafted for this week’s new enquiries.", "cyan"],
-    Web: ["Web Agent · today", "Ad → page", "Landing page headline matched to the winning ad message.", "pink"],
-    Search: ["Search Agent · today", "Question → answer", "FAQ drafted for a question buyers are asking AI assistants.", "amber"],
+    Measure: ["Measurement Agent · today", "RM65 → pause", "One campaign costs three times more per lead than the rest. Budget move drafted for Wayne’s review.", "cobalt"],
+    Ads: ["Ads Agent · today", "Winner → scale", "The cheapest-lead ad gets two new variations and 20% more budget, waiting for approval.", "coral"],
+    Web: ["Web Agent · today", "Ad → page", "Landing page headline matched to the ad that brings the most enquiries.", "lime"],
+    Video: ["Video Agent · today", "Hook → cut", "Best lead-generating hook turned into three short-video variations.", "cyan"],
+    Content: ["Content Agent · today", "Offer → post", "Next week’s posts drafted in English, 中文 and Bahasa Melayu, each with a reason to enquire.", "pink"],
+    "Follow-up": ["Follow-up Agent · today", "Quiet → nudge", "Follow-up drafted for leads that have not replied in 48 hours.", "amber"],
   };
   const initializeGrowthConsoles = () => document.querySelectorAll<HTMLElement>("[data-growth-console]").forEach((consoleElement) => {
     if (consoleElement.dataset.consoleReady === "true") return;

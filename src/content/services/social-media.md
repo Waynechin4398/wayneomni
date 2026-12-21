@@ -71,7 +71,7 @@ agent:
     - "Prepares the weekly calendar and reports which formats are working"
   approval: "Every post and video is reviewed by Wayne before it is published under your brand name."
 order: 4
-draft: false
+draft: true
 ---
 
 Channel-aware content systems for Facebook, Instagram and Redbook/Xiaohongshu.

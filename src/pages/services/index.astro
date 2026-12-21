@@ -6,26 +6,35 @@ import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import ServiceFinder from "../../components/ServiceFinder.astro";
 import ServiceRows from "../../components/ServiceRows.astro";
-const services = (await getCollection("services", ({ data }) => !data.draft && !data.parent)).sort((a, b) => a.data.order - b.data.order);
+const order = ["google-ads", "meta-ads", "tiktok-ads", "paid-media", "landing-pages", "website-development"];
+const services = (await getCollection("services", ({ data }) => !data.draft))
+  .filter((entry) => order.includes(entry.id))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 ---
 <BaseLayout title={pages.services.title || undefined} description={pages.services.description || undefined}>
-  <PageHero dark eyebrow="Agent-run services" title="Six services. One agent team." intro="Every service here is run day to day by a dedicated AI agent and reviewed by Wayne. Choose the part of your customer journey that needs to work harder, or let the whole team run as one loop." />
+  <PageHero dark eyebrow="Single-channel services" title="One channel, run properly." intro="Already have an ad account, or need a page built? Hire Wayne Omni for one channel. Google Ads, Meta Ads and TikTok Ads management start from RM800 a month, with your ad budget paid to the platform by you. If you would rather buy leads with the ad spend included, see the lead packages." />
+  <section class="section plain-section" style="padding-top:3rem;padding-bottom:3rem">
+    <div class="home-plans-foot" style="margin-top:0;border-top:0;padding-top:0">
+      <p><b>Want leads delivered instead?</b> B2C from RM2,500/month for 50 leads, B2B from RM4,000/month for 20 qualified leads. Ad spend included, channels chosen by the data.</p>
+      <a class="button primary" href="/pricing/">See lead packages <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
   <section class="service-index">
     <div class="service-index-intro">
-      <span class="eyebrow light">Choose by constraint</span>
+      <span class="eyebrow light">Choose by goal</span>
       <div>
-        <h2>Start with what is getting stuck.</h2>
-        <p>You do not need to diagnose the channel before contacting me. Start with the business problem you can see; we’ll trace the journey and find the part that needs to change first.</p>
+        <h2>Start with the result you want.</h2>
+        <p>Each service is run day to day by an AI agent and approved by Wayne. Not sure which channel fits? Tell me how many leads you need and I’ll tell you whether one channel is enough.</p>
       </div>
     </div>
     <ServiceFinder services={services} />
   </section>
-  <ServiceRows services={services} tone="dark" eyebrow="Explore every capability" title="Every capability, one system." headingId="all-services-title" />
+  <ServiceRows services={services} tone="dark" eyebrow="Single-channel services" title="Pick the channel." headingId="all-services-title" />
   <section class="section plain-section">
     <div class="agent-team-foot" style="margin-top:0">
-      <a class="button primary" href="/ai-agents/">Meet the AI agent team <span aria-hidden="true">↗</span></a>
-      <a class="button ghost" href="/ai-visibility/">AI search visibility: SEO, AEO, GEO <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="/pricing/#single-channel">Single-channel pricing <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/ai-visibility/">Organic leads from Google and AI search <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-  <CtaBand title="Not sure which service comes first?" copy="Tell me where growth is getting stuck. I’ll help trace the journey and identify the clearest next move." />
+  <CtaBand title="Not sure which channel fits?" copy="Tell me how many leads you need. I’ll tell you whether one channel is enough or a lead package makes more sense." />
 </BaseLayout>

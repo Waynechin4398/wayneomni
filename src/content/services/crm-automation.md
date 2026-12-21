@@ -71,7 +71,7 @@ agent:
     - "Points to the one constraint worth fixing next"
   approval: "Replies to leads are sent by a person, not by the agent. Recommendations are reviewed by Wayne before they reach you."
 order: 6
-draft: false
+draft: true
 ---
 
 Practical automation that makes ownership visible without removing human judgment from important conversations.

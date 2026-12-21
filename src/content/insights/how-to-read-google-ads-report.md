@@ -54,7 +54,7 @@ For a lead business, judge results mainly by the **Conversions** column, and mak
 
 ### What good looks like
 
-There's no universal "good" number. For a reference point, KamiDental, a dental clinic we manage, gets enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend. Your number depends on your industry, area and what a customer is worth. Our guide to [Google Ads cost per lead in Malaysia](/insights/google-ads-cost-per-lead-malaysia/) shows how to work out the cost per lead you can afford.
+There's no universal "good" number. Your number depends on your industry, area and what a customer is worth. Our guide to [Google Ads cost per lead in Malaysia](/insights/google-ads-cost-per-lead-malaysia/) shows how to work out the cost per lead you can afford.
 
 ## The numbers that only look good
 

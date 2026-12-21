@@ -6,10 +6,10 @@ const { services } = Astro.props;
 const goals: Record<string, string> = {
   "website-development": "Make my website work harder",
   "landing-pages": "Turn more clicks into enquiries",
-  "paid-media": "Reach the right customers",
-  "social-media": "Build a stronger social presence",
-  "email-marketing": "Reconnect with my audience",
-  "crm-automation": "Stop losing leads in the handoff",
+  "paid-media": "Run ads on more than one platform",
+  "google-ads": "Get enquiries from Google search",
+  "meta-ads": "Get leads from Facebook and Instagram",
+  "tiktok-ads": "Reach buyers on TikTok",
 };
 const options = services.map(({ id, data }) => ({
   label: goals[id] ?? data.title,

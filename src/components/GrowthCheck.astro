@@ -1,59 +1,47 @@
 ---
-import { getCollection } from "astro:content";
+// Lead plan check: three questions → the lead package (or single-channel option) that fits.
 import site from "../data/site.json";
+import pricing from "../data/pricing.json";
 
 interface Props { location?: string; }
 const { location = "growth_check" } = Astro.props;
 
-const services = (await getCollection("services", ({ data }) => !data.draft && !data.parent)).sort((a, b) => a.data.order - b.data.order);
-const cases = site.showWork ? await getCollection("caseStudies", ({ data }) => !data.draft) : [];
-const serviceData = Object.fromEntries(services.map((service) => {
-  const relatedCase = cases.find((item) => item.id === service.data.related?.[0]);
-  return [service.id, {
-    title: service.data.title,
-    short: service.data.short,
-    group: service.data.group,
-    caseSlug: relatedCase?.id ?? "",
-    caseClient: relatedCase?.data.client ?? "",
-  }];
-}));
+const plans = Object.fromEntries(pricing.packages.map((p) => [p.id, { name: p.name, leads: p.leadLabel, price: p.price > 0 ? `From ${p.priceLabel}/month, ad spend included` : "Priced on your target", short: p.bestFor, audience: p.audience }]));
 const whatsappBase = site.whatsappUrl.split("?")[0];
 
 const steps = [
   {
-    key: "stuck",
-    question: "Where is growth getting stuck?",
+    key: "audience",
+    question: "Who do you sell to?",
     options: [
-      { value: "attention", label: "Not enough of the right people find us" },
-      { value: "conversion", label: "People visit, but few enquire or buy" },
-      { value: "followup", label: "Leads come in, then go cold" },
-      { value: "foundation", label: "Our website is outdated or missing" },
+      { value: "b2c", label: "Consumers: people in my area" },
+      { value: "b2b", label: "Businesses: other companies" },
     ],
   },
   {
-    key: "channel",
-    question: "Where do most customers come from today?",
+    key: "volume",
+    question: "How many leads do you need each month?",
     options: [
-      { value: "ads", label: "Paid ads — Meta, Google or TikTok" },
-      { value: "social", label: "Organic social content" },
-      { value: "web", label: "Website and Google search" },
-      { value: "referral", label: "Referrals, WhatsApp or walk-ins" },
+      { value: "s", label: "Up to 20" },
+      { value: "m", label: "About 20 to 60" },
+      { value: "l", label: "About 60 to 120" },
+      { value: "xl", label: "More than 120" },
     ],
   },
   {
-    key: "timing",
-    question: "When would you like to start?",
+    key: "mode",
+    question: "What do you want from Wayne Omni?",
     options: [
-      { value: "now", label: "As soon as possible" },
-      { value: "soon", label: "In the next 1–3 months" },
-      { value: "exploring", label: "Just exploring for now" },
+      { value: "leads", label: "Leads delivered, ad spend included" },
+      { value: "manage", label: "Manage my existing ad account" },
+      { value: "unsure", label: "Not sure yet" },
     ],
   },
 ];
 ---
-<div class="growth-check" data-growth-check data-location={location} data-whatsapp={whatsappBase} data-booking={site.bookingUrl} data-services={JSON.stringify(serviceData)}>
+<div class="growth-check" data-growth-check data-location={location} data-whatsapp={whatsappBase} data-booking={site.bookingUrl} data-plans={JSON.stringify(plans)}>
   <div class="gc-head">
-    <span class="gc-kicker">Growth check · 30 seconds</span>
+    <span class="gc-kicker">Lead plan check · 30 seconds</span>
     <span class="gc-count" aria-hidden="true"><b data-gc-step-label>01</b> / 03</span>
   </div>
   <div class="gc-progress" aria-hidden="true"><i data-gc-progress></i></div>
@@ -81,34 +69,31 @@ const steps = [
   </form>
 
   <div class="gc-result" data-gc-result hidden tabindex="-1" aria-live="polite">
-    <span class="gc-kicker">Suggested starting point</span>
+    <span class="gc-kicker">Your likely fit</span>
     <h3 data-gc-title></h3>
     <p data-gc-short></p>
     <p class="gc-pair" data-gc-pair></p>
     <div class="gc-actions">
       <a class="button light-button" data-gc-whatsapp href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={location}>Send my answers on WhatsApp <span>↗</span></a>
       <a class="gc-link" data-gc-booking href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location={location}>Book a 30-minute call ↗</a>
-      <a class="gc-link" data-gc-service href="/services/">See the service ↗</a>
-      {site.showWork && <a class="gc-link" data-gc-case href="/work/">Related case study ↗</a>}
+      <a class="gc-link" data-gc-service href="/pricing/">See pricing ↗</a>
     </div>
     <button type="button" class="gc-restart" data-gc-restart>↺ Start again</button>
-    <small>A starting suggestion based on three answers, not a diagnosis. Wayne reviews the full journey before recommending anything.</small>
+    <small>A starting suggestion based on three answers, not a quote. Wayne checks your market before confirming a package and price.</small>
   </div>
 </div>
 
 <script>
-  type ServiceInfo = { title: string; short: string; group: string; caseSlug: string; caseClient: string };
+  type PlanInfo = { name: string; leads: string; price: string; short: string; audience: string };
   const labels: Record<string, Record<string, string>> = {
-    stuck: { attention: "not enough of the right people find us", conversion: "people visit but few enquire", followup: "leads go cold after they come in", foundation: "our website is outdated or missing" },
-    channel: { ads: "paid ads", social: "organic social", web: "website and search", referral: "referrals / WhatsApp / walk-ins" },
-    timing: { now: "as soon as possible", soon: "in the next 1–3 months", exploring: "just exploring" },
+    audience: { b2c: "consumers (B2C)", b2b: "businesses (B2B)" },
+    volume: { s: "up to 20 leads a month", m: "about 20 to 60 leads a month", l: "about 60 to 120 leads a month", xl: "more than 120 leads a month" },
+    mode: { leads: "leads delivered, ad spend included", manage: "manage my existing ad account", unsure: "not sure yet" },
   };
 
-  const recommend = (stuck: string, channel: string): [string, string] => {
-    if (stuck === "attention") return channel === "social" ? ["social-media", "paid-media"] : ["paid-media", "landing-pages"];
-    if (stuck === "conversion") return channel === "ads" || channel === "social" ? ["landing-pages", "paid-media"] : ["website-development", "landing-pages"];
-    if (stuck === "followup") return channel === "web" ? ["email-marketing", "crm-automation"] : ["crm-automation", "email-marketing"];
-    return ["website-development", channel === "ads" ? "landing-pages" : "paid-media"];
+  const recommend = (audience: string, volume: string) => {
+    if (audience === "b2b") return volume === "s" ? "b2b" : "b2b-custom";
+    return volume === "s" || volume === "m" ? "b2c-starter" : "b2c-growth";
   };
 
   const setupGrowthCheck = () => {
@@ -116,7 +101,7 @@ const steps = [
       if (root.dataset.gcReady === "true") return;
       root.dataset.gcReady = "true";
       root.classList.add("is-enhanced");
-      const services = JSON.parse(root.dataset.services ?? "{}") as Record<string, ServiceInfo>;
+      const plans = JSON.parse(root.dataset.plans ?? "{}") as Record<string, PlanInfo>;
       const steps = Array.from(root.querySelectorAll<HTMLFieldSetElement>("[data-gc-step]"));
       const form = root.querySelector<HTMLFormElement>("[data-gc-form]")!;
       const result = root.querySelector<HTMLElement>("[data-gc-result]")!;
@@ -139,28 +124,33 @@ const steps = [
       };
 
       const finish = () => {
-        const [primary, secondary] = recommend(answers.stuck, answers.channel);
-        const main = services[primary];
-        const pair = services[secondary];
-        if (!main) return;
-        root.querySelector("[data-gc-title]")!.textContent = main.title;
-        root.querySelector("[data-gc-short]")!.textContent = main.short;
-        root.querySelector("[data-gc-pair]")!.textContent = pair ? `Often paired with ${pair.title}.` : "";
-        root.querySelector<HTMLAnchorElement>("[data-gc-service]")!.href = `/services/${primary}/`;
-        const caseLink = root.querySelector<HTMLAnchorElement>("[data-gc-case]");
-        if (caseLink) caseLink.hidden = !main.caseSlug;
-        if (caseLink && main.caseSlug) { caseLink.href = `/work/${main.caseSlug}/`; caseLink.textContent = `See ${main.caseClient} ↗`; }
+        const manage = answers.mode === "manage";
+        const planId = recommend(answers.audience, answers.volume);
+        const plan = plans[planId];
+        if (!plan) return;
+        const title = manage ? "Single-channel ads management" : `${plan.name}: ${plan.leads}`;
+        const short = manage
+          ? "Google Ads, Meta Ads or TikTok Ads management from RM800 a month. You keep your ad account and pay the ad budget (from RM1,000 a month) to the platform."
+          : plan.short;
+        const pair = manage
+          ? `Want leads delivered with ad spend included instead? Look at ${plan.name}.`
+          : `${plan.price}. The first month is a calibration month.`;
+        root.querySelector("[data-gc-title]")!.textContent = title;
+        root.querySelector("[data-gc-short]")!.textContent = short;
+        root.querySelector("[data-gc-pair]")!.textContent = pair;
+        const view = answers.audience === "b2b" ? "b2b" : "b2c";
+        root.querySelector<HTMLAnchorElement>("[data-gc-service]")!.href = manage ? "/pricing/#single-channel" : `/pricing/?view=${view}#plans`;
         const message = [
-          "Hi Wayne, I did the growth check on wayneomni.com.",
-          `Where we're stuck: ${labels.stuck[answers.stuck]}.`,
-          `Main channel today: ${labels.channel[answers.channel]}.`,
-          `Timing: ${labels.timing[answers.timing]}.`,
-          `Suggested starting point: ${main.title}. Could we talk it through?`,
+          "Hi Wayne, I did the lead plan check on wayneomni.com.",
+          `We sell to: ${labels.audience[answers.audience]}.`,
+          `We need: ${labels.volume[answers.volume]}.`,
+          `We want: ${labels.mode[answers.mode]}.`,
+          `Suggested: ${title}. Could we talk it through?`,
         ].join("\n");
         root.querySelector<HTMLAnchorElement>("[data-gc-whatsapp]")!.href = `${root.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
         const booking = root.querySelector<HTMLElement>("[data-gc-booking]")!;
-        booking.classList.toggle("is-priority", answers.timing !== "exploring");
-        root.classList.toggle("is-exploring", answers.timing === "exploring");
+        booking.classList.toggle("is-priority", answers.mode !== "unsure");
+        root.classList.toggle("is-exploring", answers.mode === "unsure");
         progress.style.transform = "scaleX(1)";
         stepLabel.textContent = "✓";
         form.hidden = true;
@@ -168,15 +158,14 @@ const steps = [
         root.classList.add("is-complete");
         result.focus({ preventScroll: true });
         const analyticsWindow = window as Window & { gtag?: (...args: unknown[]) => void };
-        analyticsWindow.gtag?.("event", "growth_check_complete", {
-          recommended_service: primary,
-          growth_constraint: answers.stuck,
-          main_channel: answers.channel,
-          start_timing: answers.timing,
+        analyticsWindow.gtag?.("event", "lead_plan_check_complete", {
+          recommended_plan: manage ? "single-channel" : planId,
+          audience: answers.audience,
+          lead_volume: answers.volume,
+          buying_mode: answers.mode,
           cta_location: root.dataset.location ?? "growth_check",
         });
       };
-
       const next = root.querySelector<HTMLButtonElement>("[data-gc-next]")!;
       const syncNext = () => {
         const checked = steps[current]?.querySelector<HTMLInputElement>("input:checked");

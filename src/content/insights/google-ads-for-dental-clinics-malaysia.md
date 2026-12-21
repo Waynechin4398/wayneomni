@@ -1,13 +1,13 @@
 ---
 title: Google Ads for dental clinics in Malaysia — a practical guide
 category: Google Ads
-excerpt: How Malaysian dental clinics can use Google Search ads to get patient enquiries, with a campaign structure by treatment, keyword and location tips, advertising-rule reminders and a real cost-per-lead reference.
+excerpt: How Malaysian dental clinics can use Google Search ads to get patient enquiries, with a campaign structure by treatment, keyword and location tips, advertising-rule reminders and how to judge cost per lead.
 publishDate: 2026-12-10
 authorName: Wayne
 authorRole: Strategist and builder, Wayne Omni
 draft: false
 seoTitle: Google Ads for Dental Clinics Malaysia
-seoDescription: "A practical Google Ads guide for Malaysian dental clinics: campaign structure by treatment, keywords, location, ad rules and a real RM7–9 cost-per-lead reference."
+seoDescription: "A practical Google Ads guide for Malaysian dental clinics: campaign structure by treatment, keywords, location, ad rules and how to judge cost per lead."
 ---
 
 Patients rarely scroll Facebook looking for a dentist. They search: "dentist near me", "scaling and polishing Petaling Jaya", "braces price KL", "emergency dentist open now". That makes Google Search one of the most direct ways for a dental clinic in Malaysia to get new patient enquiries.
@@ -17,7 +17,7 @@ It also makes it competitive. This guide shows how to set up Google Ads for a cl
 ## Table of contents
 
 - [The short answer](#the-short-answer)
-- [A real reference point](#a-real-reference-point)
+- [What keeps cost per lead under control](#what-keeps-cost-per-lead-under-control)
 - [Campaign structure by treatment](#campaign-structure-by-treatment)
 - [Keywords that bring patients, and ones to block](#keywords-that-bring-patients-and-ones-to-block)
 - [Location and schedule settings](#location-and-schedule-settings)
@@ -34,9 +34,9 @@ It also makes it competitive. This guide shows how to set up Google Ads for a cl
 - **Check the ad content against Malaysia's healthcare advertising rules** before launch.
 - Start with roughly **RM1,000 to RM1,500 a month** in ad spend for one clinic, then grow the treatments that bring patients.
 
-## A real reference point
+## What keeps cost per lead under control
 
-KamiDental, a dental clinic whose Google Ads Wayne Omni manages, gets patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend. Your cost per lead will depend on your area, treatments and competition, but the pattern behind it is repeatable: tight treatment-based campaigns, a defined area, clean tracking and weekly search-term cleanup.
+Your cost per lead will depend on your area, treatments and competition. The pattern that keeps it under control is repeatable: tight treatment-based campaigns, a defined area, clean tracking and weekly search-term cleanup.
 
 ## Campaign structure by treatment
 

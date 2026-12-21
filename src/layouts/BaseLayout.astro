@@ -7,6 +7,7 @@ import "@fontsource/dm-mono/500.css";
 import "../styles/signal.css";
 import "../styles/enhancements.css";
 import "../styles/agents.css";
+import "../styles/leadgen.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import SmoothCursor from "../components/SmoothCursor.astro";
@@ -24,7 +25,7 @@ interface Props {
 
 const {
   title = `${site.brand} — ${site.descriptor}`,
-  description = "Google Ads, Meta and TikTok ads management and website development for Malaysian businesses. AI agents do the daily work and Wayne approves every change.",
+  description = "Wayne Omni is a lead generation company in Malaysia. Tell us how many leads you need; one monthly fee covers the ad spend and the work, and AI agents track cost per lead every day.",
   noindex = false,
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
@@ -43,7 +44,8 @@ const structuredData = {
       url: siteUrl,
       logo: Astro.site ? new URL("/images/icon-512.png", Astro.site).toString() : "/images/icon-512.png",
       image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
-      description,
+      description: "Wayne Omni is a lead generation company in Malaysia. Clients set a monthly lead target; Wayne Omni chooses the channels, includes the ad spend in one fee, and uses its own AI agents to measure cost per lead daily and move budget to the campaigns that bring enquiries.",
+      slogan: site.tagline,
       email: site.contactEmail,
       telephone: site.phoneE164,
       sameAs: site.sameAs,
@@ -56,7 +58,7 @@ const structuredData = {
         availableLanguage: ["English", "Chinese", "Malay"],
       },
       areaServed: ["Malaysia", "Singapore", "Southeast Asia"],
-      knowsAbout: ["Google Ads management", "Meta Ads management", "TikTok Ads management", "AI marketing agents", "AI agent marketing", "Digital marketing", "Paid media", "Social media marketing", "AI video generation", "Email marketing", "Website development", "Landing pages", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)", "CRM and marketing automation"],
+      knowsAbout: ["Lead generation", "B2B lead generation", "B2C lead generation", "Cost per lead optimisation", "Google Ads management", "Meta Ads management", "TikTok Ads management", "LinkedIn lead generation", "AI marketing agents", "Landing pages", "Conversion tracking", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)"],
     },
     {
       "@type": "WebSite",

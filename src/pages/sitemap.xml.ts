@@ -10,6 +10,7 @@ const staticPaths = [
   "/ai-agents/",
   "/ai-visibility/",
   "/contact/",
+  "/pricing/",
   "/insights/",
   "/services/",
   ...(siteData.showWork ? ["/work/"] : []),

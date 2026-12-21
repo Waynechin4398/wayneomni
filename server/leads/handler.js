@@ -30,7 +30,7 @@ const DEFAULTS = {
   REPLY_TO: "wayne@wayneomni.com",
 };
 
-const LIMITS = { name: 120, email: 254, company: 160, website: 300, brief: 1600, page: 200, heard: 60, firstTouch: 200 };
+const LIMITS = { name: 120, email: 254, company: 160, website: 300, brief: 1600, page: 200, heard: 60, firstTouch: 200, planField: 80 };
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 const setting = (env, key) => (typeof env[key] === "string" && env[key].trim()) || DEFAULTS[key];
@@ -115,6 +115,21 @@ export function validateLead(body) {
   if (lead.name.length < 2) errors.name = "Please enter your name.";
   if (!EMAIL_RE.test(lead.email)) errors.email = "Please enter a valid email address.";
   if (lead.brief.length < 15) errors.brief = "Tell me a little more about the project (a sentence or two is fine).";
+  // Lead plan fields (Dec 2026 pricing): kept inside the brief so the leads table needs no migration.
+  const planFields = [
+    ["Package", body.package],
+    ["Sells to", body.audience],
+    ["Leads needed / month", body.leads_needed],
+    ["Industry", body.industry],
+    ["Area", body.area],
+    ["Current ad spend", body.ad_spend],
+  ]
+    .map(([label, value]) => [label, clean(value, LIMITS.planField).replace(/\s+/g, " ")])
+    .filter(([, value]) => value);
+  if (planFields.length) {
+    const planText = `Lead plan: ${planFields.map(([label, value]) => `${label}: ${value}`).join(" · ")}`;
+    lead.brief = `${planText}\n\n${lead.brief}`.slice(0, LIMITS.brief + 400);
+  }
   if (!consent) errors.consent = "Please confirm I can use these details to reply to you.";
   if (/https?:\/\//i.test(lead.name) || /https?:\/\//i.test(lead.company)) errors.name = errors.name || "Please enter your name without links.";
   return { lead, consent, errors };

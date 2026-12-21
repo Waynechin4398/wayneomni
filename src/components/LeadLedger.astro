@@ -1,0 +1,40 @@
+---
+// Illustrative "lead ledger": how the agents compare cost per lead across campaigns and move budget.
+// Example numbers only. Never present these as client results.
+interface Props { dark?: boolean }
+const { dark = false } = Astro.props;
+const rows = [
+  { campaign: "Google Search · service keywords", spend: 620, leads: 31, action: "Add 20% budget", tone: "up" },
+  { campaign: "Meta lead form · offer A", spend: 410, leads: 14, action: "Keep testing", tone: "hold" },
+  { campaign: "Meta retargeting · site visitors", spend: 150, leads: 9, action: "Add 15% budget", tone: "up" },
+  { campaign: "TikTok video · hook B", spend: 260, leads: 4, action: "Pause, budget moved", tone: "down" },
+];
+const total = rows.reduce((acc, row) => ({ spend: acc.spend + row.spend, leads: acc.leads + row.leads }), { spend: 0, leads: 0 });
+const rm = (n: number) => `RM${n.toLocaleString("en-MY")}`;
+---
+<figure class:list={["lead-ledger", { dark }]}>
+  <figcaption>
+    <span>Lead ledger · week 3</span>
+    <b><i aria-hidden="true"></i>Agents updated today</b>
+  </figcaption>
+  <table>
+    <thead>
+      <tr><th scope="col">Campaign</th><th scope="col">Spend</th><th scope="col">Leads</th><th scope="col">Cost per lead</th><th scope="col">Next move</th></tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr class={`is-${row.tone}`}>
+          <th scope="row">{row.campaign}</th>
+          <td>{rm(row.spend)}</td>
+          <td>{row.leads}</td>
+          <td>{rm(Math.round(row.spend / row.leads))}</td>
+          <td><span>{row.action}</span></td>
+        </tr>
+      ))}
+    </tbody>
+    <tfoot>
+      <tr><th scope="row">This week</th><td>{rm(total.spend)}</td><td>{total.leads}</td><td>{rm(Math.round(total.spend / total.leads))}</td><td><span>Wayne approved</span></td></tr>
+    </tfoot>
+  </table>
+  <p class="lead-ledger-note">Illustrative example of the weekly view. Not client data.</p>
+</figure>

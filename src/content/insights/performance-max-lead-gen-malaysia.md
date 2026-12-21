@@ -130,7 +130,7 @@ If you already run Search and want to try PMax, test it properly:
 4. **Compare cost per qualified lead or customer**, not cost per conversion. Ask your team to tag every enquiry by source.
 5. **Check the search terms insights and placement report** every week.
 
-For one of our clients, KamiDental, Google Ads brings leads at roughly **RM7 to RM9 each on about RM1,200 a month in spend**. Results like that come from clean tracking and tight targeting first, whichever campaign type you use. If you're getting clicks but few real enquiries, read [why Google Ads gets clicks but no enquiries](/insights/google-ads-clicks-but-no-enquiries/) before adding PMax.
+Good lead results come from clean tracking and tight targeting first, whichever campaign type you use. If you're getting clicks but few real enquiries, read [why Google Ads gets clicks but no enquiries](/insights/google-ads-clicks-but-no-enquiries/) before adding PMax.
 
 ## Frequently asked questions
 

@@ -3,7 +3,7 @@ title: TikTok Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: TikTok Ads Management Malaysia
+seoTitle: TikTok Ads Management Malaysia, from RM800/month
 seoDescription: TikTok Ads for Malaysian brands and sellers. In-feed, Spark Ads, lead generation and TikTok Shop GMV Max, measured against real sales, not only platform ROI.
 short: Reach buyers on TikTok with creative that feels native, and measure what it really sells.
 intro: TikTok Ads Manager and TikTok Shop campaigns for Malaysian brands, from Spark Ads and lead generation to GMV Max, with creative built for the feed and results checked against real sales.
@@ -49,6 +49,26 @@ faqs:
     answer: No. Reach and sales depend on creative, product, price and timing. I commit to structured testing and honest measurement.
   - question: Who owns the TikTok accounts?
     answer: You do. Ads Manager, Business Center and TikTok Shop stay in your name, and I work through access you can remove.
+pricing:
+  headline: Fixed monthly fee, from RM800.
+  summary: One flat management fee, not a percentage of your ad spend. AI agents do the daily account work, so the fee stays lower than a traditional agency's while Wayne still approves every change.
+  items:
+    - label: Management fee
+      value: From RM800/mo
+      note: Fixed monthly fee. Covers setup review, campaign management, weekly optimisation and a monthly report.
+    - label: Ad budget
+      value: From RM1,000/mo
+      note: Paid directly to TikTok from your own account. RM1,500+ a month is recommended for faster learning.
+    - label: Contract
+      value: Month to month
+      note: No long lock-in. The ad account, Pixel data and assets stay in your name.
+    - label: Prefer leads delivered?
+      value: From RM2,500/mo
+      note: Lead packages include the ad spend and use whichever channels bring the cheapest real leads. See the pricing page.
+  footnote: The exact fee depends on the number of campaigns, audiences and languages, and whether tracking or landing pages need fixing first. You get it in writing before anything starts. Prices exclude any applicable tax.
+  offer:
+    price: "800"
+    description: TikTok Ads management, fixed monthly fee from RM800. Ad spend is paid separately to TikTok.
 process:
   - title: Audit account and content
     description: Review Ads Manager, Pixel or Shop setup, past videos and what has already worked organically.

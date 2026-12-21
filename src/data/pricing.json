@@ -1,0 +1,100 @@
+{
+  "packages": [
+    {
+      "id": "b2c-starter",
+      "audience": "b2c",
+      "name": "B2C Starter",
+      "leads": 50,
+      "leadLabel": "50 leads a month",
+      "price": 2500,
+      "priceLabel": "RM2,500",
+      "perLead": "About RM50 per lead",
+      "topUp": "Extra leads at RM50 each",
+      "bestFor": "Local businesses starting lead generation: clinics, beauty, tuition, home services, renovation.",
+      "featured": false
+    },
+    {
+      "id": "b2c-growth",
+      "audience": "b2c",
+      "name": "B2C Growth",
+      "leads": 120,
+      "leadLabel": "120 leads a month",
+      "price": 4800,
+      "priceLabel": "RM4,800",
+      "perLead": "About RM40 per lead",
+      "topUp": "Extra leads at RM40 each",
+      "bestFor": "Businesses whose team can follow up more enquiries every month and want a lower cost per lead.",
+      "featured": true
+    },
+    {
+      "id": "b2b",
+      "audience": "b2b",
+      "name": "B2B Qualified Leads",
+      "leads": 20,
+      "leadLabel": "20 qualified leads a month",
+      "price": 4000,
+      "priceLabel": "RM4,000",
+      "perLead": "About RM200 per qualified lead",
+      "topUp": "Extra qualified leads at RM200 each",
+      "bestFor": "B2B services with a clear ideal customer: industry, company size and the decision maker you need to reach.",
+      "featured": true
+    },
+    {
+      "id": "b2b-custom",
+      "audience": "b2b",
+      "name": "B2B Custom Volume",
+      "leads": 0,
+      "leadLabel": "More than 20 qualified leads",
+      "price": 0,
+      "priceLabel": "Quote",
+      "perLead": "Priced on your target and market",
+      "topUp": "Volume agreed per quarter",
+      "bestFor": "Larger sales teams, several markets or high-value deals where one lead is worth thousands.",
+      "featured": false
+    }
+  ],
+  "included": [
+    "Ad spend, up to the cap written in your agreement",
+    "Channel choice: Google, Meta, TikTok, LinkedIn or email outreach, picked by the data",
+    "Landing page and lead form built for your offer",
+    "Call, WhatsApp and form tracking",
+    "Daily cost-per-lead tracking by AI agents",
+    "Instant lead alerts to you",
+    "Weekly lead report and a monthly review call with Wayne"
+  ],
+  "steps": [
+    { "title": "Tell me your target", "copy": "How many leads you need each month, who your customer is and the area you serve. I check whether a package fits your market before you pay anything." },
+    { "title": "Calibration month", "copy": "Month one finds your real cost per lead. Campaigns run on more than one channel, and the agents measure which ones bring real enquiries. Leads in this month are best effort." },
+    { "title": "Leads on target", "copy": "From month two the lead target is committed. Budget keeps moving to the campaigns that bring the cheapest qualified leads." },
+    { "title": "Top up when you want more", "copy": "Need more leads than the package? Extra leads are billed at the package rate, so growing never needs a new contract." }
+  ],
+  "rules": [
+    { "label": "Minimum term", "value": "3 months", "note": "One calibration month plus two months on target." },
+    { "label": "Billing", "value": "Monthly, in advance", "note": "Ad spend is included, so the fee is paid before the month starts." },
+    { "label": "Ad spend", "value": "Included, with a cap", "note": "The cap is written in your agreement. If your market costs more than expected, we lower the target or move up a package together. No surprise bills." },
+    { "label": "Ownership", "value": "Your leads are yours", "note": "Package ads run in Wayne Omni accounts. Your leads, customer data and landing page content belong to you." }
+  ],
+  "leadDefinition": {
+    "b2c": [
+      "A real phone number or WhatsApp you can reach",
+      "Inside the area you serve",
+      "Asking about a service you actually offer",
+      "Not a repeat of the same person within 30 days",
+      "Not spam, a job seeker or a sales pitch"
+    ],
+    "b2b": [
+      "Everything in a B2C lead, plus:",
+      "The company matches the ideal customer we agree on (industry, size, location)",
+      "The contact makes or influences the buying decision",
+      "They asked for a quote, a proposal or a call"
+    ],
+    "replacement": "Mark an invalid lead within 7 days. Once checked, it is replaced free and does not count toward your target.",
+    "yourPart": "Your team replies to leads within 24 hours and marks each one in a shared sheet each week. Sales follow-up and closing stay with you, and the feedback helps the agents find better leads."
+  },
+  "singleChannel": [
+    { "name": "Google Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to Google by you", "href": "/services/google-ads/" },
+    { "name": "Meta Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to Meta by you", "href": "/services/meta-ads/" },
+    { "name": "TikTok Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to TikTok by you", "href": "/services/tiktok-ads/" },
+    { "name": "Landing page or website", "price": "Quote", "budget": "One-off build, priced on scope", "href": "/services/website-development/" }
+  ]
+}

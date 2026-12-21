@@ -44,8 +44,6 @@ If you change bid strategies or restructure campaigns often, that timeline resta
 | Weeks 5–8 | Performance steadier; enough data for decisions | Shift budget to the best keywords; test new ad copy |
 | Months 2–3 | Stable baseline cost per enquiry | Consider automated bidding or scaling budget |
 
-A real reference point: a dental clinic Wayne Omni manages (KamiDental) now gets patient enquiries at about **RM7 to RM9 per lead** on roughly **RM1,200 a month** in Google Search spend. That number came from steady weekly cleanup, not from the first week.
-
 ## What Google says about the learning period
 
 When you use automated bidding (Smart Bidding), Google shows a **"Learning"** status after major changes. According to [Google's help page on the learning period](https://support.google.com/google-ads/answer/13020501):

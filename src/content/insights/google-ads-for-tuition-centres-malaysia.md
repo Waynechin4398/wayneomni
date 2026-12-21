@@ -117,7 +117,7 @@ Then, each month, compare conversions with the actual result: how many enquiries
 
 For one centre, about **RM1,000 to RM1,500 a month** in ad spend is a sensible start for two or three campaigns, with more during enrolment peaks. Check Google Keyword Planner for your area and subjects before you set the budget. Our guide to [Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/) explains the management side.
 
-We don't have a tuition centre result to publish yet, so we won't quote a cost per lead for this industry. Our one published reference is a dental clinic that gets enquiries at about RM7 to RM9 per lead on roughly RM1,200 a month in Google Search spend. Tuition is also local and search-driven, but your numbers will depend on your area, levels and competition. Measure **cost per enrolled student** over a term, since one student often stays for months or years.
+We don't have a tuition centre result to publish yet, so we won't quote a cost per lead for this industry. Tuition is local and search-driven, and your numbers will depend on your area, levels and competition. Measure **cost per enrolled student** over a term, since one student often stays for months or years.
 
 ## Frequently asked questions
 
