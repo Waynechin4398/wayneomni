@@ -12,7 +12,7 @@ const views = [
 ] as const;
 
 const faqs = [
-  { question: "How does Wayne Omni charge for lead generation?", answer: "You pay one monthly fee based on the number of leads you need. The fee already includes the ad spend (up to a cap written in your agreement), the landing page, tracking, daily optimisation and reporting. B2C packages start from RM2,500 a month for 50 leads. B2B starts from RM4,000 a month for 20 qualified leads." },
+  { question: "How does Wayne Omni charge for lead generation?", answer: "You pay one monthly fee based on the number of leads you need. The fee already includes the ad spend (up to a cap written in your agreement), the landing page, tracking, daily optimisation and reporting. B2C packages start from RM3,087 a month for 30 leads. B2B starts from RM3,746 a month for 10 qualified leads. We commit to a number of leads, not a price per lead." },
   { question: "Why is the first month not a guaranteed number of leads?", answer: "Every market has a different cost per lead. The first month is a calibration month: campaigns run on more than one channel and the AI agents measure which ones bring real enquiries at what cost. From month two the lead target is committed." },
   { question: "What if leads in my industry cost more than expected?", answer: "Ad spend has a cap in your agreement. If calibration shows your market costs more, we agree on either a lower monthly target at the same fee or a bigger package. You never get a surprise ad bill." },
   { question: "What counts as a lead?", answer: "A B2C lead is a real, reachable person in your service area asking about a service you offer, not a repeat within 30 days and not spam. A B2B qualified lead also has to fit your agreed ideal customer, be a decision maker or influencer, and ask for a quote, proposal or call. Invalid leads reported within 7 days are replaced free." },
@@ -34,10 +34,10 @@ const offerSchema = {
     "@type": "OfferCatalog",
     name: "Wayne Omni pricing",
     itemListElement: [
-      ...pricing.packages.filter((p) => p.price > 0).map((p) => ({
+      ...pricing.packages.map((p) => ({
         "@type": "Offer",
         name: `${p.name}: ${p.leadLabel}`,
-        description: `${p.bestFor} ${p.topUp}.`,
+        description: `${p.bestFor} Ad spend included up to the cap in the agreement.`,
         priceCurrency: "MYR",
         priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "MYR", unitText: "MONTH", valueAddedTaxIncluded: false },
       })),
@@ -90,23 +90,17 @@ const offerSchema = {
         <div class="plan-grid">
           {pricing.packages.filter((p) => p.audience === view.id).map((plan) => (
             <article class:list={["plan-card", { "is-featured": plan.featured }]}>
-              {plan.featured && <span class="plan-flag">{view.id === "b2c" ? "Lowest cost per lead" : "Most chosen"}</span>}
+              {plan.featured && <span class="plan-flag">Most chosen</span>}
               <h4>{plan.name}</h4>
               <p class="plan-leads">{plan.leadLabel}</p>
               <p class="plan-price">
-                {plan.price > 0 ? (<><small>from</small> {plan.priceLabel}<small>/month</small></>) : plan.priceLabel}
+                <small>from</small> {plan.priceLabel}<small>/month</small>
               </p>
-              <p class="plan-per">{plan.perLead} · all-in</p>
+              <p class="plan-per">Ad spend included · all-in</p>
               <p class="plan-best">{plan.bestFor}</p>
               <ul class="plan-included">
-                {plan.price > 0 ? pricing.included.map((item) => <li>{item}</li>) : (
-                  <>
-                    <li>Everything in the B2B package</li>
-                    <li>LinkedIn and email outreach at higher volume</li>
-                    <li>Targets set per market or product line</li>
-                  </>
-                )}
-                <li class="plan-topup">{plan.topUp}</li>
+                {pricing.included.map((item) => <li>{item}</li>)}
+                <li class="plan-topup">{plan.next}</li>
               </ul>
               <a class:list={["button", plan.featured ? "primary" : "ghost"]} href={`/contact/?package=${plan.id}#audit`} data-ga-event="pricing_cta" data-ga-method={plan.id} data-ga-location="pricing_card">
                 Get my lead plan <span aria-hidden="true">↗</span>

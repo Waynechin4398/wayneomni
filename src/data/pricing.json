@@ -4,52 +4,72 @@
       "id": "b2c-starter",
       "audience": "b2c",
       "name": "B2C Starter",
-      "leads": 50,
-      "leadLabel": "50 leads a month",
-      "price": 2500,
-      "priceLabel": "RM2,500",
-      "perLead": "About RM50 per lead",
-      "topUp": "Extra leads at RM50 each",
-      "bestFor": "Local businesses starting lead generation: clinics, beauty, tuition, home services, renovation.",
+      "leads": 30,
+      "leadLabel": "30 leads a month",
+      "price": 3087,
+      "priceLabel": "RM3,087",
+      "bestFor": "Local businesses testing lead generation for one main service in one area: clinics, beauty, tuition, home services.",
+      "next": "Need more? Move up to Growth from any month.",
       "featured": false
     },
     {
       "id": "b2c-growth",
       "audience": "b2c",
       "name": "B2C Growth",
+      "leads": 60,
+      "leadLabel": "60 leads a month",
+      "price": 5618,
+      "priceLabel": "RM5,618",
+      "bestFor": "Businesses with a team that can follow up a steady flow of enquiries every week.",
+      "next": "Need more? Move up to Scale from any month.",
+      "featured": true
+    },
+    {
+      "id": "b2c-scale",
+      "audience": "b2c",
+      "name": "B2C Scale",
       "leads": 120,
       "leadLabel": "120 leads a month",
-      "price": 4800,
-      "priceLabel": "RM4,800",
-      "perLead": "About RM40 per lead",
-      "topUp": "Extra leads at RM40 each",
-      "bestFor": "Businesses whose team can follow up more enquiries every month and want a lower cost per lead.",
-      "featured": true
+      "price": 10486,
+      "priceLabel": "RM10,486",
+      "bestFor": "Several outlets, services or areas, with a sales team ready for high volume.",
+      "next": "More than 120 a month? Ask for a custom target.",
+      "featured": false
     },
     {
-      "id": "b2b",
+      "id": "b2b-starter",
       "audience": "b2b",
-      "name": "B2B Qualified Leads",
+      "name": "B2B Starter",
+      "leads": 10,
+      "leadLabel": "10 qualified leads a month",
+      "price": 3746,
+      "priceLabel": "RM3,746",
+      "bestFor": "B2B services testing one offer with one ideal customer profile.",
+      "next": "Need more? Move up to Growth from any month.",
+      "featured": false
+    },
+    {
+      "id": "b2b-growth",
+      "audience": "b2b",
+      "name": "B2B Growth",
       "leads": 20,
       "leadLabel": "20 qualified leads a month",
-      "price": 4000,
-      "priceLabel": "RM4,000",
-      "perLead": "About RM200 per qualified lead",
-      "topUp": "Extra qualified leads at RM200 each",
+      "price": 6837,
+      "priceLabel": "RM6,837",
       "bestFor": "B2B services with a clear ideal customer: industry, company size and the decision maker you need to reach.",
+      "next": "Need more? Move up to Scale from any month.",
       "featured": true
     },
     {
-      "id": "b2b-custom",
+      "id": "b2b-scale",
       "audience": "b2b",
-      "name": "B2B Custom Volume",
-      "leads": 0,
-      "leadLabel": "More than 20 qualified leads",
-      "price": 0,
-      "priceLabel": "Quote",
-      "perLead": "Priced on your target and market",
-      "topUp": "Volume agreed per quarter",
-      "bestFor": "Larger sales teams, several markets or high-value deals where one lead is worth thousands.",
+      "name": "B2B Scale",
+      "leads": 40,
+      "leadLabel": "40 qualified leads a month",
+      "price": 12964,
+      "priceLabel": "RM12,964",
+      "bestFor": "Larger sales teams, several markets or product lines, or high-value deals.",
+      "next": "More than 40 a month? Ask for a custom target.",
       "featured": false
     }
   ],
@@ -63,16 +83,44 @@
     "Weekly lead report and a monthly review call with Wayne"
   ],
   "steps": [
-    { "title": "Tell me your target", "copy": "How many leads you need each month, who your customer is and the area you serve. I check whether a package fits your market before you pay anything." },
-    { "title": "Calibration month", "copy": "Month one finds your real cost per lead. Campaigns run on more than one channel, and the agents measure which ones bring real enquiries. Leads in this month are best effort." },
-    { "title": "Leads on target", "copy": "From month two the lead target is committed. Budget keeps moving to the campaigns that bring the cheapest qualified leads." },
-    { "title": "Top up when you want more", "copy": "Need more leads than the package? Extra leads are billed at the package rate, so growing never needs a new contract." }
+    {
+      "title": "Tell me your target",
+      "copy": "How many leads you need each month, who your customer is and the area you serve. I check whether a package fits your market before you pay anything."
+    },
+    {
+      "title": "Calibration month",
+      "copy": "Month one finds your real cost per lead. Campaigns run on more than one channel, and the agents measure which ones bring real enquiries. Leads in this month are best effort."
+    },
+    {
+      "title": "Leads on target",
+      "copy": "From month two the lead target is committed. Budget keeps moving to the campaigns that bring the cheapest qualified leads."
+    },
+    {
+      "title": "Move up when you want more",
+      "copy": "Need more leads than your package? Move to the next package from the following month. The lead target and the ad spend grow together, with no new contract."
+    }
   ],
   "rules": [
-    { "label": "Minimum term", "value": "3 months", "note": "One calibration month plus two months on target." },
-    { "label": "Billing", "value": "Monthly, in advance", "note": "Ad spend is included, so the fee is paid before the month starts." },
-    { "label": "Ad spend", "value": "Included, with a cap", "note": "The cap is written in your agreement. If your market costs more than expected, we lower the target or move up a package together. No surprise bills." },
-    { "label": "Ownership", "value": "Your leads are yours", "note": "Package ads run in Wayne Omni accounts. Your leads, customer data and landing page content belong to you." }
+    {
+      "label": "Minimum term",
+      "value": "3 months",
+      "note": "One calibration month plus two months on target."
+    },
+    {
+      "label": "Billing",
+      "value": "Monthly, in advance",
+      "note": "Ad spend is included, so the fee is paid before the month starts."
+    },
+    {
+      "label": "Ad spend",
+      "value": "Included, with a cap",
+      "note": "The cap is written in your agreement. If your market costs more than expected, we lower the target or move up a package together. No surprise bills."
+    },
+    {
+      "label": "Ownership",
+      "value": "Your leads are yours",
+      "note": "Package ads run in Wayne Omni accounts. Your leads, customer data and landing page content belong to you."
+    }
   ],
   "leadDefinition": {
     "b2c": [
@@ -92,9 +140,29 @@
     "yourPart": "Your team replies to leads within 24 hours and marks each one in a shared sheet each week. Sales follow-up and closing stay with you, and the feedback helps the agents find better leads."
   },
   "singleChannel": [
-    { "name": "Google Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to Google by you", "href": "/services/google-ads/" },
-    { "name": "Meta Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to Meta by you", "href": "/services/meta-ads/" },
-    { "name": "TikTok Ads management", "price": "From RM800/mo", "budget": "Ad budget from RM1,000/mo, paid to TikTok by you", "href": "/services/tiktok-ads/" },
-    { "name": "Landing page or website", "price": "Quote", "budget": "One-off build, priced on scope", "href": "/services/website-development/" }
+    {
+      "name": "Google Ads management",
+      "price": "From RM800/mo",
+      "budget": "Ad budget from RM1,000/mo, paid to Google by you",
+      "href": "/services/google-ads/"
+    },
+    {
+      "name": "Meta Ads management",
+      "price": "From RM800/mo",
+      "budget": "Ad budget from RM1,000/mo, paid to Meta by you",
+      "href": "/services/meta-ads/"
+    },
+    {
+      "name": "TikTok Ads management",
+      "price": "From RM800/mo",
+      "budget": "Ad budget from RM1,000/mo, paid to TikTok by you",
+      "href": "/services/tiktok-ads/"
+    },
+    {
+      "name": "Landing page or website",
+      "price": "Quote",
+      "budget": "One-off build, priced on scope",
+      "href": "/services/website-development/"
+    }
   ]
 }

@@ -90,11 +90,16 @@ A third model sits between the two. You agree a monthly lead target, pay one fix
 
 This is how Wayne Omni's lead packages work. The public prices on our [pricing page](/pricing/):
 
-| Package | Leads per month | From | Works out to |
-| --- | --- | --- | --- |
-| B2C Starter | 50 | RM2,500/month | About RM50 per lead |
-| B2C Growth | 120 | RM4,800/month | About RM40 per lead |
-| B2B Qualified Leads | 20 qualified leads | RM4,000/month | About RM200 per qualified lead |
+| Package | Leads per month | From |
+| --- | --- | --- |
+| B2C Starter | 30 | RM3,087/month |
+| B2C Growth | 60 | RM5,618/month |
+| B2C Scale | 120 | RM10,486/month |
+| B2B Starter | 10 qualified leads | RM3,746/month |
+| B2B Growth | 20 qualified leads | RM6,837/month |
+| B2B Scale | 40 qualified leads | RM12,964/month |
+
+We commit to a number of leads, not a price per lead.
 
 The fee includes ad spend up to a cap written in the agreement. The first month is a **calibration month** to find your real cost per lead; from month two the target is committed. There's a **3-month minimum**, and billing is monthly in advance.
 
@@ -115,12 +120,12 @@ Not sure how many leads you actually need? Work backwards from your sales target
 
 ### An illustrative comparison
 
-Here's an example, not client data. Say a tuition centre needs about 50 enquiries a month.
+Here's an example, not client data. Say a tuition centre needs about 30 enquiries a month.
 
-- **Retainer route:** RM800 management + RM1,500 ad spend = RM2,300. If the campaign brings 40 enquiries, that's about RM58 each; if it brings 70, about RM33 each. The centre carries the swing.
-- **Lead package route:** RM2,500 for a 50-lead target, ad spend included. After the calibration month, the centre knows it's paying about RM50 per lead.
+- **Retainer route:** RM800 management + RM1,500 ad spend = RM2,300. If the campaign brings 45 enquiries, that's about RM51 each; if it brings 15, about RM153 each. The centre carries the swing.
+- **Lead package route:** RM3,087 for a 30-lead target, ad spend included. It costs more on paper because the agency carries the risk of a bad month. After the calibration month, the centre knows how many leads the fee buys.
 
-Neither is "cheaper" in every month. The question is whether you'd rather carry the risk and keep full control, or pay a known price per enquiry.
+Neither is "cheaper" in every month. The question is whether you'd rather carry the risk and keep full control, or pay a known fee for a known number of enquiries.
 
 ## Questions to ask before you sign
 
@@ -140,7 +145,7 @@ Neither is better for everyone. Pay per lead reduces your spend risk but needs a
 
 ### How much does pay per lead cost in Malaysia?
 
-It depends on the industry and how a lead is defined. Wayne Omni's B2C packages work out to about RM40 to RM50 per lead, and B2B to about RM200 per qualified lead. Prices from other providers vary widely, so compare lead definitions, not only the price.
+It depends on the industry and how a lead is defined. Wayne Omni does not price per lead: its packages commit a number of leads for a fixed monthly fee, from RM3,087 for 30 B2C leads and from RM3,746 for 10 B2B qualified leads. Prices from other providers vary widely, so compare lead definitions, not only the price.
 
 ### Do I own the leads in a pay-per-lead model?
 

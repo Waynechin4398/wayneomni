@@ -6,7 +6,7 @@ import pricing from "../data/pricing.json";
 interface Props { location?: string; }
 const { location = "growth_check" } = Astro.props;
 
-const plans = Object.fromEntries(pricing.packages.map((p) => [p.id, { name: p.name, leads: p.leadLabel, price: p.price > 0 ? `From ${p.priceLabel}/month, ad spend included` : "Priced on your target", short: p.bestFor, audience: p.audience }]));
+const plans = Object.fromEntries(pricing.packages.map((p) => [p.id, { name: p.name, leads: p.leadLabel, price: `From ${p.priceLabel}/month, ad spend included`, short: p.bestFor, audience: p.audience }]));
 const whatsappBase = site.whatsappUrl.split("?")[0];
 
 const steps = [
@@ -92,8 +92,9 @@ const steps = [
   };
 
   const recommend = (audience: string, volume: string) => {
-    if (audience === "b2b") return volume === "s" ? "b2b" : "b2b-custom";
-    return volume === "s" || volume === "m" ? "b2c-starter" : "b2c-growth";
+    if (audience === "b2b") return volume === "s" ? "b2b-growth" : "b2b-scale";
+    if (volume === "s") return "b2c-starter";
+    return volume === "m" ? "b2c-growth" : "b2c-scale";
   };
 
   const setupGrowthCheck = () => {
