@@ -38,7 +38,7 @@ This guide explains how each model works, what you actually pay, where each one 
 | | Monthly retainer | Pure pay per lead | Hybrid lead package |
 | --- | --- | --- | --- |
 | What you pay | Fixed fee + your own ad spend | A price per lead delivered | Fixed monthly fee, ad spend included, for a lead target |
-| Who carries ad spend risk | You | The agency | Shared, with a written cap |
+| Who carries ad spend risk | You | The agency | The agency, after a calibration period |
 | Cost per lead known in advance | No | Yes | Yes, after a calibration period |
 | Control over ad accounts | High (account in your name) | Low (agency's account) | Medium (agency runs ads, you own the leads) |
 | Risk of junk leads | Lower, but you still pay if leads are poor | Higher, unless lead rules are strict | Lower, if invalid leads are replaced |
@@ -101,7 +101,7 @@ This is how Wayne Omni's lead packages work. The public prices on our [pricing p
 
 We commit to a number of leads, not a price per lead.
 
-The fee includes ad spend up to a cap written in the agreement. The first month is a **calibration month** to find your real cost per lead; from month two the target is committed. There's a **3-month minimum**, and billing is monthly in advance.
+The fee includes all ad spend. The first month is a **calibration month** to find your real cost per lead; from month two the target is committed and the cost risk is ours: if leads cost more than planned, we pay the extra ad spend. There's a **3-month minimum**, and billing is monthly in advance.
 
 What makes a hybrid model safer than pure pay per lead is the written **lead definition**. For our B2C packages, a lead must have a reachable phone or WhatsApp number, be inside your service area, ask about a service you offer, not repeat within 30 days, and not be spam, a job seeker or a sales pitch. Invalid leads marked within 7 days are replaced free. Your part is replying within 24 hours and marking each lead's outcome weekly.
 
@@ -134,7 +134,7 @@ Neither is "cheaper" in every month. The question is whether you'd rather carry 
 3. **Are leads exclusive to me?** Make sure they aren't shared or resold.
 4. **Who owns the data and landing pages?** Your leads and customer data should belong to you.
 5. **What's the minimum term, and what if targets are missed?**
-6. **Is ad spend included, and is there a cap?** Avoid open-ended "ad spend top-ups".
+6. **Is ad spend included, and who pays if leads cost more than planned?** Avoid open-ended "ad spend top-ups".
 7. **What reporting will I get?** Weekly lead lists beat monthly click summaries.
 
 ## Frequently asked questions

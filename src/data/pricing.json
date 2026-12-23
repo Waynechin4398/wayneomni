@@ -74,7 +74,7 @@
     }
   ],
   "included": [
-    "Ad spend, up to the cap written in your agreement",
+    "All ad spend, with no top-up bills",
     "Channel choice: Google, Meta, TikTok, LinkedIn or email outreach, picked by the data",
     "Landing page and lead form built for your offer",
     "Call, WhatsApp and form tracking",
@@ -93,7 +93,7 @@
     },
     {
       "title": "Leads on target",
-      "copy": "From month two the lead target is committed. Budget keeps moving to the campaigns that bring the cheapest qualified leads."
+      "copy": "From month two the lead target is committed. Budget keeps moving to the campaigns that bring the cheapest qualified leads. From here the cost risk is mine: if leads cost more than planned, I pay the extra ad spend."
     },
     {
       "title": "Move up when you want more",
@@ -113,8 +113,8 @@
     },
     {
       "label": "Ad spend",
-      "value": "Included, with a cap",
-      "note": "The cap is written in your agreement. If your market costs more than expected, we lower the target or move up a package together. No surprise bills."
+      "value": "Included",
+      "note": "From month two the cost risk is mine. If leads cost more than planned, I pay the extra ad spend and your fee stays the same."
     },
     {
       "label": "Ownership",
