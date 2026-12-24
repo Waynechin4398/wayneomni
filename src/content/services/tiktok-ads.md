@@ -63,7 +63,7 @@ pricing:
       value: Month to month
       note: No long lock-in. The ad account, Pixel data and assets stay in your name.
     - label: Prefer leads delivered?
-      value: From RM2,500/mo
+      value: From RM3,087/mo
       note: Lead packages include the ad spend and use whichever channels bring the cheapest real leads. See the pricing page.
   footnote: The exact fee depends on the number of campaigns, audiences and languages, and whether tracking or landing pages need fixing first. You get it in writing before anything starts. Prices exclude any applicable tax.
   offer:

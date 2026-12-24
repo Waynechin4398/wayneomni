@@ -15,10 +15,10 @@ import LeadLedger from "../components/LeadLedger.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import site from "../data/site.json";
 
-const previewPlans = ["b2c-starter", "b2c-growth", "b2b"].map((id) => pricing.packages.find((p) => p.id === id)!);
+const previewPlans = ["b2c-starter", "b2c-growth", "b2b-starter"].map((id) => pricing.packages.find((p) => p.id === id)!);
 const faqs = [
   { question: "What does Wayne Omni do?", answer: "Wayne Omni is a lead generation company in Malaysia. You tell us how many leads you need each month. We set the target, choose the channels (Google, Meta, TikTok, LinkedIn or outreach), pay the ad spend from your monthly fee and deliver leads that meet a written definition." },
-  { question: "How much does lead generation cost?", answer: "B2C packages start from RM2,500 a month for 50 leads and RM4,800 a month for 120 leads. B2B starts from RM4,000 a month for 20 qualified leads. Ad spend is included up to a cap in your agreement. Extra leads are billed at the package rate." },
+  { question: "How much does lead generation cost?", answer: "B2C packages start from RM3,087 a month for 30 leads, RM5,618 for 60 leads and RM10,486 for 120 leads. B2B starts from RM3,746 a month for 10 qualified leads. Ad spend is included, and from month two the cost risk is mine. Need more leads? Move up a package from the next month." },
   { question: "How do the AI agents help?", answer: "They read spend and leads on every campaign every day, work out the real cost per lead, and propose moving budget from campaigns that do not bring enquiries to the ones that do. Wayne reviews and approves every change, so the money keeps going to the right campaigns." },
   { question: "Do you guarantee the number of leads?", answer: "The first month is a calibration month to find your real cost per lead. From month two the monthly lead target is committed, and invalid leads are replaced free. We commit to leads, not to sales, because closing stays with your team." },
   { question: "Can I hire you for one channel only?", answer: "Yes. Google Ads, Meta Ads or TikTok Ads management starts from RM800 a month, with your ad budget (from RM1,000 a month) paid to the platform from your own account." },
@@ -42,7 +42,7 @@ const faqs = [
           <a class="button ghost" href="/pricing/">See pricing <span aria-hidden="true">↗</span></a>
         </div>
         <ul class="hero-proofline" aria-label="Pricing at a glance">
-          <li>B2C from RM2,500/mo</li><li>B2B from RM4,000/mo</li><li>Ad spend included</li><li>Google Ads from RM800</li>
+          <li>B2C from RM3,087/mo</li><li>B2B from RM3,746/mo</li><li>Ad spend included</li><li>Google Ads from RM800</li>
         </ul>
       </div>
       <a class="hero-sticker" href="#growth-check" aria-label="Take the 30-second lead plan check">
@@ -105,7 +105,7 @@ const faqs = [
   <section class="home-plans section" id="plans" aria-labelledby="plans-home-title">
     <div class="section-intro">
       <div><span class="section-number">03</span><span class="eyebrow">Lead packages</span></div>
-      <div><h2 id="plans-home-title">One fee. Ad spend included.</h2><p>Separate packages for businesses that sell to consumers (B2C) and to companies (B2B). Extra leads are billed at the package rate.</p></div>
+      <div><h2 id="plans-home-title">One fee. Ad spend included.</h2><p>Separate packages for businesses that sell to consumers (B2C) and to companies (B2B). Each package commits to a number of leads a month, for a fixed fee.</p></div>
     </div>
     <div class="plan-grid">
       {previewPlans.map((plan) => (
@@ -113,7 +113,7 @@ const faqs = [
           <h4>{plan.name.replace(/^(B2C|B2B) /, "")}<span>{plan.audience.toUpperCase()}</span></h4>
           <p class="plan-leads">{plan.leadLabel}</p>
           <p class="plan-price"><small>from</small> {plan.priceLabel}<small>/month</small></p>
-          <p class="plan-per">{plan.perLead} · all-in</p>
+          <p class="plan-per">Ad spend included · all-in</p>
           <p class="plan-best">{plan.bestFor}</p>
           <a class:list={["button", plan.id === "b2c-growth" ? "primary" : "ghost"]} href={`/pricing/?view=${plan.audience}#plans`}>See what’s included <span aria-hidden="true">↗</span></a>
         </article>

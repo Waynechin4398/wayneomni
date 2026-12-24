@@ -12,9 +12,10 @@ const views = [
 ] as const;
 
 const faqs = [
-  { question: "How does Wayne Omni charge for lead generation?", answer: "You pay one monthly fee based on the number of leads you need. The fee already includes the ad spend (up to a cap written in your agreement), the landing page, tracking, daily optimisation and reporting. B2C packages start from RM2,500 a month for 50 leads. B2B starts from RM4,000 a month for 20 qualified leads." },
+  { question: "How does Wayne Omni charge for lead generation?", answer: "You pay one monthly fee based on the number of leads you need. The fee already includes all the ad spend, the landing page, tracking, daily optimisation and reporting. B2C packages start from RM3,087 a month for 30 leads. B2B starts from RM3,746 a month for 10 qualified leads. We commit to a number of leads, not a price per lead." },
   { question: "Why is the first month not a guaranteed number of leads?", answer: "Every market has a different cost per lead. The first month is a calibration month: campaigns run on more than one channel and the AI agents measure which ones bring real enquiries at what cost. From month two the lead target is committed." },
-  { question: "What if leads in my industry cost more than expected?", answer: "Ad spend has a cap in your agreement. If calibration shows your market costs more, we agree on either a lower monthly target at the same fee or a bigger package. You never get a surprise ad bill." },
+  { question: "What if leads in my industry cost more than expected?", answer: "Month one is the calibration month: it shows what leads really cost in your market, and we confirm your monthly target before month two. From month two the cost risk is mine. If leads cost more than planned, I pay the extra ad spend. Your fee stays the same and so does your target." },
+  { question: "Why do bigger packages cost more?", answer: "Because the ad spend is inside the fee. More leads means reaching more people, so a bigger package needs a bigger ad budget, more campaigns and ad creatives, and more lead checking every week. You do not pay more for each lead as you grow: setup, tracking and reporting are shared, so bigger packages give better value." },
   { question: "What counts as a lead?", answer: "A B2C lead is a real, reachable person in your service area asking about a service you offer, not a repeat within 30 days and not spam. A B2B qualified lead also has to fit your agreed ideal customer, be a decision maker or influencer, and ask for a quote, proposal or call. Invalid leads reported within 7 days are replaced free." },
   { question: "Which channels will you use?", answer: "Whatever brings qualified leads at the lowest cost for your business: Google Search, Meta, TikTok, LinkedIn, email outreach or a mix. The channel is not fixed in advance. The AI agents compare cost per lead every day and move budget to what works, and Wayne approves every change." },
   { question: "How long is the contract?", answer: "Lead packages have a 3-month minimum: one calibration month plus two months on target. After that they run month to month. Single-channel ads management runs month to month from the start." },
@@ -34,10 +35,10 @@ const offerSchema = {
     "@type": "OfferCatalog",
     name: "Wayne Omni pricing",
     itemListElement: [
-      ...pricing.packages.filter((p) => p.price > 0).map((p) => ({
+      ...pricing.packages.map((p) => ({
         "@type": "Offer",
         name: `${p.name}: ${p.leadLabel}`,
-        description: `${p.bestFor} ${p.topUp}.`,
+        description: `${p.bestFor} All ad spend included.`,
         priceCurrency: "MYR",
         priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: "MYR", unitText: "MONTH", valueAddedTaxIncluded: false },
       })),
@@ -90,23 +91,17 @@ const offerSchema = {
         <div class="plan-grid">
           {pricing.packages.filter((p) => p.audience === view.id).map((plan) => (
             <article class:list={["plan-card", { "is-featured": plan.featured }]}>
-              {plan.featured && <span class="plan-flag">{view.id === "b2c" ? "Lowest cost per lead" : "Most chosen"}</span>}
+              {plan.featured && <span class="plan-flag">Most chosen</span>}
               <h4>{plan.name}</h4>
               <p class="plan-leads">{plan.leadLabel}</p>
               <p class="plan-price">
-                {plan.price > 0 ? (<><small>from</small> {plan.priceLabel}<small>/month</small></>) : plan.priceLabel}
+                <small>from</small> {plan.priceLabel}<small>/month</small>
               </p>
-              <p class="plan-per">{plan.perLead} · all-in</p>
+              <p class="plan-per">Ad spend included · all-in</p>
               <p class="plan-best">{plan.bestFor}</p>
               <ul class="plan-included">
-                {plan.price > 0 ? pricing.included.map((item) => <li>{item}</li>) : (
-                  <>
-                    <li>Everything in the B2B package</li>
-                    <li>LinkedIn and email outreach at higher volume</li>
-                    <li>Targets set per market or product line</li>
-                  </>
-                )}
-                <li class="plan-topup">{plan.topUp}</li>
+                {pricing.included.map((item) => <li>{item}</li>)}
+                <li class="plan-topup">{plan.next}</li>
               </ul>
               <a class:list={["button", plan.featured ? "primary" : "ghost"]} href={`/contact/?package=${plan.id}#audit`} data-ga-event="pricing_cta" data-ga-method={plan.id} data-ga-location="pricing_card">
                 Get my lead plan <span aria-hidden="true">↗</span>
@@ -124,7 +119,7 @@ const offerSchema = {
         </div>
       </div>
     ))}
-    <p class="pricing-footnote">Prices are monthly in Malaysian ringgit and depend on your industry, area and lead target. You get the exact fee, lead target and ad-spend cap in writing before anything starts. {pricing.leadDefinition.yourPart}</p>
+    <p class="pricing-footnote">Prices are monthly in Malaysian ringgit and depend on your industry, area and lead target. You get the exact fee, lead target and lead definition in writing before anything starts. Bigger packages cost more because the fee includes the ad spend, and more leads need a bigger ad budget. {pricing.leadDefinition.yourPart}</p>
   </section>
 
   <section class="pricing-steps section dark-section" aria-labelledby="steps-title">
@@ -196,7 +191,7 @@ const offerSchema = {
         <span role="columnheader">Single-channel</span>
       </div>
       <div class="compare-plans-row" role="row"><strong role="rowheader">You pay for</strong><span role="cell">A monthly lead target</span><span role="cell">Management of one platform</span></div>
-      <div class="compare-plans-row" role="row"><strong role="rowheader">Ad spend</strong><span role="cell">Included, with a cap</span><span role="cell">Paid by you to the platform</span></div>
+      <div class="compare-plans-row" role="row"><strong role="rowheader">Ad spend</strong><span role="cell">Included in the fee</span><span role="cell">Paid by you to the platform</span></div>
       <div class="compare-plans-row" role="row"><strong role="rowheader">Channels</strong><span role="cell">Chosen and changed by the data</span><span role="cell">The one you pick</span></div>
       <div class="compare-plans-row" role="row"><strong role="rowheader">Commitment</strong><span role="cell">Lead target from month two</span><span role="cell">Transparent work, no lead number</span></div>
       <div class="compare-plans-row" role="row"><strong role="rowheader">Term</strong><span role="cell">3-month minimum</span><span role="cell">Month to month</span></div>

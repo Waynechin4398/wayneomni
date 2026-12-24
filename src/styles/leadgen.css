@@ -30,7 +30,7 @@
 .plan-flag { position: absolute; top: -.85rem; left: 1.6rem; background: var(--ink); color: var(--lime); font-family: var(--mono); font-size: .64rem; text-transform: uppercase; letter-spacing: .1em; padding: .35rem .75rem; border-radius: var(--pill); }
 .plan-card h4 { font: 800 1.5rem/1.1 var(--display); letter-spacing: -.03em; margin: 0; }
 .plan-leads { font-weight: 700; margin: .5rem 0 0; font-size: 1.05rem; }
-.plan-price { font: 800 clamp(2.4rem, 4vw, 3.4rem)/1 var(--display); letter-spacing: -.05em; margin: 1.4rem 0 .4rem; }
+.plan-price { font: 800 clamp(2.2rem, 3.2vw, 3rem)/1 var(--display); letter-spacing: -.05em; margin: 1.4rem 0 .4rem; overflow-wrap: anywhere; }
 .plan-price small { font: 600 .85rem/1 var(--body); letter-spacing: 0; }
 .plan-per { font-family: var(--mono); font-size: .74rem; text-transform: uppercase; letter-spacing: .06em; margin: 0; }
 .plan-best { line-height: 1.6; margin: 1.2rem 0; padding-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
