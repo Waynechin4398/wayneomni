@@ -157,4 +157,6 @@ Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM8
 
 ---
 
+**Want this as a printable PDF?** [Get the 30-point checklist by email](/google-ads-audit-checklist/), free.
+
 **Want someone to run this checklist on your account?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%27d%20like%20a%20free%20Google%20Ads%20audit.) and I'll send you the top issues and what I would fix first.

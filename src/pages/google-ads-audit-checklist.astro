@@ -1,0 +1,114 @@
+---
+// T603 lead magnet: email form → POST /api/checklist (no AI triage, no D1).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import site from "../data/site.json";
+---
+<BaseLayout title="Free Google Ads audit checklist (PDF)" description="A free 30-point Google Ads audit checklist for Malaysian businesses: tracking, search terms, location, bidding, ads and landing pages, plus the order to fix them in.">
+  <PageHero dark eyebrow="Free checklist" title="Audit your own Google Ads in an hour." intro="30 checks in 7 sections, from tracking and search terms to location settings and landing pages, plus the order to fix what you find. A 3-page PDF you can print and tick off." />
+  <section class="brief-section" id="checklist" aria-labelledby="checklist-title">
+    <div class="brief-intro">
+      <span class="eyebrow">What's inside</span>
+      <h2 id="checklist-title">The checks I run first on any account.</h2>
+      <ul>
+        <li>Conversion tracking: are calls, forms and WhatsApp clicks really counted?</li>
+        <li>Search terms and negative keywords in English, Malay and Chinese</li>
+        <li>Location, schedule and device settings that leak budget</li>
+        <li>Bidding, budgets, ads, assets and landing pages</li>
+        <li>A priority list: what to fix first, second and third</li>
+      </ul>
+      <p>Prefer reading online? The full guide is here: <a href="/insights/google-ads-audit-checklist/">Google Ads audit checklist</a>.</p>
+    </div>
+    <div class="brief-shell">
+      <form class="project-brief" data-checklist-form action="/api/checklist" method="post">
+        <div class="form-field">
+          <label for="ck-name">First name</label>
+          <input id="ck-name" name="name" type="text" autocomplete="given-name" maxlength="120" />
+        </div>
+        <div class="form-field">
+          <label for="ck-email">Email <span aria-hidden="true">*</span></label>
+          <input id="ck-email" name="email" type="email" autocomplete="email" maxlength="254" required />
+        </div>
+        <div class="form-hp" aria-hidden="true">
+          <label for="ck-fax">Leave this empty</label>
+          <input id="ck-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="form-consent form-field-wide">
+          <input type="checkbox" name="consent" required />
+          <span>Email me the checklist. Wayne Omni may follow up once by email, as described in the <a href="/privacy/">Privacy Notice</a> and <a href="/pdpa/">PDPA notice</a>. <span aria-hidden="true">*</span></span>
+        </label>
+        {site.turnstileSiteKey && <div class="form-turnstile form-field-wide" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
+        <div class="form-actions form-field-wide">
+          <button class="button primary" type="submit">Email me the checklist <span aria-hidden="true">↗</span></button>
+          <p class="form-note">No newsletter. One email with the PDF link.</p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="brief-success" data-checklist-success hidden tabindex="-1" aria-labelledby="ck-success-title">
+        <span class="brief-success-mark" aria-hidden="true">✓</span>
+        <span class="eyebrow">Sent</span>
+        <h3 id="ck-success-title">Check your inbox.</h3>
+        <p>The link is on its way. You can also download it now.</p>
+        <div class="button-row">
+          <a class="button primary" href="/downloads/google-ads-audit-checklist.pdf" data-ga-event="checklist_pdf" data-ga-location="checklist_success">Download the PDF <span aria-hidden="true">↓</span></a>
+          <a class="button ghost" href="/pricing/">See lead plans</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  type CkWindow = Window & {
+    turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void };
+    gtag?: (...args: unknown[]) => void;
+    __onCkTurnstile?: () => void;
+  };
+  const w = window as CkWindow;
+
+  const init = () => {
+    const form = document.querySelector<HTMLFormElement>("[data-checklist-form]");
+    if (!form || form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
+    let turnstileId: string | undefined;
+    const slot = form.querySelector<HTMLElement>("[data-turnstile]");
+    if (slot) {
+      w.__onCkTurnstile = () => { if (w.turnstile) turnstileId = w.turnstile.render(slot, { sitekey: slot.dataset.sitekey, theme: "light", appearance: "interaction-only", action: "checklist" }); };
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onCkTurnstile";
+      script.async = true;
+      document.head.append(script);
+    }
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const success = document.querySelector<HTMLElement>("[data-checklist-success]");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (form.dataset.sending === "true") return;
+      const data: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => { data[key] = String(value).trim(); });
+      data.page = window.location.pathname;
+      form.dataset.sending = "true";
+      if (button) button.disabled = true;
+      if (status) status.textContent = "Sending…";
+      try {
+        const response = await fetch(form.action, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(data) });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) throw new Error(result.error || "Something went wrong. Please try again.");
+        w.gtag?.("event", "generate_lead", { lead_type: "checklist", form_location: "checklist_page" });
+        form.hidden = true;
+        if (success) { success.hidden = false; success.focus(); }
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+        if (turnstileId !== undefined) w.turnstile?.reset(turnstileId);
+      } finally {
+        form.dataset.sending = "false";
+        if (button) button.disabled = false;
+      }
+    });
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>

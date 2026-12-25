@@ -35,7 +35,7 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"
 
 const setting = (env, key) => (typeof env[key] === "string" && env[key].trim()) || DEFAULTS[key];
 
-function isAllowedOrigin(origin, requestUrl) {
+export function isAllowedOrigin(origin, requestUrl) {
   if (!origin) return true; // same-origin form posts from some browsers omit Origin
   try {
     const { hostname, protocol } = new URL(origin);
@@ -135,7 +135,7 @@ export function validateLead(body) {
   return { lead, consent, errors };
 }
 
-async function verifyTurnstile(env, token, ip) {
+export async function verifyTurnstile(env, token, ip) {
   if (!env.TURNSTILE_SECRET) return true; // not configured yet
   if (!token) return false;
   const form = new FormData();
