@@ -166,7 +166,7 @@ For most Malaysian service businesses, WhatsApp brings more enquiries because it
 
 ### Can Wayne Omni help with my landing page?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, with an ad budget from RM1,000 a month paid to Google by you, and includes landing page recommendations for each campaign. Building a new landing page is quoted separately, while our lead packages include a landing page and lead form built for your offer.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) includes landing page recommendations for each campaign, and we also build dedicated [landing pages](/services/landing-pages/) scoped to your offer and tracking needs — [request a custom plan](/contact/?service=landing-pages) to discuss both together.
 
 ---
 

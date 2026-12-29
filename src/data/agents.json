@@ -6,7 +6,7 @@
       "channel": "Spend · Leads · Lead quality",
       "daily": "Reads spend and leads for every campaign each day, works out the cost per lead, checks lead quality against your feedback and proposes where the budget should move next.",
       "approval": "Every budget move and the priorities for next week.",
-      "href": "/pricing/#measure-title"
+      "href": "/ai-agents/#the-loop"
     },
     {
       "id": "ads",
@@ -54,7 +54,7 @@
       "channel": "SEO · AEO · GEO",
       "daily": "Builds organic leads from Google and AI assistants: monitors rankings and how ChatGPT, Gemini and AI Overviews answer buyer questions, then drafts the content to close the gaps.",
       "approval": "Published content and every factual claim about your business.",
-      "href": "/ai-visibility/"
+      "href": "/services/seo-management/"
     }
   ],
   "loop": [
@@ -83,8 +83,8 @@
   "compare": [
     {
       "label": "What you pay for",
-      "old": "A channel, an ad budget and hours of work",
-      "next": "A monthly lead target"
+      "old": "Hours, channel silos and vanity reports",
+      "next": "A custom-scoped system built around qualified enquiries"
     },
     {
       "label": "Ad budget",
@@ -118,16 +118,16 @@
       "copy": "Ads, pages, messages and budget moves are reviewed by Wayne before launch. Agents measure and recommend; they do not publish on their own."
     },
     {
-      "title": "From month two, the cost risk is mine",
-      "copy": "In a lead package the ad spend is included in your fee. If leads cost more than planned, Wayne pays the difference. You never get an ad top-up bill."
+      "title": "Clear scope before anything starts",
+      "copy": "Every engagement is scoped to your market, goals and current setup. You receive the deliverables, tracking plan and fee in writing before any work begins."
     },
     {
-      "title": "Your leads stay yours",
-      "copy": "Leads, customer data and landing page content belong to you and are handled in line with Malaysia’s PDPA. Single-channel clients keep their ad accounts in their own name."
+      "title": "Your accounts and data stay yours",
+      "copy": "Your ad accounts, analytics, website, leads and customer data stay in your own name and are handled in line with Malaysia’s PDPA."
     },
     {
       "title": "A lead means a real lead",
-      "copy": "Leads are counted against a written definition. Invalid ones are replaced free. We commit to leads, not to your sales, and we will not pretend otherwise."
+      "copy": "We agree in writing on what counts as a real enquiry, track it cleanly, and report honestly. We commit to disciplined execution and transparent numbers, never fake guarantees."
     }
   ]
 }

@@ -128,7 +128,7 @@ It helps. A tenant searching "condo for rent Mont Kiara" converts better on Mont
 
 ### Can Wayne Omni manage Google Ads for property agencies or developers?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is tailored to your projects, target buyer segments and languages. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

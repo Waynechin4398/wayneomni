@@ -293,7 +293,7 @@ button { color: inherit; }
 .form-field-wide { grid-column: 1 / -1; }
 .form-field label { font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .form-field label span { color: var(--cobalt); }
-.form-field input, .form-field textarea { width: 100%; padding: .85rem .9rem; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 0; }
+.form-field input, .form-field textarea, .form-field select { width: 100%; padding: .85rem .9rem; color: var(--ink); background: var(--white); border: 2px solid var(--ink); border-radius: 0; font: inherit; }
 .form-field textarea { min-height: 180px; resize: vertical; }
 .form-field > p { margin: -.15rem 0 .2rem; color: var(--muted); font-size: .68rem; line-height: 1.6; }
 .form-actions { display: grid; gap: .75rem; }
@@ -637,8 +637,9 @@ button { color: inherit; }
   .form-field:focus-within label, .form-field.has-value label { color: var(--cobalt); transform: translate3d(-.2rem, -1rem, 0) scale(.78); }
   .form-field input::placeholder { opacity: 0; transition: opacity 200ms linear; }
   .form-field input:focus::placeholder { opacity: .55; }
-  .form-field:has(textarea) { padding-top: 2.4rem; }
-  .form-field:has(textarea) label { top: .65rem; background: transparent; }
+  .form-field:has(textarea), .form-field:has(select) { padding-top: 2.15rem; }
+  .form-field:has(textarea) label, .form-field:has(select) label { top: .5rem; left: .15rem; background: transparent; transform: none; color: var(--ink); }
+  .form-field:has(select):focus-within label, .form-field:has(select).has-value label { transform: none; color: var(--cobalt); }
   .form-field::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 2px; background: var(--cobalt); transform: scaleX(0); transform-origin: 0 50%; transition: transform 200ms var(--ease-out), background-color 200ms linear; }
   .form-field:focus-within::after { transform: scaleX(1); }
   .form-field.is-invalid { animation: motion-shake 300ms var(--ease-io) both; }

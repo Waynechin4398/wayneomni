@@ -15,13 +15,13 @@ import LeadLedger from "../components/LeadLedger.astro";
 const faqs = [
   { question: "How do AI agents improve lead generation?", answer: "They count. Every day the agents read spend, leads and lead quality for every campaign, work out what one real enquiry costs on each, and propose moving budget away from campaigns that don’t bring leads and toward the ones that do. A person, Wayne, approves each move before it happens." },
   { question: "Will AI run my ads or spend money without a human checking?", answer: "No. Agents measure, draft and recommend. Budget moves, ads, pages and messages are reviewed by Wayne before they go live, and spend follows the plan Wayne approved." },
-  { question: "Which channels do the agents use?", answer: "Google Search, Meta (Facebook and Instagram), TikTok, LinkedIn, landing pages and email or WhatsApp follow-up. In a lead package the channel mix is not fixed: it follows the cost per lead the agents measure." },
+  { question: "Which channels do the agents use?", answer: "Google Search, Meta (Facebook and Instagram), TikTok, LinkedIn, SEO and AI search visibility, landing pages and email or WhatsApp follow-up. The channel mix is scoped to your market and guided by the cost per lead and search data the agents measure." },
   { question: "How do you stop cheap but useless leads from winning?", answer: "Your team marks each lead in a shared sheet every week. The Measurement Agent uses that feedback, so a campaign is judged on the cost of a real, qualified enquiry, not just the cost of a form fill." },
   { question: "What do I see each week?", answer: "A short lead report: leads delivered against target, which campaigns brought them, what changed and why, and what the agents propose next." },
   { question: "How is this different from using ChatGPT myself?", answer: "A chat tool answers one question at a time. The agents are connected to your campaigns and lead data, run the same checks every day, and are supervised by someone accountable for your monthly lead target." },
   { question: "Which languages can the campaigns run in?", answer: "English, Chinese and Bahasa Melayu, which covers most audiences in Malaysia. Campaigns are planned per audience, not translated word for word." },
   { question: "What happens to my leads and customer data?", answer: "They belong to you and are handled in line with Malaysia’s Personal Data Protection Act (PDPA). You are told which tools process them before work starts." },
-  { question: "How do we start?", answer: "Take the lead plan check or book a 30-minute call. Tell me how many leads you need and who your customer is. I check whether a package fits your market, then send the fee, target and lead definition in writing." },
+  { question: "How do we start?", answer: "Take the lead plan check or book a 30-minute call. Tell me your goals, market and who your customer is. I review your current setup, then send a custom scope, priorities and written proposal." },
 ];
 ---
 <BaseLayout title={pages.aiAgents.title || undefined} description={pages.aiAgents.description || undefined}>
@@ -38,7 +38,7 @@ const faqs = [
         <span class="eyebrow light">What the numbers look like</span>
         <h2 id="ledger-title">One table decides where the money goes.</h2>
         <p>Every week you see the same view the agents work from: budget share, leads and lead cost against the average for each campaign, and the next move. Campaigns are judged on real enquiries, not clicks.</p>
-        <a class="button primary" href="/pricing/">See lead packages <span aria-hidden="true">↗</span></a>
+        <a class="button primary" href="/contact/">Request a custom plan <span aria-hidden="true">↗</span></a>
       </div>
       <LeadLedger dark />
     </div>
@@ -88,5 +88,5 @@ const faqs = [
 
   <FaqBlock faqs={faqs} eyebrow="AI lead generation, explained" title="Questions worth asking first." />
 
-  <CtaBand growthCheck eyebrow="Lead plan check" title="How many leads do you need?" copy="Answer three quick questions and see which package fits." />
+  <CtaBand growthCheck eyebrow="Lead plan check" title="Ready for a custom growth plan?" copy="Answer three quick questions and see which starting point fits your business." />
 </BaseLayout>

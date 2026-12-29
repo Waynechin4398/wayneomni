@@ -119,7 +119,7 @@ Google bills your payment method either automatically after costs build up or fr
 
 ### Should the management fee come out of my ad budget?
 
-No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. Wayne Omni's [Google Ads management](/services/google-ads/) is a fixed fee from RM800 a month, with ad spend from RM1,000 a month paid directly to Google.
+No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. With Wayne Omni's [Google Ads management](/services/google-ads/), your ad spend is always paid directly to Google from your own account, and management is quoted separately in writing based on scope.
 
 ### How long should I test before deciding if Google Ads works?
 

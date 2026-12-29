@@ -32,21 +32,6 @@ const serviceSchema = {
       url: pageUrl,
       areaServed: { "@type": "Country", name: "Malaysia" },
       provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
-      ...(service.data.pricing?.offer && {
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "MYR",
-          price: service.data.pricing.offer.price,
-          description: service.data.pricing.offer.description,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            priceCurrency: "MYR",
-            price: service.data.pricing.offer.price,
-            unitText: "MONTH",
-            valueAddedTaxIncluded: false,
-          },
-        },
-      }),
     },
     {
       "@type": "FAQPage",
@@ -71,7 +56,6 @@ const siblingPages = parentService
       <a href="#problems">The problem</a>
       <a href="#solutions">Solutions</a>
       {service.data.agent && <a href="#agent">The agent</a>}
-      {service.data.pricing && <a href="#pricing">Pricing</a>}
       <a href="#process">Process</a>
       <a href="#faq">FAQ</a>
     </div>
@@ -88,11 +72,12 @@ const siblingPages = parentService
     </a>
   </nav>
 
-  {(platformPages.length > 0 || parentService) && (
-    <nav class="service-platforms" aria-label="Platform pages">
+  {(platformPages.length > 0 || parentService || service.data.companionLink) && (
+    <nav class="service-platforms" aria-label="Related service pages">
       {parentService && <a href={`/services/${parentService.id}/`}>Part of {parentService.data.title} <span aria-hidden="true">↗</span></a>}
       {platformPages.map((item) => <a href={`/services/${item.id}/`}>{item.data.title} <span aria-hidden="true">↗</span></a>)}
       {siblingPages.map((item) => <a href={`/services/${item.id}/`}>{item.data.title} <span aria-hidden="true">↗</span></a>)}
+      {service.data.companionLink && <a href={service.data.companionLink.href}>{service.data.companionLink.label} <span aria-hidden="true">↗</span></a>}
     </nav>
   )}
 
@@ -177,36 +162,13 @@ const siblingPages = parentService
     <InteractiveExplorer id="service-process" label="Walk through the engagement" dark items={service.data.process.map((step: { title: string; description: string }) => ({ ...step, label: step.title, eyebrow: "How the work moves" }))} />
   </section>
 
-  {service.data.pricing && (
-    <section class="service-pricing" id="pricing" aria-labelledby="pricing-heading">
-      <div class="service-section-heading">
-        <span class="eyebrow">Pricing</span>
-        <h2 id="pricing-heading">{service.data.pricing.headline}</h2>
-        <p>{service.data.pricing.summary}</p>
-      </div>
-      <div class="pricing-grid">
-        {service.data.pricing.items.map((item: { label: string; value: string; note?: string }) => (
-          <article class="pricing-card" data-reveal="fade-up">
-            <span class="pricing-label">{item.label}</span>
-            <strong class="pricing-value">{item.value}</strong>
-            {item.note && <p>{item.note}</p>}
-          </article>
-        ))}
-      </div>
-      {service.data.pricing.footnote && <p class="service-scope-note">{service.data.pricing.footnote}</p>}
-      <div class="pricing-actions">
-        <a class="button primary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={`service_${service.id}_pricing`}>Get a free account check on WhatsApp <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
-  )}
-
   <aside class="service-lead-offer" aria-labelledby="lead-offer-heading">
     <div>
-      <span>Or skip the channel decision</span>
-      <h2 id="lead-offer-heading">Want leads, not just {service.data.title.toLowerCase().includes("ads") || service.id === "paid-media" ? "ads management" : "a new page"}?</h2>
-      <p>Tell me how many leads you need each month. Lead packages start from RM3,087 a month with the ad spend, landing page and tracking included, and my AI agents move budget to whichever channel brings the cheapest real leads.</p>
+      <span>Custom scope · Tailored to your market</span>
+      <h2 id="lead-offer-heading">Need a custom plan for {service.data.title}?</h2>
+      <p>Tell me your goals, target customers and current setup. I’ll review your account or website first and recommend a written scope built around the channels that bring real enquiries.</p>
     </div>
-    <a class="button primary" href="/pricing/" data-ga-event="pricing_cta" data-ga-method="lead_packages" data-ga-location={`service_${service.id}_lead_offer`}>See lead packages <span aria-hidden="true">↗</span></a>
+    <a class="button primary" href={`/contact/?service=${service.id}#audit`} data-ga-event="contact_cta" data-ga-method="service_custom_plan" data-ga-location={`service_${service.id}_lead_offer`}>Request a custom plan <span aria-hidden="true">↗</span></a>
   </aside>
 
   <section class="service-faq" id="faq" aria-labelledby="faq-heading">

@@ -1,38 +1,34 @@
 {
   "home": {
-    "title": "Lead Generation Agency Malaysia",
-    "description": "Lead generation company in Malaysia. Tell us how many leads you need; one monthly fee covers the ad spend. AI agents track cost per lead daily. B2C from RM3,087/mo."
-  },
-  "pricing": {
-    "title": "Lead Generation Pricing Malaysia",
-    "description": "Lead generation packages with ad spend included: B2C from RM3,087/mo for 30 leads, B2B from RM3,746/mo for 10 qualified leads. Google Ads from RM800/mo."
+    "title": "Lead Generation, Paid Ads & SEO Agency Malaysia",
+    "description": "Lead generation, Paid Ads and SEO Management in Malaysia. AI agents track cost per lead and search visibility daily, while Wayne approves every change."
   },
   "about": {
     "title": "About",
-    "description": "Wayne Omni (Wayne Omnipotent Trading, SSM registered) is a Malaysian lead generation company: one strategist with AI agents that move budget to what brings leads."
+    "description": "Wayne Omni (Wayne Omnipotent Trading, SSM registered) is a Malaysian lead generation and digital growth partner: one strategist with AI agents working daily."
   },
   "aiAgents": {
-    "title": "How it works: AI lead generation",
-    "description": "How Wayne Omni's AI agents measure cost per lead on every campaign each day and move budget to the ones that bring real enquiries, with Wayne approving every change."
+    "title": "How it works: AI-measured marketing",
+    "description": "How Wayne Omni's AI agents monitor cost per lead, search visibility and landing pages each day so budget and effort move to what brings real enquiries."
   },
   "aiVisibility": {
     "title": "AI Visibility: SEO, AEO & GEO",
     "description": "Organic leads from Google and AI search. SEO, AEO and GEO for Malaysian businesses, run by the Wayne Omni Search Agent and reviewed by a human strategist."
   },
   "services": {
-    "title": "Ads Management & Single-Channel Services",
-    "description": "Google Ads, Meta Ads and TikTok Ads management from RM800/month, plus landing pages and websites. Or buy leads directly with a Wayne Omni lead package."
+    "title": "Paid Ads, SEO Management & Web Services",
+    "description": "Google Ads, Meta Ads, TikTok Ads, SEO Management, landing pages and websites for Malaysian businesses — run daily by AI agents and approved by Wayne."
   },
   "insights": {
     "title": "Insights",
-    "description": "Practical guides on lead generation, cost per lead, Google Ads, Meta Ads and TikTok Ads for Malaysian businesses."
+    "description": "Practical guides on lead generation, SEO, cost per lead, Google Ads, Meta Ads and TikTok Ads for Malaysian businesses."
   },
   "work": {
     "title": "Work",
     "description": "Documented Wayne Omni work across web, SEO, paid acquisition, social media, analytics and marketing automation."
   },
   "contact": {
-    "title": "Get my lead plan",
-    "description": "Tell Wayne Omni how many leads you need each month. Get a lead plan and price, or book a 30-minute call."
+    "title": "Request a custom plan",
+    "description": "Tell Wayne Omni your growth goals and target enquiries. Request a custom-scoped plan across Paid Ads, SEO Management or web, or book a 30-minute call."
   }
 }

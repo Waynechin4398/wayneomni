@@ -139,7 +139,7 @@ Yes, if you teach online, you can target a wider area with separate campaigns. K
 
 ### Can Wayne Omni manage Google Ads for my tuition centre?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is tailored to your subjects, intake seasons and catchment area. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

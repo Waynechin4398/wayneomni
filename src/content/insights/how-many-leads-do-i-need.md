@@ -83,7 +83,7 @@ Many small businesses have never measured it. Here's how to get a usable number 
 2. **Count how many became paying customers.** Include people who bought a few weeks later.
 3. **Divide customers by enquiries.** That's your close rate. If last month was unusual, use the last three months.
 
-If you have no history at all, start with a cautious guess, such as 10% for high-ticket services and 20% for low-ticket ones. Then measure it properly during your first month of marketing and update the number. If you use our [lead packages](/pricing/), the first month is a calibration month, which is a good time to measure your real close rate before you move to a bigger target.
+If you have no history at all, start with a cautious guess, such as 10% for high-ticket services and 20% for low-ticket ones. Then measure it properly during your first month of marketing and update the number. In a [custom lead generation plan](/contact/), the first month works as a calibration period to measure your real close rate and cost per lead before scaling up.
 
 ## Check your team can handle the leads
 
@@ -121,18 +121,9 @@ Once you have your number, you have two choices.
 
 **Run the ads yourself or with a channel agency.** Your monthly lead target becomes the main goal for your Google, Meta or TikTok campaigns. Track it weekly, not just the number of clicks or messages.
 
-**Buy a lead target directly.** Some providers, including Wayne Omni, sell packages built around a committed number of leads each month, after a first calibration month. Our packages come in set sizes so you can match them to your formula:
+**Work with a lead generation partner on a custom plan.** Instead of guessing channels in isolation, share your monthly target, average customer value and team capacity. Wayne Omni scopes the channel mix — across [Paid Media](/services/paid-media/), [SEO Management](/services/seo-management/) and conversion landing pages — around a clear written lead definition so every enquiry is tracked back to what brought it.
 
-| Your monthly need | Package that fits |
-|---|---|
-| Around 30 consumer leads | B2C Starter (30 leads) |
-| Around 60 consumer leads | B2C Growth (60 leads) |
-| Around 120 consumer leads | B2C Scale (120 leads) |
-| Around 10 qualified B2B leads | B2B Starter (10 qualified leads) |
-| Around 20 qualified B2B leads | B2B Growth (20 qualified leads) |
-| Around 40 qualified B2B leads | B2B Scale (40 qualified leads) |
-
-Each lead has to pass a written definition, and invalid leads marked within 7 days are replaced free. In return, your team replies to each lead within 24 hours. You can move up a package from any month as your close rate and capacity grow. See the [pricing page](/pricing/) for full details.
+Once your close rate and follow-up capacity are proven, you can scale volume month by month without rebuilding the system from scratch. [Request a custom lead plan](/contact/) to work out the right target and channel mix for your business.
 
 ## Frequently asked questions
 

@@ -49,7 +49,7 @@ This guide explains how each model works, what you actually pay, where each one 
 
 You pay the agency a fixed fee to manage your ads, and you pay Google, Meta or TikTok directly for the ad spend. Everything runs in your own ad accounts.
 
-For example, Wayne Omni's Google Ads management starts from **RM800 a month**, with an ad budget from **RM1,000 a month** that you pay to Google yourself. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing in more detail.
+For example, with Wayne Omni's [Google Ads management](/services/google-ads/), you pay Google directly for your ad budget from your own account, while management is quoted as a clear monthly scope based on your campaigns and goals. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing models in more detail.
 
 **What's good about it**
 
@@ -88,22 +88,11 @@ In practice, the common problems are:
 
 A third model sits between the two. You agree a monthly lead target, pay one fixed fee that includes the ad spend, and the agency commits to the target once it has learned your market.
 
-This is how Wayne Omni's lead packages work. The public prices on our [pricing page](/pricing/):
+In a hybrid lead-target model, the scope is quoted around your industry, area and target enquiry volume after reviewing real market costs.
 
-| Package | Leads per month | From |
-| --- | --- | --- |
-| B2C Starter | 30 | RM3,087/month |
-| B2C Growth | 60 | RM5,618/month |
-| B2C Scale | 120 | RM10,486/month |
-| B2B Starter | 10 qualified leads | RM3,746/month |
-| B2B Growth | 20 qualified leads | RM6,837/month |
-| B2B Scale | 40 qualified leads | RM12,964/month |
+The first month is typically a **calibration month** to measure real cost per lead across channels before locking in ongoing targets. Because the fee covers ad spend and optimisation, hybrid models usually carry a minimum term (often three months) and require billing in advance.
 
-We commit to a number of leads, not a price per lead.
-
-The fee includes all ad spend. The first month is a **calibration month** to find your real cost per lead; from month two the target is committed and the cost risk is ours: if leads cost more than planned, we pay the extra ad spend. There's a **3-month minimum**, and billing is monthly in advance.
-
-What makes a hybrid model safer than pure pay per lead is the written **lead definition**. For our B2C packages, a lead must have a reachable phone or WhatsApp number, be inside your service area, ask about a service you offer, not repeat within 30 days, and not be spam, a job seeker or a sales pitch. Invalid leads marked within 7 days are replaced free. Your part is replying within 24 hours and marking each lead's outcome weekly.
+What makes a hybrid model safer than pure pay per lead is a written **lead definition**. For local B2C businesses, a lead should have a reachable phone or WhatsApp number, sit inside your service area, ask about a service you offer, not repeat within 30 days, and not be spam, a job seeker or a sales pitch. Invalid leads marked within an agreed window (such as 7 days) should be replaced or credited, while your team replies promptly and logs outcomes weekly. If you want to compare whether a retainer or a custom lead generation plan makes more sense for your market, [request a custom plan](/contact/).
 
 ## Which model fits your business
 
@@ -122,8 +111,8 @@ Not sure how many leads you actually need? Work backwards from your sales target
 
 Here's an example, not client data. Say a tuition centre needs about 30 enquiries a month.
 
-- **Retainer route:** RM800 management + RM1,500 ad spend = RM2,300. If the campaign brings 45 enquiries, that's about RM51 each; if it brings 15, about RM153 each. The centre carries the swing.
-- **Lead package route:** RM3,087 for a 30-lead target, ad spend included. It costs more on paper because the agency carries the risk of a bad month. After the calibration month, the centre knows how many leads the fee buys.
+- **Retainer route:** Say RM1,500 management + RM1,500 ad spend = RM3,000. If the campaign brings 45 enquiries, that's about RM67 each; if it brings 15, about RM200 each. The centre carries the swing.
+- **Hybrid lead-target route:** A fixed all-in monthly fee for an agreed target of 30 leads, ad spend included. It often looks higher on paper than a strong retainer month because the provider carries the risk of a bad month, giving the centre a more predictable number of enquiries after calibration.
 
 Neither is "cheaper" in every month. The question is whether you'd rather carry the risk and keep full control, or pay a known fee for a known number of enquiries.
 
@@ -145,11 +134,11 @@ Neither is better for everyone. Pay per lead reduces your spend risk but needs a
 
 ### How much does pay per lead cost in Malaysia?
 
-It depends on the industry and how a lead is defined. Wayne Omni does not price per lead: its packages commit a number of leads for a fixed monthly fee, from RM3,087 for 30 B2C leads and from RM3,746 for 10 B2B qualified leads. Prices from other providers vary widely, so compare lead definitions, not only the price.
+It depends on the industry, ticket size and how strictly a lead is defined. Prices across Malaysian providers vary widely, so compare written lead definitions, exclusivity and replacement rules — not only the headline price. If you want an honest estimate for your market, [request a custom plan](/contact/).
 
 ### Do I own the leads in a pay-per-lead model?
 
-You should. Check the contract. With Wayne Omni's packages, the ads run in our accounts, but your leads, customer data and landing page content belong to you.
+You should. Always check the contract before signing. With Wayne Omni, your leads, customer data and landing page content belong to you, and on single-channel management your ad accounts stay in your own name.
 
 ### Why is there a minimum term?
 

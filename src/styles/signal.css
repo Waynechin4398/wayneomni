@@ -502,7 +502,7 @@ body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled
 .brief-section { background: var(--white); border-bottom: 2px solid var(--ink); }
 .project-brief { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: 10px 10px 0 var(--lime), 10px 10px 0 2px var(--ink); }
 .form-field label { font: 500 .74rem/1.2 var(--mono); }
-.form-field input, .form-field textarea { border-radius: 16px; border: 2px solid var(--ink); }
+.form-field input, .form-field textarea, .form-field select { border-radius: 16px; border: 2px solid var(--ink); }
 .form-field label span { color: var(--ink); }
 .brief-shell { align-self: start; min-width: 0; }
 .form-hp { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

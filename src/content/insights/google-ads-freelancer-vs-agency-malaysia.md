@@ -70,7 +70,7 @@ An agency earns its higher fee when:
 
 There is now a third option that sits between the two. A senior specialist uses AI agents to do the repetitive daily work: reading search terms, checking budgets and tracking, drafting negative keywords and preparing reports. The specialist then reviews and approves every change.
 
-You get the direct line and lower fee of a freelancer, with more consistent daily coverage than one person could manage alone. This is how [Wayne Omni's Google Ads management](/services/google-ads/) works: a fixed monthly fee from **RM800**, AI agents for the daily checks, and Wayne approving every change.
+You get the direct line of a senior specialist with more consistent daily coverage than one person could manage manually. This is how [Wayne Omni's Google Ads management](/services/google-ads/) works: a clear written scope without agency overhead, AI agents for the daily checks, and Wayne approving every change.
 
 ## 8 questions to ask before you hire anyone
 
