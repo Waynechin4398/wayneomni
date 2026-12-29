@@ -5,12 +5,14 @@
 // allowance, env.AI binding) → none. Any failure returns null and the lead alert still goes out.
 
 export const SERVICES = [
-  "Website Development",
-  "Landing Pages",
+  "SEO Management",
+  "Google Ads",
+  "Meta Ads",
+  "TikTok Ads",
   "Paid Media",
-  "Social Media",
-  "Email Marketing",
-  "CRM & Automation",
+  "Landing Pages",
+  "Website Development",
+  "AI Visibility (AEO & GEO)",
 ];
 
 const DEFAULT_WORKERS_AI_MODEL = "@cf/google/gemma-4-26b-a4b-it";

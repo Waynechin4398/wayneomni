@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import pages from "../data/pages.json";
-import pricing from "../data/pricing.json";
 import SectionIntro from "../components/SectionIntro.astro";
 import CtaBand from "../components/CtaBand.astro";
 import ResultsStrip from "../components/ResultsStrip.astro";
@@ -15,20 +14,70 @@ import LeadLedger from "../components/LeadLedger.astro";
 import FaqBlock from "../components/FaqBlock.astro";
 import site from "../data/site.json";
 
-const previewPlans = ["b2c-starter", "b2c-growth", "b2b-starter"].map((id) => pricing.packages.find((p) => p.id === id)!);
+const steps = [
+  {
+    title: "Tell me your target",
+    copy: "Share who your customer is, the area you serve and the growth you want. I review your current website or ad account before recommending a plan.",
+  },
+  {
+    title: "Build the right mix",
+    copy: "Whether you need Paid Ads, SEO Management, a focused landing page or all three, every channel is wired to real enquiry tracking from day one.",
+  },
+  {
+    title: "Measure daily & scale",
+    copy: "My AI agents check cost per lead, search visibility and tracking every day, proposing the next move while Wayne approves every change.",
+  },
+];
+
+const engagementOptions = [
+  {
+    id: "paid-ads",
+    tag: "PAID MEDIA",
+    name: "Paid Ads Management",
+    leadLabel: "Google · Meta · TikTok",
+    mode: "Custom-scoped · Direct ad accounts",
+    bestFor: "Capture immediate buyer intent and create demand with clean tracking, landing page alignment and daily search-term and creative checks.",
+    href: "/services/paid-media/",
+    ctaLabel: "Explore Paid Media",
+    featured: false,
+  },
+  {
+    id: "custom-lead-plan",
+    tag: "FULL SYSTEM",
+    name: "Custom Lead Plan",
+    leadLabel: "Ads + SEO + Landing Pages",
+    mode: "Scoped to your market & goals",
+    bestFor: "For B2C and B2B teams that want channels, conversion pages and reporting working together around qualified enquiries — quoted after a review.",
+    href: "/contact/?service=unsure#audit",
+    ctaLabel: "Request a custom plan",
+    featured: true,
+  },
+  {
+    id: "seo-management",
+    tag: "ORGANIC SEARCH",
+    name: "SEO Management",
+    leadLabel: "Google Search · Maps · AI Search",
+    mode: "Technical · Content · AEO & GEO",
+    bestFor: "Build compounding organic enquiries across English, Chinese and Bahasa Melayu with technical SEO, commercial pages and AI search visibility.",
+    href: "/services/seo-management/",
+    ctaLabel: "Explore SEO Management",
+    featured: false,
+  },
+];
+
 const faqs = [
-  { question: "What does Wayne Omni do?", answer: "Wayne Omni is a lead generation company in Malaysia. You tell us how many leads you need each month. We set the target, choose the channels (Google, Meta, TikTok, LinkedIn or outreach), pay the ad spend from your monthly fee and deliver leads that meet a written definition." },
-  { question: "How much does lead generation cost?", answer: "B2C packages start from RM3,087 a month for 30 leads, RM5,618 for 60 leads and RM10,486 for 120 leads. B2B starts from RM3,746 a month for 10 qualified leads. Ad spend is included, and from month two the cost risk is mine. Need more leads? Move up a package from the next month." },
-  { question: "How do the AI agents help?", answer: "They read spend and leads on every campaign every day, work out the real cost per lead, and propose moving budget from campaigns that do not bring enquiries to the ones that do. Wayne reviews and approves every change, so the money keeps going to the right campaigns." },
-  { question: "Do you guarantee the number of leads?", answer: "The first month is a calibration month to find your real cost per lead. From month two the monthly lead target is committed, and invalid leads are replaced free. We commit to leads, not to sales, because closing stays with your team." },
-  { question: "Can I hire you for one channel only?", answer: "Yes. Google Ads, Meta Ads or TikTok Ads management starts from RM800 a month, with your ad budget (from RM1,000 a month) paid to the platform from your own account." },
+  { question: "What does Wayne Omni do?", answer: "Wayne Omni is a lead generation and digital growth partner for Malaysian businesses. We run Paid Ads (Google, Meta, TikTok), SEO Management, AI Visibility (AEO & GEO) and conversion landing pages — measured daily by AI agents and steered by Wayne." },
+  { question: "How are engagements scoped and quoted?", answer: "Every engagement is quoted after reviewing your market, goals, target languages and current website or ad account. You receive a clear written scope, deliverables and monthly fee before any work starts, with no one-size-fits-all retainer." },
+  { question: "How do the AI agents help?", answer: "They read spend, leads, search queries and lead quality every day, spot wasted budget or technical gaps early, and propose concrete improvements. Wayne reviews and approves every change before it goes live." },
+  { question: "Do you guarantee a specific number of sales or #1 Google rankings?", answer: "No. Ad auctions, search rankings and sales closing depend on competition, offer and follow-up. What I commit to is clean conversion tracking, disciplined daily monitoring, transparent reporting and honest recommendations." },
+  { question: "Can I hire you for one service only, like Google Ads or SEO Management?", answer: "Yes. You can start with a single channel — Google Ads, Meta Ads, TikTok Ads, SEO Management or a landing page — or combine them into a connected lead generation plan. Your ad accounts, website and data always stay in your own name." },
 ];
 ---
 <BaseLayout title={pages.home.title || undefined} description={pages.home.description || undefined}>
   <section class="signal-hero" aria-labelledby="hero-title">
-    <span class="eyebrow">Lead generation · Measured by AI agents · Malaysia</span>
+    <span class="eyebrow">Lead generation · Paid Ads &amp; SEO · Malaysia</span>
     <h1 id="hero-title" class="signal-hero-title" data-no-stagger>
-      <span class="sr-only">Leads, counted. Lead generation agency in Malaysia. </span>
+      <span class="sr-only">Leads, counted. Lead generation, Paid Ads and SEO agency in Malaysia. </span>
       <span class="signal-hero-display" aria-hidden="true">
         <span class="line">Leads,</span>
         <span class="line"><span class="hero-word">c</span><HeroCharacter />unted.</span>
@@ -39,10 +88,10 @@ const faqs = [
         <p>{site.heroIntro}</p>
         <div class="button-row">
           <a class="button primary" href="#growth-check">Get my lead plan <span aria-hidden="true">↗</span></a>
-          <a class="button ghost" href="/pricing/">See pricing <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="/services/">Explore services <span aria-hidden="true">↗</span></a>
         </div>
-        <ul class="hero-proofline" aria-label="Pricing at a glance">
-          <li>B2C from RM3,087/mo</li><li>B2B from RM3,746/mo</li><li>Ad spend included</li><li>Google Ads from RM800</li>
+        <ul class="hero-proofline" aria-label="How Wayne Omni works">
+          <li>B2C &amp; B2B lead gen</li><li>Paid Ads + SEO Management</li><li>AI agents daily</li><li>Wayne steers every change</li>
         </ul>
       </div>
       <a class="hero-sticker" href="#growth-check" aria-label="Take the 30-second lead plan check">
@@ -58,8 +107,8 @@ const faqs = [
 
   <section class="proof-strip motion-marquee" aria-label="How Wayne Omni works">
     <div class="motion-marquee-track">
-      <div class="motion-marquee-item"><span>Tell us the number. We bring the leads.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google</span><i></i><span>Meta</span><i></i><span>TikTok</span><i></i><span>LinkedIn</span><i></i></div>
-      <div class="motion-marquee-item" aria-hidden="true"><span>Tell us the number. We bring the leads.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google</span><i></i><span>Meta</span><i></i><span>TikTok</span><i></i><span>LinkedIn</span><i></i></div>
+      <div class="motion-marquee-item"><span>Tell us the goal. We build the system.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google Ads</span><i></i><span>Meta Ads</span><i></i><span>TikTok Ads</span><i></i><span>SEO Management</span><i></i></div>
+      <div class="motion-marquee-item" aria-hidden="true"><span>Tell us the goal. We build the system.</span><i></i><span>Leads counted daily</span><i></i><span>Budget moved to winners</span><i></i><span>Google Ads</span><i></i><span>Meta Ads</span><i></i><span>TikTok Ads</span><i></i><span>SEO Management</span><i></i></div>
     </div>
   </section>
 
@@ -68,10 +117,10 @@ const faqs = [
   <section class="section" id="how-it-works" aria-labelledby="how-title">
     <div class="section-intro">
       <div><span class="section-number">01</span><span class="eyebrow">How it works</span></div>
-      <div><h2 id="how-title">You set the number. I deliver it.</h2><p>You don’t need to know which channel works for your business. That is my job, and the agents’ data decides it.</p></div>
+      <div><h2 id="how-title">You set the goal. I build the system.</h2><p>You don’t need to guess which channel fits your business. I review your market first, wire clean tracking, and let daily performance data guide every move.</p></div>
     </div>
     <ol class="lead-steps">
-      {pricing.steps.slice(0, 3).map((step, index) => (
+      {steps.map((step, index) => (
         <li data-reveal="fade-up" data-reveal-delay={index * 70}>
           <span>{String(index + 1).padStart(2, "0")}</span>
           <h3>{step.title}</h3>
@@ -104,24 +153,23 @@ const faqs = [
 
   <section class="home-plans section" id="plans" aria-labelledby="plans-home-title">
     <div class="section-intro">
-      <div><span class="section-number">03</span><span class="eyebrow">Lead packages</span></div>
-      <div><h2 id="plans-home-title">One fee. Ad spend included.</h2><p>Separate packages for businesses that sell to consumers (B2C) and to companies (B2B). Each package commits to a number of leads a month, for a fixed fee.</p></div>
+      <div><span class="section-number">03</span><span class="eyebrow">Ways to work together</span></div>
+      <div><h2 id="plans-home-title">Custom-scoped around your market.</h2><p>No cookie-cutter retainers. Start with Paid Ads, build compounding organic enquiries with SEO Management, or combine channels into a tailored lead generation plan.</p></div>
     </div>
     <div class="plan-grid">
-      {previewPlans.map((plan) => (
-        <article class:list={["plan-card", { "is-featured": plan.id === "b2c-growth" }]} data-reveal="fade-up">
-          <h4>{plan.name.replace(/^(B2C|B2B) /, "")}<span>{plan.audience.toUpperCase()}</span></h4>
-          <p class="plan-leads">{plan.leadLabel}</p>
-          <p class="plan-price"><small>from</small> {plan.priceLabel}<small>/month</small></p>
-          <p class="plan-per">Ad spend included · all-in</p>
-          <p class="plan-best">{plan.bestFor}</p>
-          <a class:list={["button", plan.id === "b2c-growth" ? "primary" : "ghost"]} href={`/pricing/?view=${plan.audience}#plans`}>See what’s included <span aria-hidden="true">↗</span></a>
+      {engagementOptions.map((option) => (
+        <article class:list={["plan-card", { "is-featured": option.featured }]} data-reveal="fade-up">
+          <h4>{option.name}<span>{option.tag}</span></h4>
+          <p class="plan-leads">{option.leadLabel}</p>
+          <p class="plan-per" style="margin-top:1.2rem">{option.mode}</p>
+          <p class="plan-best">{option.bestFor}</p>
+          <a class:list={["button", option.featured ? "primary" : "ghost"]} href={option.href}>{option.ctaLabel} <span aria-hidden="true">↗</span></a>
         </article>
       ))}
     </div>
     <div class="home-plans-foot">
-      <p><b>Only need one channel?</b> Google Ads, Meta Ads or TikTok Ads management from RM800 a month, with the ad budget paid by you.</p>
-      <a class="button ghost" href="/pricing/#single-channel">Single-channel pricing <span aria-hidden="true">↗</span></a>
+      <p><b>Need a specific channel or landing page?</b> View all services across Google Ads, Meta Ads, TikTok Ads, SEO Management, Landing Pages and Website Development.</p>
+      <a class="button ghost" href="/services/">See all services <span aria-hidden="true">↗</span></a>
     </div>
   </section>
 
@@ -138,5 +186,5 @@ const faqs = [
 
   <FaqBlock faqs={faqs} eyebrow="Lead generation, explained" title="Straight answers first." />
 
-  <CtaBand growthCheck eyebrow="Lead plan check" title="How many leads do you need?" copy="Answer three quick questions and see which package fits. No pitch deck, no obligation." />
+  <CtaBand growthCheck eyebrow="Lead plan check" title="Ready for a custom growth plan?" copy="Answer three quick questions and get a recommended starting point across Paid Ads, SEO Management and landing pages. No pitch deck, no obligation." />
 </BaseLayout>

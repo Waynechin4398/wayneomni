@@ -250,7 +250,7 @@ collections:
     view_groups: [{ label: Category, field: category }]
     fields:
       - { label: Title, name: title, widget: string }
-      - { label: Category, name: category, widget: select, options: [Google Ads, Meta Ads, TikTok Ads, Website Development, Lead Generation] }
+      - { label: Category, name: category, widget: select, options: [Google Ads, Meta Ads, TikTok Ads, SEO, Website Development, Lead Generation] }
       - { label: Excerpt, name: excerpt, widget: text, hint: "One or two sentences shown on the Insights page." }
       - { label: Publish date, name: publishDate, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false }
       - { label: Updated date, name: updatedDate, widget: datetime, format: YYYY-MM-DD, date_format: YYYY-MM-DD, time_format: false, required: false, hint: "Set this when you make a meaningful update to the article." }

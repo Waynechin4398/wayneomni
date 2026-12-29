@@ -6,17 +6,17 @@ import PageHero from "../../components/PageHero.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import ServiceFinder from "../../components/ServiceFinder.astro";
 import ServiceRows from "../../components/ServiceRows.astro";
-const order = ["google-ads", "meta-ads", "tiktok-ads", "paid-media", "landing-pages", "website-development"];
+const order = ["google-ads", "meta-ads", "tiktok-ads", "paid-media", "seo-management", "landing-pages", "website-development"];
 const services = (await getCollection("services", ({ data }) => !data.draft))
   .filter((entry) => order.includes(entry.id))
   .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
 ---
 <BaseLayout title={pages.services.title || undefined} description={pages.services.description || undefined}>
-  <PageHero dark eyebrow="Single-channel services" title="One channel, run properly." intro="Already have an ad account, or need a page built? Hire Wayne Omni for one channel. Google Ads, Meta Ads and TikTok Ads management start from RM800 a month, with your ad budget paid to the platform by you. If you would rather buy leads with the ad spend included, see the lead packages." />
+  <PageHero dark eyebrow="Services" title="Channels and systems, run properly." intro="Hire Wayne Omni for Paid Ads, SEO Management, landing pages or a full website — or combine them into a custom lead generation plan. Every engagement is scoped around your market, run day to day by AI agents and reviewed by Wayne." />
   <section class="section plain-section" style="padding-top:3rem;padding-bottom:3rem">
     <div class="home-plans-foot" style="margin-top:0;border-top:0;padding-top:0">
-      <p><b>Want leads delivered instead?</b> B2C from RM3,087/month for 30 leads, B2B from RM3,746/month for 10 qualified leads. Ad spend included, channels chosen by the data.</p>
-      <a class="button primary" href="/pricing/">See lead packages <span aria-hidden="true">↗</span></a>
+      <p><b>Not sure which mix fits your business?</b> Share your goals and target customers. I’ll review your current setup and send a custom-scoped plan across Paid Ads, SEO Management and conversion pages.</p>
+      <a class="button primary" href="/contact/">Request a custom plan <span aria-hidden="true">↗</span></a>
     </div>
   </section>
   <section class="service-index">
@@ -24,17 +24,17 @@ const services = (await getCollection("services", ({ data }) => !data.draft))
       <span class="eyebrow light">Choose by goal</span>
       <div>
         <h2>Start with the result you want.</h2>
-        <p>Each service is run day to day by an AI agent and approved by Wayne. Not sure which channel fits? Tell me how many leads you need and I’ll tell you whether one channel is enough.</p>
+        <p>Each service is supported day to day by an AI agent and approved by Wayne. Tell me what you want to grow and I’ll advise whether one channel is enough or a connected system makes more sense.</p>
       </div>
     </div>
     <ServiceFinder services={services} />
   </section>
-  <ServiceRows services={services} tone="dark" eyebrow="Single-channel services" title="Pick the channel." headingId="all-services-title" />
+  <ServiceRows services={services} tone="dark" eyebrow="All services" title="Pick the service you need." headingId="all-services-title" />
   <section class="section plain-section">
     <div class="agent-team-foot" style="margin-top:0">
-      <a class="button primary" href="/pricing/#single-channel">Single-channel pricing <span aria-hidden="true">↗</span></a>
-      <a class="button ghost" href="/ai-visibility/">Organic leads from Google and AI search <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href="/contact/">Request a custom quote <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/ai-visibility/">Dedicated AI Visibility: AEO &amp; GEO <span aria-hidden="true">↗</span></a>
     </div>
   </section>
-  <CtaBand title="Not sure which channel fits?" copy="Tell me how many leads you need. I’ll tell you whether one channel is enough or a lead package makes more sense." />
+  <CtaBand title="Not sure which service fits?" copy="Tell me your growth goals and current setup. I’ll recommend where Paid Ads, SEO Management or a better landing page will make the biggest difference first." />
 </BaseLayout>

@@ -3,14 +3,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import pages from "../data/pages.json";
 import PageHero from "../components/PageHero.astro";
 import site from "../data/site.json";
+
+const serviceOptions = [
+  { slug: "seo-management", label: "SEO Management" },
+  { slug: "google-ads", label: "Google Ads" },
+  { slug: "meta-ads", label: "Meta Ads" },
+  { slug: "tiktok-ads", label: "TikTok Ads" },
+  { slug: "paid-media", label: "Paid Media (Multi-channel)" },
+  { slug: "landing-pages", label: "Landing Pages" },
+  { slug: "website-development", label: "Website Development" },
+  { slug: "ai-visibility", label: "AI Visibility (AEO & GEO)" },
+  { slug: "unsure", label: "Not sure yet — advise me" },
+];
 ---
 <BaseLayout title={pages.contact.title || undefined} description={pages.contact.description || undefined}>
-  <PageHero dark eyebrow="Get my lead plan" title="How many leads do you need?" intro="Tell me your monthly lead target and who your customer is. I’ll reply with the package that fits, the price and how the first month runs. Or book a 30-minute call, or message me on WhatsApp." />
+  <PageHero dark eyebrow="Request a custom plan" title="Tell me what you want to grow." intro="Share your goals, market and what you need help with across Paid Ads, SEO Management or web. I’ll review your setup and reply personally with a tailored plan and written scope. Or book a 30-minute call, or message me on WhatsApp." />
   <section class="brief-section" id="audit" aria-labelledby="brief-title">
     <div class="brief-intro">
-      <span class="eyebrow">Lead plan request</span>
-      <h2 id="brief-title">Your target, your customer, your area.</h2>
-      <p>Four quick details are enough for me to check whether a lead package fits your market. It comes straight to me, and I reply personally within one business day with a plan and a price.</p>
+      <span class="eyebrow">Custom plan request</span>
+      <h2 id="brief-title">Your goal, your customer, your area.</h2>
+      <p>A few quick details are enough for me to review your market and current setup. It comes straight to me, and I reply personally within one business day with recommended next steps and a custom scope.</p>
       <p>You’ll get a copy of your brief in your inbox, so you have a record of what you sent.</p>
     </div>
     <div class="brief-shell">
@@ -31,7 +43,15 @@ import site from "../data/site.json";
           <label for="brief-site">Website</label>
           <input id="brief-site" name="website" type="text" autocomplete="url" inputmode="url" placeholder="example.com" maxlength="300" />
         </div>
-        <input type="hidden" name="package" value="" data-package-input />
+        <div class="form-field form-field-wide">
+          <label for="brief-service">Interested service</label>
+          <select id="brief-service" name="service" data-service-select>
+            <option value="">Choose one</option>
+            {serviceOptions.map((option) => (
+              <option value={option.label} data-slug={option.slug}>{option.label}</option>
+            ))}
+          </select>
+        </div>
         <div class="form-field">
           <label for="brief-audience">Who do you sell to?</label>
           <select id="brief-audience" name="audience">
@@ -98,7 +118,7 @@ import site from "../data/site.json";
         </label>
         {site.turnstileSiteKey && <div class="form-turnstile form-field-wide" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
         <div class="form-actions form-field-wide">
-          <button class="button primary" type="submit">Get my lead plan <span aria-hidden="true">↗</span></button>
+          <button class="button primary" type="submit">Request a custom plan <span aria-hidden="true">↗</span></button>
           <p class="form-note">Required fields are marked *. Your details are only used to reply to you.</p>
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </div>
@@ -107,7 +127,7 @@ import site from "../data/site.json";
         <span class="brief-success-mark" aria-hidden="true">✓</span>
         <span class="eyebrow">Request received</span>
         <h3 id="brief-success-title">Thanks<span data-success-name></span>. It’s on my desk.</h3>
-        <p data-success-copy>I’ll check your market and reply personally within one business day with a plan and a price.</p>
+        <p data-success-copy>I’ll review your market and reply personally within one business day with recommended next steps and a custom scope.</p>
         <div class="button-row">
           <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="brief_success">Book a 30-min call now <span aria-hidden="true">↗</span></a>
           <a class="button ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="brief_success">WhatsApp me <span aria-hidden="true">↗</span></a>
@@ -133,11 +153,11 @@ import site from "../data/site.json";
         <span>30 minutes</span>
       </div>
       <h2 id="schedule-title">Schedule a focused meeting.</h2>
-      <p>Choose a time to talk through your lead target, your market and which package fits.</p>
+      <p>Choose a time to talk through your goals, your market and the right service mix for your business.</p>
       <div class="schedule-details">
         <div><span>Format</span><strong>Online meeting</strong></div>
         <div><span>Duration</span><strong>30 minutes</strong></div>
-        <div><span>Useful for</span><strong>Lead target · Package fit · Next steps</strong></div>
+        <div><span>Useful for</span><strong>Growth goals · Channel mix · Custom scope</strong></div>
       </div>
       <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="View available meeting times on Calendly (opens in a new tab)" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="contact_page">
         View available times <span aria-hidden="true">↗</span>
@@ -175,8 +195,8 @@ import site from "../data/site.json";
 
   const mailtoFallback = (form: HTMLFormElement, data: Record<string, string>) => {
     const to = form.dataset.contactEmail ?? "";
-    const subject = data.company ? `Lead plan request from ${data.name} — ${data.company}` : `Lead plan request from ${data.name}`;
-    const plan = [data.package && `Package: ${data.package}`, data.audience && `Sells to: ${data.audience}`, data.leads_needed && `Leads needed: ${data.leads_needed}`, data.industry && `Industry: ${data.industry}`, data.area && `Area: ${data.area}`, data.ad_spend && `Ad spend: ${data.ad_spend}`].filter(Boolean) as string[];
+    const subject = data.company ? `Custom plan request from ${data.name} — ${data.company}` : `Custom plan request from ${data.name}`;
+    const plan = [data.service && `Interested service: ${data.service}`, data.audience && `Sells to: ${data.audience}`, data.leads_needed && `Leads needed: ${data.leads_needed}`, data.industry && `Industry: ${data.industry}`, data.area && `Area: ${data.area}`, data.ad_spend && `Ad spend: ${data.ad_spend}`].filter(Boolean) as string[];
     const body = [`Name: ${data.name}`, `Email: ${data.email}`, `Company: ${data.company || "Not provided"}`, `Website: ${data.website || "Not provided"}`, ...plan, "", "Details:", data.brief].join("\n");
     return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
@@ -188,12 +208,18 @@ import site from "../data/site.json";
     turnstileId = undefined;
     loadTurnstile();
     const params = new URLSearchParams(window.location.search);
-    const requestedPackage = (params.get("package") ?? "").replace(/[^a-z0-9-]/gi, "").slice(0, 40);
-    const packageInput = form.querySelector<HTMLInputElement>("[data-package-input]");
-    if (packageInput && requestedPackage) {
-      packageInput.value = requestedPackage;
-      const audience = form.querySelector<HTMLSelectElement>("#brief-audience");
-      if (audience && !audience.value) audience.value = requestedPackage.startsWith("b2b") ? "B2B" : "B2C";
+    const requestedService = (params.get("service") ?? "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+    const serviceSelect = form.querySelector<HTMLSelectElement>("[data-service-select]");
+    if (serviceSelect && requestedService) {
+      const match = Array.from(serviceSelect.options).find(
+        (opt) => opt.dataset.slug === requestedService || opt.value.toLowerCase() === requestedService,
+      );
+      if (match) serviceSelect.value = match.value;
+    }
+    const requestedAudience = (params.get("audience") ?? "").trim().toUpperCase();
+    const audienceSelect = form.querySelector<HTMLSelectElement>("#brief-audience");
+    if (audienceSelect && !audienceSelect.value && (requestedAudience === "B2B" || requestedAudience === "B2C")) {
+      audienceSelect.value = requestedAudience;
     }
 
     const status = form.querySelector<HTMLElement>("[data-form-status]");
@@ -236,7 +262,7 @@ import site from "../data/site.json";
           const nameSlot = success.querySelector<HTMLElement>("[data-success-name]");
           if (nameSlot) nameSlot.textContent = firstName ? `, ${firstName}` : "";
           const copy = success.querySelector<HTMLElement>("[data-success-copy]");
-          if (copy && result.copy) copy.textContent = `A copy is on its way to ${data.email}. I’ll check your market and reply personally within one business day with a plan and a price.`;
+          if (copy && result.copy) copy.textContent = `A copy is on its way to ${data.email}. I’ll review your market and reply personally within one business day with recommended next steps and a custom scope.`;
           form.hidden = true;
           success.hidden = false;
           success.focus({ preventScroll: true });

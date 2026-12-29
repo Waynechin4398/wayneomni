@@ -35,7 +35,7 @@ Decap only shows a pull request in the queue when all of these are true:
    One article per pull request.
 
 The frontmatter must use the Insights fields above, with `category` set to one of:
-Google Ads, Meta Ads, TikTok Ads, Website Development, Lead Generation.
+Google Ads, Meta Ads, TikTok Ads, SEO, Website Development, Lead Generation.
 
 Example:
 
