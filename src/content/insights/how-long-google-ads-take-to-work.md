@@ -110,6 +110,6 @@ It means automated bidding is adjusting to a recent major change, such as a new 
 
 ### Can Wayne Omni speed this up?
 
-The fastest path is clean tracking and daily search-term cleanup in the first weeks. Wayne Omni's [Google Ads management](/services/google-ads/) uses AI agents to check search terms, budgets and tracking every day, with Wayne approving each change. Management starts from RM800 a month.
+The fastest path is clean tracking and daily search-term cleanup in the first weeks. Wayne Omni's [Google Ads management](/services/google-ads/) uses AI agents to check search terms, budgets and tracking every day, with Wayne approving each change.
 
 **Running a campaign that hasn't taken off?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20my%20Google%20Ads%20isn%27t%20working%20yet.%20Can%20you%20check%3F) and I'll tell you whether it needs time or needs fixing.

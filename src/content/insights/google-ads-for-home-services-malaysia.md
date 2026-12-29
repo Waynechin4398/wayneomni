@@ -133,7 +133,7 @@ A simple page for each service works better than sending clicks straight to What
 
 ### Can Wayne Omni manage Google Ads for my home service business?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is tailored to your service areas and core jobs, with clean call and WhatsApp tracking. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

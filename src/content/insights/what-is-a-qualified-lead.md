@@ -61,7 +61,7 @@ For clinics, beauty, tuition, home services, renovation and most local services,
 | Not a duplicate within 30 days | The same person enquiring twice is one lead | Match phone numbers in your sheet or CRM |
 | Not spam, a job seeker or a sales pitch | Agencies, recruiters and bots fill forms too | Read the first message |
 
-These are the same five checks we use for Wayne Omni's B2C lead packages. Notice what's **not** on the list: "they booked" or "they paid". Whether a qualified lead becomes a customer also depends on price, reply speed and how your team handles the conversation.
+These are the same five checks we use as a baseline for B2C campaigns at Wayne Omni. Notice what's **not** on the list: "they booked" or "they paid". Whether a qualified lead becomes a customer also depends on price, reply speed and how your team handles the conversation.
 
 ## A B2B qualified lead: what to add
 
@@ -119,7 +119,7 @@ Whether you work with a freelancer, an agency or a lead generation partner, agre
 3. **Your side of the deal.** Reply within an agreed time and record each lead's outcome, so both sides learn which campaigns bring buyers.
 4. **Who owns the lead data.** It should be you.
 
-This is how Wayne Omni's [lead packages](/pricing/) work. Each package promises a number of leads a month against a written definition. Invalid leads marked within 7 days are replaced free and don't count toward the target. In return, your team replies within 24 hours and marks each lead in a shared sheet each week. Our article on [pay per lead vs a monthly retainer](/insights/pay-per-lead-vs-retainer-malaysia/) compares this with other ways of paying for marketing.
+This is how Wayne Omni structures [custom lead generation engagements](/contact/). Every campaign starts with a written lead definition and clean tracking, and your team logs lead outcomes weekly so AI agents optimise toward real enquiries rather than raw form fills. Our article on [pay per lead vs a monthly retainer](/insights/pay-per-lead-vs-retainer-malaysia/) compares how different engagement models handle lead quality and risk.
 
 ## Frequently asked questions
 

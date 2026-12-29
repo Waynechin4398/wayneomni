@@ -143,7 +143,7 @@ Not automatically. Some recommendations help, but many increase spend or loosen 
 
 ### Does Wayne Omni send monthly reports?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed, with ad budgets from RM1,000. Reports focus on enquiries, cost per lead and what changed. AI agents check search terms and locations daily, and Wayne approves every change before it goes live.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) includes plain-language monthly reports focused on enquiries, cost per lead and what changed. AI agents check search terms and locations daily, and Wayne approves every change before it goes live.
 
 ---
 

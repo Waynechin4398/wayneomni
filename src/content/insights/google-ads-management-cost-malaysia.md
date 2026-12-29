@@ -8,7 +8,7 @@ authorName: Wayne
 authorRole: Strategist and builder, Wayne Omni
 draft: false
 seoTitle: Google Ads Management Cost Malaysia (2026)
-seoDescription: Google Ads management in Malaysia usually costs RM800–RM3,000+ a month plus ad spend. See fee models, minimum budgets, CPC ranges and what a fee should include.
+seoDescription: "What Google Ads management costs in Malaysia: agency retainers, percentage-of-spend models, minimum ad budgets, CPC ranges and what a fee should include."
 ---
 
 You asked three agencies for a Google Ads quote and got three answers that are impossible to compare. One says 15% of spend. One says RM2,500 a month. One says "it depends".
@@ -22,14 +22,14 @@ This guide splits the cost into its two real parts, gives typical Malaysian rang
 - [Part 2: the ad budget you pay Google](#part-2-the-ad-budget-you-pay-google)
 - [What a management fee should include](#what-a-management-fee-should-include)
 - [How to compare quotes](#how-to-compare-quotes)
-- [What Wayne Omni charges](#what-wayne-omni-charges)
+- [How Wayne Omni scopes Google Ads management](#how-wayne-omni-scopes-google-ads-management)
 - [Frequently asked questions](#frequently-asked-questions)
 
 ## The short answer
 
 Google Ads in Malaysia has two costs:
 
-1. **The management fee**, paid to whoever runs the account. Most agencies quote **RM1,800 to RM3,000+ a month**, or **15–20% of ad spend with a minimum retainer**. Freelancers and AI-assisted specialists start lower, from about **RM800 a month**.
+1. **The management fee**, paid to whoever runs the account. Most agencies in Malaysia quote **RM1,800 to RM3,000+ a month**, or **15–20% of ad spend with a minimum retainer**, while independent freelancers and specialist setups often quote lower depending on scope.
 2. **The ad budget**, paid directly to Google. Small service businesses can start from about **RM1,000 a month**, but **RM1,500 or more** gives the campaign enough clicks to learn within a month or two.
 
 So a realistic starting total for a Malaysian SME is roughly **RM1,800 to RM4,500 a month** (fee plus spend), depending on the industry and who manages it.
@@ -40,7 +40,7 @@ Agencies in Malaysia use three main fee models.
 
 | Fee model | How it works | Typical range in Malaysia | Watch out for |
 |---|---|---|---|
-| Fixed monthly fee | One flat fee regardless of spend | RM800 – RM3,000+ | What is excluded (landing pages, creatives, tracking fixes) |
+| Fixed monthly fee | One flat fee regardless of spend | RM1,000 – RM3,000+ | What is excluded (landing pages, creatives, tracking fixes) |
 | Percentage of spend | A share of your monthly ad budget | 15–20%, often with a RM2,000 minimum | The fee rises when spend rises, even if results don't |
 | Setup + monthly | One-off setup fee, then a lower monthly fee | Setup RM500 – RM3,000, then monthly | Paying for a rebuild the account didn't need |
 
@@ -94,17 +94,17 @@ Put every quote into the same three numbers:
 
 Then ask each provider: "Who will actually work on my account each week, and what will they check?" The answer tells you more than the price.
 
-## What Wayne Omni charges
+## How Wayne Omni scopes Google Ads management
 
-Wayne Omni's [Google Ads management](/services/google-ads/) is a **fixed monthly fee from RM800**, not a percentage of spend. The ad budget, from RM1,000 a month, is paid directly to Google from your own account.
+Wayne Omni's [Google Ads management](/services/google-ads/) is scoped as a custom monthly engagement rather than a percentage of your ad spend. Your ad budget is always paid directly to Google from your own account.
 
-The fee is lower than a typical agency because AI agents do the daily checks (search terms, budgets, tracking, report drafts), and I review and approve every change myself. The exact fee depends on how many campaigns, languages and locations you need, and whether tracking needs fixing first. You get it in writing before anything starts.
+AI agents handle the repetitive daily checks (search terms, budget pacing, tracking health and report drafts), while I review and approve every change myself. The exact scope and fee depend on how many campaigns, languages and locations you need, and whether tracking or landing pages need fixing first. You get the full scope and quote in writing before anything starts — [request a custom plan](/contact/?service=google-ads) to review your account.
 
 ## Frequently asked questions
 
 ### What is the cheapest way to run Google Ads in Malaysia?
 
-Running it yourself costs only the ad budget, but most owners lose more on wasted clicks than they save on fees. A fixed-fee specialist from about RM800 a month is usually the lowest-cost option with someone checking the account every week.
+Running it yourself costs only the ad budget, but most owners lose more on wasted clicks than they save on fees. A fixed-fee specialist with a clear weekly review routine is usually more cost-effective than paying a large agency retainer for junior account handling.
 
 ### Is a percentage-of-spend fee bad?
 

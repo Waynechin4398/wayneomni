@@ -158,7 +158,7 @@ Many B2B buyers search during office hours. Check your data after a month; if we
 
 ### Can Wayne Omni run Google Ads for my B2B company?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed, with an ad budget from RM1,000 a month paid to Google by you. If you'd rather agree on a number of qualified leads each month, our B2B lead packages on the [pricing page](/pricing/) start from RM3,746 a month for 10 qualified leads, with ad spend included.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is custom-scoped around your B2B offer, target regions and sales cycle, with your ad budget paid directly to Google from your own account. AI agents check search terms, negatives and lead quality daily, and Wayne approves every change. If you want a multi-channel B2B approach combining Search, LinkedIn and SEO, [request a custom plan](/contact/?service=google-ads).
 
 ---
 

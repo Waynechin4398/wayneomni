@@ -152,7 +152,7 @@ Usually instant forms with qualifying questions, because B2B leads need company 
 
 ### Can Wayne Omni run these ads for me?
 
-Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) starts from RM800 a month, with an ad budget from RM1,000 a month paid to Meta by you. AI agents track cost per lead daily across forms and WhatsApp, and Wayne approves every change.
+Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) covers instant forms, click-to-WhatsApp flows and tracking setup, with your ad budget paid directly to Meta from your own account. AI agents track cost per lead daily across forms and WhatsApp, and Wayne approves every change.
 
 ---
 

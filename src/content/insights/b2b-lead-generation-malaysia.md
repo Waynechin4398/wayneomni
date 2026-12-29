@@ -131,7 +131,7 @@ Also allow time. B2B campaigns often need the first month to learn which keyword
 
 You can run B2B lead generation in-house if someone on your team has the time to manage ads, write outreach and track results weekly. Many small firms don't, and that's where outside help makes sense.
 
-Wayne Omni offers [B2B lead packages](/pricing/) built around a committed number of qualified leads each month: 10, 20 or 40, from RM3,746 a month with ad spend included. Each lead has to match the ideal customer we agree on, be a decision maker or influencer and ask for a quote, proposal or call. Invalid leads marked within 7 days are replaced free. The first month is a calibration month to find which channels work for your market, and the lead target is committed from month two.
+Wayne Omni builds [custom B2B lead generation plans](/contact/?service=paid-media) around your ideal customer profile, combining Google Search, LinkedIn, landing pages and SEO where each channel fits. We agree in writing on what counts as a qualified lead — the right company, a decision maker or influencer, and a clear request for a quote, proposal or call — and AI agents monitor cost per lead daily while Wayne approves every change.
 
 ## Frequently asked questions
 

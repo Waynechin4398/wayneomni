@@ -156,7 +156,7 @@ Not before checking tracking. If PMax is optimising to the wrong action, fix tha
 
 ### Can Wayne Omni set up Performance Max for my business?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed, with ad budgets from RM1,000. AI agents check search terms, placements and lead quality daily, and Wayne approves every change before it goes live.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) audits conversion tracking and sets up Search and Performance Max with strict brand and location controls. AI agents check search terms, placements and lead quality daily, and Wayne approves every change before it goes live.
 
 ---
 

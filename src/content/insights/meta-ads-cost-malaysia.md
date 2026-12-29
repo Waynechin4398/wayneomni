@@ -30,7 +30,7 @@ This guide breaks down the real costs of Facebook and Instagram ads in Malaysia 
 - **You can start from about RM10 a day**, but for lead generation most Malaysian businesses need **RM1,500 to RM3,000 a month** in ad spend to get useful results.
 - Reported 2026 Malaysian averages: **CPM RM8.50 to RM18**, **CPC RM0.85 to RM2.40**, and **cost per lead RM12 to RM65**, depending on industry.
 - Meta adds **digital service tax (now 8%)** on top of your ad spend.
-- If you hire help, add a **management fee** (Wayne Omni's Meta Ads management starts from RM800 a month) and budget for **creative**.
+- If you hire help, add a **management fee** (which varies by scope between freelancers and agencies) and budget for **creative**.
 - Judge Meta ads by **cost per qualified lead**, not cost per click. Cheap leads that never reply are expensive.
 
 ## How Meta charges you
@@ -92,12 +92,12 @@ Ad spend isn't the only cost.
 | --- | --- |
 | Ad spend | Your budget, paid to Meta |
 | Digital service tax | Added on top of ad spend. Meta has charged it to Malaysian advertisers since January 2020 ([The Star](https://www.thestar.com.my/tech/tech-news/2019/12/12/facebook-will-charge-6-digital-tax-for-ads-starting-next-year)); the rate is now 8%, the same rate TikTok states on its [Malaysia DST help page](https://ads.tiktok.com/help/article/malaysia-dst?lang=en) |
-| Management | Freelancers and agencies vary. Wayne Omni's [Meta Ads management](/services/meta-ads/) starts from RM800 a month, with an ad budget from RM1,000 a month paid to Meta by you |
+| Management | Freelancers and agencies vary by scope, creative volume and tracking setup. With Wayne Omni's [Meta Ads management](/services/meta-ads/), management is custom-quoted in writing and your ad budget is paid directly to Meta from your own account |
 | Creative | Images and short videos, refreshed every few weeks as ads tire |
 | Landing page or form | Instant forms are free; a landing page is a one-off build |
 | Your team's time | Replying to leads fast. Slow replies waste the spend |
 
-So a business spending RM1,500 a month on ads, plus 8% tax, plus RM800 management, is really looking at about **RM2,420 a month** before creative.
+So a business spending RM1,500 a month on ads, plus 8% tax, is paying **RM1,620 a month to Meta** before factoring in management fees and creative production.
 
 ## What pushes your cost up or down
 
@@ -148,7 +148,7 @@ Boosting is fine for reach and engagement. For enquiries, use a lead or messagin
 
 ### Can Wayne Omni run my Meta ads?
 
-Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) starts from RM800 a month, with an ad budget from RM1,000 a month paid to Meta by you. AI agents track cost per lead daily, and Wayne approves every change.
+Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) covers campaign setup, Pixel and Conversions API tracking, creative testing and weekly lead-quality reviews, with your ad budget paid directly to Meta from your own account. AI agents track cost per lead daily, and Wayne approves every change.
 
 ---
 
