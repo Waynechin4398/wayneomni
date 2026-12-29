@@ -15,7 +15,7 @@ export const CHECKLIST = {
   title: "Google Ads account audit checklist",
   pdfUrl: "https://wayneomni.com/downloads/google-ads-audit-checklist.pdf",
   articleUrl: "https://wayneomni.com/insights/google-ads-audit-checklist/",
-  pricingUrl: "https://wayneomni.com/pricing/?utm_source=checklist&utm_medium=email&utm_campaign=gads-audit",
+  contactUrl: "https://wayneomni.com/contact/?utm_source=checklist&utm_medium=email&utm_campaign=gads-audit",
   whatsappUrl: "https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20downloaded%20the%20Google%20Ads%20checklist.",
 };
 
@@ -80,7 +80,7 @@ export function buildChecklistEmail({ name }) {
     `The full guide behind each check: ${CHECKLIST.articleUrl}`,
     "",
     "If you'd like a second pair of eyes, reply to this email or WhatsApp me and I'll tell you the top fixes for your account.",
-    `Prefer to pay for results? Our lead generation plans guarantee a set number of leads each month, with ad spend included: ${CHECKLIST.pricingUrl}`,
+    `Want us to run it for you? Tell me what you need: ${CHECKLIST.contactUrl}`,
     "",
     "Wayne",
     "Wayne Omni",
@@ -92,7 +92,7 @@ export function buildChecklistEmail({ name }) {
 <p>Start with tracking and search terms. Most accounts I look at fail there first, and both are free to fix.</p>
 <p>The full guide behind each check: <a href="${CHECKLIST.articleUrl}">Google Ads audit checklist</a>.</p>
 <p>If you'd like a second pair of eyes, reply to this email or <a href="${CHECKLIST.whatsappUrl}">WhatsApp me</a> and I'll tell you the top fixes for your account.</p>
-<p>Prefer to pay for results? Our <a href="${CHECKLIST.pricingUrl}">lead generation plans</a> guarantee a set number of leads each month, with ad spend included.</p>
+<p>Want us to run it for you? <a href="${CHECKLIST.contactUrl}">Tell me what you need</a>.</p>
 <p>Wayne<br>Wayne Omni</p>
 </div>`;
   return { subject, text, html };

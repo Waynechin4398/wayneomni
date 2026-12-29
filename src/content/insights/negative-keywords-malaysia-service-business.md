@@ -145,7 +145,7 @@ Not safely. Google's systems decide which searches match your keywords, but they
 
 ### Can Wayne Omni manage this for me?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms every day and suggest negatives, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) includes ongoing search-term audits and negative keyword hygiene across English, Chinese and Malay. AI agents check search terms every day and suggest negatives, and Wayne approves every change.
 
 ---
 

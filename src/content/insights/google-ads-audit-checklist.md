@@ -100,7 +100,7 @@ Open the search terms report and sort by cost. In many accounts, a handful of ir
 | 24 | Assets | Sitelinks, callouts, call asset and location (if you have a shop) |
 | 25 | Policy issues | No disapproved or limited ads left unresolved |
 
-Write headlines a customer would recognise: "Aircond Service in Puchong" or "Google Ads Management from RM800/mo" tells people more than "Quality Solutions You Can Trust".
+Write headlines a customer would recognise: "Aircond Service in Puchong" or "Emergency Plumber in Petaling Jaya" tells people more than "Quality Solutions You Can Trust".
 
 ## 6. Landing pages
 
@@ -153,7 +153,7 @@ It's a useful list of suggestions, but many recommendations increase spend or br
 
 ### Can Wayne Omni audit or manage my Google Ads?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is custom-scoped around your campaigns, locations and tracking setup. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

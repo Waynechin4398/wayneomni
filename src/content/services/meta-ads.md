@@ -3,7 +3,7 @@ title: Meta Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: Meta Ads Management Malaysia, from RM800/month
+seoTitle: Meta Ads Management Malaysia (Facebook & Instagram)
 seoDescription: Facebook and Instagram ads for Malaysian businesses. Lead ads, click-to-WhatsApp and website campaigns with Pixel and Conversions API tracking and real lead quality.
 short: Create demand on Facebook and Instagram, and turn it into real enquiries.
 intro: Facebook and Instagram campaigns for Malaysian businesses, from lead ads and click-to-WhatsApp to website conversions, with the creative, tracking and follow-up planned together.
@@ -39,36 +39,18 @@ deliverables:
   - Offline conversion setup where your CRM supports it
   - Weekly optimisation notes and monthly report
 faqs:
+  - question: How is Meta Ads management scoped and quoted?
+    answer: Management is quoted in writing after reviewing your offer, number of campaigns, languages, creative needs and tracking setup. Your ad budget is paid directly to Meta from your own Business Manager account.
   - question: Should I use lead ads or send people to WhatsApp?
     answer: Both can work. Instant forms are easy to complete but attract more low-intent submissions. Click-to-WhatsApp starts a real conversation but needs someone to reply quickly. I choose based on your sales process and team capacity, and often test both.
   - question: Do you also manage Instagram ads?
     answer: Yes. Facebook and Instagram ads run from the same Meta Ads Manager, and placements are chosen per campaign.
   - question: How much should I spend on Meta ads?
-    answer: Enough for Meta's delivery system to learn from your conversion events within a reasonable time, and within your cost per sale. I estimate a test budget from your offer, audience size and creative before we launch.
+    answer: Enough for Meta's delivery system to learn from your conversion events within a reasonable time, and within your cost per sale. I estimate a realistic test budget from your offer, audience size and creative before we launch.
   - question: Can you guarantee a cost per lead?
     answer: No. Costs depend on your market, season, creative and offer. What I can promise is clean tracking, disciplined testing and honest reporting on lead quality.
   - question: Who owns the ad account and the Pixel?
     answer: You do. Everything stays in your Business Manager, and I work through partner access that you control.
-pricing:
-  headline: Fixed monthly fee, from RM800.
-  summary: One flat management fee, not a percentage of your ad spend. AI agents do the daily account work, so the fee stays lower than a traditional agency's while Wayne still approves every change.
-  items:
-    - label: Management fee
-      value: From RM800/mo
-      note: Fixed monthly fee. Covers setup review, campaign management, weekly optimisation and a monthly report.
-    - label: Ad budget
-      value: From RM1,000/mo
-      note: Paid directly to Meta from your own account. RM1,500+ a month is recommended for faster learning.
-    - label: Contract
-      value: Month to month
-      note: No long lock-in. The ad account, Pixel data and assets stay in your name.
-    - label: Prefer leads delivered?
-      value: From RM3,087/mo
-      note: Lead packages include the ad spend and use whichever channels bring the cheapest real leads. See the pricing page.
-  footnote: The exact fee depends on the number of campaigns, audiences and languages, and whether tracking or landing pages need fixing first. You get it in writing before anything starts. Prices exclude any applicable tax.
-  offer:
-    price: "800"
-    description: Meta Ads (Facebook and Instagram) management, fixed monthly fee from RM800. Ad spend is paid separately to Meta.
 process:
   - title: Audit account and tracking
     description: Review past campaigns, Pixel and Conversions API events, lead forms and how leads are followed up.

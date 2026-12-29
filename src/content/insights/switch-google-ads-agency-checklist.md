@@ -163,7 +163,7 @@ Usually a few days for access and linking, plus two to four weeks for the new ma
 
 ### Can Wayne Omni take over my Google Ads?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed, with ad budgets from RM1,000. The account stays in your name, you keep Admin access, AI agents handle daily checks and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) handles clean account handovers without disrupting working campaigns. The account stays in your name, you keep Admin access, AI agents handle daily checks and Wayne approves every change.
 
 ---
 

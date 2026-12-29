@@ -116,6 +116,6 @@ It helps. A patient searching "braces price KL" converts better on a braces page
 
 ### Can Wayne Omni manage Google Ads for my clinic?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) starts from RM800 a month, fixed. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is tailored to your treatments, clinic locations and languages. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 **Run a clinic and want to know what your Google Ads should cost?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%20run%20a%20dental%20clinic%20and%20would%20like%20a%20free%20Google%20Ads%20check.) and I'll show you where your budget goes and what I would fix first.

@@ -151,7 +151,7 @@ Only if you send a GA4 event too. In GTM, add a GA4 event tag (for example `cont
 
 ### Can Wayne Omni set this up for me?
 
-Yes. WhatsApp and call tracking is part of Wayne Omni's [Google Ads management](/services/google-ads/), which starts from RM800 a month, fixed. AI agents check tracking every day, and Wayne approves every change.
+Yes. WhatsApp and call tracking is part of Wayne Omni's [Google Ads management](/services/google-ads/), custom-scoped to your website and enquiry flow. AI agents check tracking every day, and Wayne approves every change.
 
 ---
 

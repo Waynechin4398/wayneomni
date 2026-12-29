@@ -115,8 +115,9 @@ export function validateLead(body) {
   if (lead.name.length < 2) errors.name = "Please enter your name.";
   if (!EMAIL_RE.test(lead.email)) errors.email = "Please enter a valid email address.";
   if (lead.brief.length < 15) errors.brief = "Tell me a little more about the project (a sentence or two is fine).";
-  // Lead plan fields (Dec 2026 pricing): kept inside the brief so the leads table needs no migration.
+  // Intake plan fields: kept inside the brief so the leads table needs no migration.
   const planFields = [
+    ["Interested service", body.service],
     ["Package", body.package],
     ["Sells to", body.audience],
     ["Leads needed / month", body.leads_needed],

@@ -1,12 +1,10 @@
 ---
-// Lead plan check: three questions → the lead package (or single-channel option) that fits.
+// Lead plan check: three quick questions -> a tailored service recommendation routed to /contact/.
 import site from "../data/site.json";
-import pricing from "../data/pricing.json";
 
 interface Props { location?: string; }
 const { location = "growth_check" } = Astro.props;
 
-const plans = Object.fromEntries(pricing.packages.map((p) => [p.id, { name: p.name, leads: p.leadLabel, price: `From ${p.priceLabel}/month, ad spend included`, short: p.bestFor, audience: p.audience }]));
 const whatsappBase = site.whatsappUrl.split("?")[0];
 
 const steps = [
@@ -19,27 +17,27 @@ const steps = [
     ],
   },
   {
-    key: "volume",
-    question: "How many leads do you need each month?",
+    key: "goal",
+    question: "What is your main growth priority?",
     options: [
-      { value: "s", label: "Up to 20" },
-      { value: "m", label: "About 20 to 60" },
-      { value: "l", label: "About 60 to 120" },
-      { value: "xl", label: "More than 120" },
+      { value: "ads", label: "Get enquiries fast with paid ads" },
+      { value: "seo", label: "Build steady organic leads with SEO" },
+      { value: "both", label: "Combine paid ads and SEO together" },
+      { value: "web", label: "Fix my website or landing page first" },
     ],
   },
   {
     key: "mode",
-    question: "What do you want from Wayne Omni?",
+    question: "How would you like to work with Wayne Omni?",
     options: [
-      { value: "leads", label: "Leads delivered, ad spend included" },
-      { value: "manage", label: "Manage my existing ad account" },
-      { value: "unsure", label: "Not sure yet" },
+      { value: "plan", label: "Custom multi-channel lead generation plan" },
+      { value: "single", label: "Focus on one channel or service first" },
+      { value: "unsure", label: "Not sure yet — advise me" },
     ],
   },
 ];
 ---
-<div class="growth-check" data-growth-check data-location={location} data-whatsapp={whatsappBase} data-booking={site.bookingUrl} data-plans={JSON.stringify(plans)}>
+<div class="growth-check" data-growth-check data-location={location} data-whatsapp={whatsappBase} data-booking={site.bookingUrl}>
   <div class="gc-head">
     <span class="gc-kicker">Lead plan check · 30 seconds</span>
     <span class="gc-count" aria-hidden="true"><b data-gc-step-label>01</b> / 03</span>
@@ -69,32 +67,93 @@ const steps = [
   </form>
 
   <div class="gc-result" data-gc-result hidden tabindex="-1" aria-live="polite">
-    <span class="gc-kicker">Your likely fit</span>
+    <span class="gc-kicker">Your recommended starting point</span>
     <h3 data-gc-title></h3>
     <p data-gc-short></p>
     <p class="gc-pair" data-gc-pair></p>
     <div class="gc-actions">
-      <a class="button light-button" data-gc-whatsapp href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={location}>Send my answers on WhatsApp <span>↗</span></a>
+      <a class="button light-button" data-gc-contact href="/contact/#audit" data-ga-event="contact_cta" data-ga-method="lead_plan_check" data-ga-location={location}>Request a custom plan <span>↗</span></a>
+      <a class="gc-link" data-gc-whatsapp href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={location}>Send my answers on WhatsApp ↗</a>
       <a class="gc-link" data-gc-booking href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location={location}>Book a 30-minute call ↗</a>
-      <a class="gc-link" data-gc-service href="/pricing/">See pricing ↗</a>
+      <a class="gc-link" data-gc-service href="/services/">See the service details ↗</a>
     </div>
     <button type="button" class="gc-restart" data-gc-restart>↺ Start again</button>
-    <small>A starting suggestion based on three answers, not a quote. Wayne checks your market before confirming a package and price.</small>
+    <small>A starting suggestion based on three answers. Wayne reviews your market, website and goals before sending a written scope.</small>
   </div>
 </div>
 
 <script>
-  type PlanInfo = { name: string; leads: string; price: string; short: string; audience: string };
-  const labels: Record<string, Record<string, string>> = {
-    audience: { b2c: "consumers (B2C)", b2b: "businesses (B2B)" },
-    volume: { s: "up to 20 leads a month", m: "about 20 to 60 leads a month", l: "about 60 to 120 leads a month", xl: "more than 120 leads a month" },
-    mode: { leads: "leads delivered, ad spend included", manage: "manage my existing ad account", unsure: "not sure yet" },
+  type Recommendation = {
+    id: string;
+    title: string;
+    short: string;
+    pair: string;
+    serviceSlug: string;
+    serviceHref: string;
+    serviceLabel: string;
   };
 
-  const recommend = (audience: string, volume: string) => {
-    if (audience === "b2b") return volume === "s" ? "b2b-growth" : "b2b-scale";
-    if (volume === "s") return "b2c-starter";
-    return volume === "m" ? "b2c-growth" : "b2c-scale";
+  const labels: Record<string, Record<string, string>> = {
+    audience: { b2c: "consumers (B2C)", b2b: "businesses (B2B)" },
+    goal: {
+      ads: "get enquiries fast with paid ads",
+      seo: "build steady organic leads with SEO",
+      both: "combine paid ads and SEO together",
+      web: "fix my website or landing page first",
+    },
+    mode: {
+      plan: "a custom multi-channel lead generation plan",
+      single: "focus on one channel or service first",
+      unsure: "not sure yet — advise me",
+    },
+  };
+
+  const recommend = (audience: string, goal: string, mode: string): Recommendation => {
+    const isB2B = audience === "b2b";
+    if (goal === "seo") {
+      return {
+        id: "seo-management",
+        title: "SEO Management",
+        short: "Build compounding organic leads from Google Search and AI assistants, backed by technical SEO, commercial pages and local visibility.",
+        pair: "Run daily by the Search Agent and reviewed by Wayne. Scope and timeline are tailored to your site and competition.",
+        serviceSlug: "seo-management",
+        serviceHref: "/services/seo-management/",
+        serviceLabel: "Explore SEO Management ↗",
+      };
+    }
+    if (goal === "web") {
+      return {
+        id: "landing-pages",
+        title: "Landing Pages & Website Conversion",
+        short: "Fix the destination before sending more traffic — clear message hierarchy, mobile speed, enquiry forms and clean conversion tracking.",
+        pair: "Once the page converts cleanly, we can layer on Google Ads, Meta Ads or SEO Management.",
+        serviceSlug: "landing-pages",
+        serviceHref: "/services/landing-pages/",
+        serviceLabel: "Explore Landing Pages ↗",
+      };
+    }
+    if (goal === "ads" && mode === "single") {
+      return {
+        id: isB2B ? "google-ads" : "paid-media",
+        title: isB2B ? "Google Ads Management (B2B)" : "Paid Ads Management",
+        short: isB2B
+          ? "Capture high-intent business buyers searching on Google, with negative keywords, qualifying pages and lead-quality tracking."
+          : "Run Google Ads, Meta Ads or TikTok Ads with daily AI checks on search terms, creative fatigue and cost per qualified lead.",
+        pair: "Your ad account stays in your name, and every change is approved by Wayne.",
+        serviceSlug: isB2B ? "google-ads" : "paid-media",
+        serviceHref: isB2B ? "/services/google-ads/" : "/services/paid-media/",
+        serviceLabel: isB2B ? "Explore Google Ads ↗" : "Explore Paid Media ↗",
+      };
+    }
+    return {
+      id: "custom-lead-plan",
+      title: isB2B ? "Custom B2B Lead Generation Plan" : "Custom Lead Generation Plan",
+      short: "Combine the right mix of Paid Ads, SEO Management and conversion landing pages around your ideal customer and sales process.",
+      pair: "Wayne reviews your market first and recommends where budget and effort will bring the highest-quality enquiries.",
+      serviceSlug: goal === "both" ? "paid-media" : "unsure",
+      serviceHref: "/services/",
+      serviceLabel: "Explore all services ↗",
+    };
   };
 
   const setupGrowthCheck = () => {
@@ -102,7 +161,6 @@ const steps = [
       if (root.dataset.gcReady === "true") return;
       root.dataset.gcReady = "true";
       root.classList.add("is-enhanced");
-      const plans = JSON.parse(root.dataset.plans ?? "{}") as Record<string, PlanInfo>;
       const steps = Array.from(root.querySelectorAll<HTMLFieldSetElement>("[data-gc-step]"));
       const form = root.querySelector<HTMLFormElement>("[data-gc-form]")!;
       const result = root.querySelector<HTMLElement>("[data-gc-result]")!;
@@ -125,28 +183,25 @@ const steps = [
       };
 
       const finish = () => {
-        const manage = answers.mode === "manage";
-        const planId = recommend(answers.audience, answers.volume);
-        const plan = plans[planId];
-        if (!plan) return;
-        const title = manage ? "Single-channel ads management" : `${plan.name}: ${plan.leads}`;
-        const short = manage
-          ? "Google Ads, Meta Ads or TikTok Ads management from RM800 a month. You keep your ad account and pay the ad budget (from RM1,000 a month) to the platform."
-          : plan.short;
-        const pair = manage
-          ? `Want leads delivered with ad spend included instead? Look at ${plan.name}.`
-          : `${plan.price}. The first month is a calibration month.`;
-        root.querySelector("[data-gc-title]")!.textContent = title;
-        root.querySelector("[data-gc-short]")!.textContent = short;
-        root.querySelector("[data-gc-pair]")!.textContent = pair;
-        const view = answers.audience === "b2b" ? "b2b" : "b2c";
-        root.querySelector<HTMLAnchorElement>("[data-gc-service]")!.href = manage ? "/pricing/#single-channel" : `/pricing/?view=${view}#plans`;
+        const rec = recommend(answers.audience, answers.goal, answers.mode);
+        root.querySelector("[data-gc-title]")!.textContent = rec.title;
+        root.querySelector("[data-gc-short]")!.textContent = rec.short;
+        root.querySelector("[data-gc-pair]")!.textContent = rec.pair;
+        const serviceLink = root.querySelector<HTMLAnchorElement>("[data-gc-service]")!;
+        serviceLink.href = rec.serviceHref;
+        serviceLink.textContent = rec.serviceLabel;
+        const contactLink = root.querySelector<HTMLAnchorElement>("[data-gc-contact]")!;
+        const contactParams = new URLSearchParams();
+        contactParams.set("service", rec.serviceSlug);
+        contactParams.set("audience", answers.audience === "b2b" ? "B2B" : "B2C");
+        contactLink.href = `/contact/?${contactParams.toString()}#audit`;
+
         const message = [
           "Hi Wayne, I did the lead plan check on wayneomni.com.",
           `We sell to: ${labels.audience[answers.audience]}.`,
-          `We need: ${labels.volume[answers.volume]}.`,
-          `We want: ${labels.mode[answers.mode]}.`,
-          `Suggested: ${title}. Could we talk it through?`,
+          `Main priority: ${labels.goal[answers.goal]}.`,
+          `Preferred setup: ${labels.mode[answers.mode]}.`,
+          `Suggested starting point: ${rec.title}. Could we talk it through?`,
         ].join("\n");
         root.querySelector<HTMLAnchorElement>("[data-gc-whatsapp]")!.href = `${root.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
         const booking = root.querySelector<HTMLElement>("[data-gc-booking]")!;
@@ -160,13 +215,14 @@ const steps = [
         result.focus({ preventScroll: true });
         const analyticsWindow = window as Window & { gtag?: (...args: unknown[]) => void };
         analyticsWindow.gtag?.("event", "lead_plan_check_complete", {
-          recommended_plan: manage ? "single-channel" : planId,
+          recommended_plan: rec.id,
           audience: answers.audience,
-          lead_volume: answers.volume,
+          growth_goal: answers.goal,
           buying_mode: answers.mode,
           cta_location: root.dataset.location ?? "growth_check",
         });
       };
+
       const next = root.querySelector<HTMLButtonElement>("[data-gc-next]")!;
       const syncNext = () => {
         const checked = steps[current]?.querySelector<HTMLInputElement>("input:checked");
@@ -180,7 +236,7 @@ const steps = [
         if (current + 1 < steps.length) { show(current + 1); syncNext(); }
         else finish();
       };
-      // Pointer picks advance automatically; keyboard users choose with arrows, then press Enter or Next.
+
       let pointerPick = false;
       let advanceTimer = 0;
       form.addEventListener("pointerdown", (event) => {

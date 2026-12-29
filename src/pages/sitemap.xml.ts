@@ -10,7 +10,6 @@ const staticPaths = [
   "/ai-agents/",
   "/ai-visibility/",
   "/contact/",
-  "/pricing/",
   "/google-ads-audit-checklist/",
   "/insights/",
   "/services/",
