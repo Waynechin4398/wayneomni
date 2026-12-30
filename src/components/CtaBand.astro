@@ -8,6 +8,7 @@ interface Props {
   copy?: string;
   serviceId?: string;
   growthCheck?: boolean;
+  showCalculator?: boolean;
 }
 
 const {
@@ -16,6 +17,7 @@ const {
   copy = "Tell me your goals and target customers. I’ll review your market and send a custom-scoped plan.",
   serviceId,
   growthCheck = false,
+  showCalculator = false,
 } = Astro.props;
 const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
 ---
@@ -48,6 +50,17 @@ const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
       >
         Message on WhatsApp <span>↗</span>
       </a>
+      {showCalculator && (
+        <a
+          class="button ghost"
+          href="/calculator/"
+          data-ga-event="calculator_cta"
+          data-ga-method="calculator"
+          data-ga-location={ctaLocation}
+        >
+          Estimate your ad budget <span>↗</span>
+        </a>
+      )}
     </div>
   ) : (
     <a class="button light-button" href="/contact">Get my lead plan <span>↗</span></a>
