@@ -141,8 +141,8 @@ body { font-family: var(--body); font-size: 17px; line-height: 1.55; color: var(
 body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events: auto; color: var(--ink); }
 .desktop-nav {
   margin-left: auto;
-  padding: .3rem .3rem .3rem 1.4rem;
-  gap: 1.35rem;
+  padding: .3rem .3rem .3rem 1.35rem;
+  gap: clamp(.9rem, 1.3vw, 1.35rem);
   background: var(--white);
   border: 2px solid var(--ink);
   border-radius: var(--pill);
@@ -152,6 +152,7 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
   text-transform: none;
   transition: box-shadow .3s ease;
 }
+.desktop-nav > a { white-space: nowrap; }
 .site-header.scrolled .desktop-nav, .site-header.scrolled .menu-toggle { box-shadow: 0 10px 30px rgba(17,17,17,.14); }
 .desktop-nav > a:not(.nav-cta) { color: var(--ink); }
 .desktop-nav > a:not(.nav-cta)::after { height: 2px; bottom: -.35rem; background: var(--ink); }

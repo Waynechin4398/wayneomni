@@ -9,6 +9,7 @@ const staticPaths = [
   "/about/",
   "/ai-agents/",
   "/ai-visibility/",
+  "/calculator/",
   "/contact/",
   "/insights/",
   "/services/",

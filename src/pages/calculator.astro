@@ -1,0 +1,184 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/calculator.css";
+import LeadCalculator from "../components/LeadCalculator.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import CtaBand from "../components/CtaBand.astro";
+import pages from "../data/pages.json";
+
+const siteUrl = Astro.site?.toString();
+const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
+const pageUrl = Astro.site ? new URL("/calculator/", Astro.site).toString() : undefined;
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "B2C & B2B Ad Budget & Lead Calculator (Malaysia)",
+  url: pageUrl,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  inLanguage: "en-MY",
+  description: pages.calculator.description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "MYR",
+  },
+  provider: { "@id": orgId },
+};
+
+const faqs = [
+  {
+    question: "Does the estimated budget include Wayne Omni’s management fee?",
+    answer:
+      "No. Every RM figure in this calculator represents paid media ad spend paid directly to ad platforms such as Google Ads, Meta Ads or TikTok Ads. Management and campaign setup fees are separate and scoped privately around your goals, channels and market.",
+  },
+  {
+    question: "Why does the B2B calculator include a Lead Qualification Rate?",
+    answer:
+      "In Malaysian B2B campaigns, raw enquiries often include students, jobseekers, small accounts or out-of-area requests that do not fit your ideal customer profile (ICP). Separating raw enquiries from qualified B2B leads (SQLs) gives you a far more realistic view of cost per qualified lead and cost per closed deal.",
+  },
+  {
+    question: "Are the prefilled Malaysia values guaranteed benchmarks for my industry?",
+    answer:
+      "No — they are reference-only starting assumptions designed to show how ad budget, clicks, enquiries and deals connect. Real CPC, landing page conversion rate and cost per lead vary widely across industries, cities, offers and competition levels, so they should never be treated as a forecast or guarantee.",
+  },
+  {
+    question: "How does Wayne Omni run industry market research before I commit budget?",
+    answer:
+      "Before recommending an ad budget, I research actual search demand and click costs in your target Malaysian areas, review competitor ads and landing pages, check your offer positioning, and verify how your enquiries will be tracked and followed up. From there, I send a tailored recommendation grounded in your market.",
+  },
+  {
+    question: "How much monthly paid media budget should a Malaysian business start with?",
+    answer:
+      "A practical starting budget depends on your industry’s click cost and how many clicks are needed to gather reliable conversion data each month. If click prices are high and the budget only buys a handful of clicks a week, ad platforms take much longer to optimise and results feel inconsistent.",
+  },
+  {
+    question: "Why does the calculator show a ±25% indicative planning range?",
+    answer:
+      "Paid ad auctions shift with seasonality, competitor bidding, ad creative fatigue, landing page clarity and how quickly your sales team replies to enquiries. Planning with a ±25% range helps you stress-test cash flow and lead capacity before launch, while ongoing daily tracking and optimisation help tighten performance over time.",
+  },
+];
+
+const researchFactors = [
+  {
+    number: "01",
+    title: "Search demand & CPC spread",
+    copy: "Commercial keywords in high-ticket Malaysian sectors such as dental, renovation, specialist medical or industrial B2B can cost several times more per click than general consumer services.",
+  },
+  {
+    number: "02",
+    title: "Klang Valley vs regional competition",
+    copy: "Advertising across Kuala Lumpur, Petaling Jaya or Penang typically carries denser advertiser competition and higher auction bids than secondary towns — even for the exact same service.",
+  },
+  {
+    number: "03",
+    title: "Landing page friction & offer clarity",
+    copy: "Mobile load speed, clear local proof, transparent next steps and smooth WhatsApp or form capture routinely move conversion rates by 2x to 3x on the exact same paid traffic.",
+  },
+  {
+    number: "04",
+    title: "Lead follow-up speed & sales qualification",
+    copy: "Replying to fresh enquiries within minutes instead of hours — and qualifying B2B decision-makers early — affects your closed-deal rate as much as anything inside the ad account.",
+  },
+];
+---
+<BaseLayout title={pages.calculator.title} description={pages.calculator.description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppSchema)} />
+
+  <section class="page-hero calc-hero" data-page-hero>
+    <span class="eyebrow">Free tool · B2C &amp; B2B Ad Budget Calculator · Malaysia</span>
+    <h1>Plan your ad budget, before you spend.</h1>
+    <p>Start with your monthly paid media budget, target leads or target closed deals. Adjust the prefilled Malaysia starting assumptions to see how clicks, enquiries and deals connect — then WhatsApp me for market-researched numbers tailored to your industry.</p>
+  </section>
+
+  <LeadCalculator />
+
+  <section class="section calc-formulas" id="formulas" aria-labelledby="formulas-heading">
+    <div class="section-intro">
+      <div>
+        <span class="section-number">02</span>
+        <span class="eyebrow">Transparent math</span>
+      </div>
+      <div>
+        <h2 id="formulas-heading">How the math works.</h2>
+        <p>No black-box multipliers or hidden agency markups. Every number on this page follows transparent paid-media funnel equations so you can inspect the exact assumptions behind every estimate.</p>
+      </div>
+    </div>
+
+    <div class="calc-formula-grid">
+      <article class="calc-formula-card">
+        <span>B2C · 3-step funnel</span>
+        <h3>Direct consumer enquiries</h3>
+        <p>Built for local clinics, home services, education and consumer offers where enquiries go straight into booking or sales follow-up.</p>
+        <div class="calc-formula-code">
+          Clicks = Ad Budget ÷ Avg CPC<br />
+          Leads = Clicks × Landing Page CVR<br />
+          Closed Deals = Leads × Close Rate<br />
+          CPL = Ad Budget ÷ Leads
+        </div>
+      </article>
+
+      <article class="calc-formula-card is-accent">
+        <span>B2B · 4-step funnel</span>
+        <h3>Qualified pipeline &amp; SQLs</h3>
+        <p>Adds an explicit ICP qualification step so B2B teams budget for qualified decision-maker conversations, not raw form volume.</p>
+        <div class="calc-formula-code">
+          Clicks = Ad Budget ÷ Avg CPC<br />
+          Raw Enquiries = Clicks × CVR<br />
+          Qualified Leads = Enquiries × Qual %<br />
+          Closed Deals = SQLs × Close Rate
+        </div>
+      </article>
+
+      <article class="calc-formula-card">
+        <span>Modes B &amp; C · Reverse planning</span>
+        <h3>Working back from your goal</h3>
+        <p>When you start with target leads or target closed deals, the calculator reverses the funnel to estimate the media spend required.</p>
+        <div class="calc-formula-code">
+          Required SQLs = Deals ÷ Close Rate<br />
+          Required Enquiries = SQLs ÷ Qual %<br />
+          Required Clicks = Enquiries ÷ CVR<br />
+          Est. Budget = Clicks × Avg CPC
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section dark-section" id="market-research" aria-labelledby="research-heading">
+    <div class="section-intro light">
+      <div>
+        <span class="section-number">03</span>
+        <span class="eyebrow light">Malaysia market context</span>
+      </div>
+      <div>
+        <h2 id="research-heading">Why real numbers require market research.</h2>
+        <p>A calculator shows how your funnel behaves mathematically, but two Malaysian businesses on the same RM 3,000 ad budget can see completely different results. Here are the four variables I check before advising on paid media spend.</p>
+      </div>
+    </div>
+
+    <div class="calc-research-grid">
+      {researchFactors.map((factor) => (
+        <article class="calc-research-card">
+          <span>{factor.number}</span>
+          <h3>{factor.title}</h3>
+          <p>{factor.copy}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <FaqBlock
+    faqs={faqs}
+    eyebrow="Questions worth asking"
+    title="Straight answers before you spend."
+    headingId="calculator-faq-heading"
+  />
+
+  <CtaBand
+    eyebrow="Industry market research"
+    title="Want real numbers for your market?"
+    copy="Share your business, target customers and service area. I’ll research local search demand, click costs and funnel priorities before recommending a custom paid media plan."
+  />
+</BaseLayout>
