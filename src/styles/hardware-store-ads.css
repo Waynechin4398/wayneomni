@@ -261,10 +261,10 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; }
   .hours { grid-template-columns: 1fr 1fr; gap: 48px; }
   .proof { grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center; }
   .say { font-size: 30px; }
-  .say strong { font-size: 130px; }
+  .say strong { font-size: 120px; }
+  .drop { display: inline-block; }
   .solo { grid-template-columns: minmax(0, 1fr); }
   .solo .say { font-size: 46px; }
-  .solo .drop { display: inline-block; }
   .solo .say strong { font-size: 190px; }
   .game { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
   .turn { padding: 40px 36px; }
