@@ -1,0 +1,47 @@
+---
+// Shared shell for the PDPA notice. Section 7(3) of Malaysia's Personal Data Protection Act 2010 requires the
+// notice in Malay and English; Chinese is an extra version. Change all three pages together:
+// src/pages/pdpa.astro (English), src/pages/pdpa/ms.astro (Malay) and src/pages/pdpa/zh.astro (Chinese).
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props { lang: "en" | "ms" | "zh-Hans"; title: string; description: string; updated: string }
+const { lang, title, description, updated } = Astro.props;
+const languages = [
+  { lang: "en", label: "English", href: "/pdpa/" },
+  { lang: "ms", label: "Bahasa Malaysia", href: "/pdpa/ms/" },
+  { lang: "zh-Hans", label: "中文", href: "/pdpa/zh/" },
+];
+const languageLabel = { en: "Language", ms: "Bahasa", "zh-Hans": "语言" }[lang];
+---
+<BaseLayout title={title} description={description} noindex>
+  <article class="legal pdpa" lang={lang}>
+    <span class="eyebrow">Malaysia · PDPA</span>
+    <h1>{title}</h1>
+    <nav class="client-chips" aria-label={languageLabel}>
+      <span aria-hidden="true">{languageLabel}</span>
+      <ul>
+        {languages.map((item) => (
+          <li><a href={item.href} lang={item.lang} hreflang={item.lang} aria-current={item.lang === lang ? "page" : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <p>{updated}</p>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .pdpa h1 { margin-bottom: 0; }
+  .pdpa:lang(zh-Hans) h1 { line-height: 1.2; }
+  .pdpa .client-chips { margin-bottom: 1.6rem; }
+  .pdpa .client-chips a { color: var(--ink); }
+  .pdpa .client-chips a[aria-current] { background: var(--lime); }
+  .pdpa :global(h2) { font-size: min(1.7rem, 7.6vw); } /* long Malay words must fit at 320px */
+  .pdpa :global(h3) { margin: 1.8rem 0 .4rem; font-size: 1.12rem; line-height: 1.35; }
+  .pdpa :global(h3 + p) { margin-top: 0; }
+  .pdpa :global(ul:not(.client-chips ul)) { padding-left: 1.2rem; }
+  .pdpa :global(li + li) { margin-top: .5rem; }
+  .pdpa .client-chips li { margin-top: 0; }
+  .pdpa :global(:is(p, li) > a:not(.client-chips a)) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--lime); text-underline-offset: .18em; }
+  .pdpa :global(strong) { color: var(--ink); }
+</style>
