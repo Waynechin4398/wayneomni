@@ -112,8 +112,8 @@ Many can. If you need both, check that they have real experience on each platfor
 
 Because the account is in your name, you can give access to someone else at any time. Ask for a short written record of the account structure and recent changes so a handover is easy.
 
-### Does Wayne Omni work with businesses outside Kuala Lumpur?
+### Does Wayne Omni work with businesses in any location?
 
-Yes. Wayne Omni manages Google Ads for businesses across Malaysia, in English, Chinese and Bahasa Melayu.
+Yes. Wayne Omni manages Google Ads in English, Chinese and Bahasa Melayu, wherever your business is.
 
 **Comparing quotes right now?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%27d%20like%20a%20free%20Google%20Ads%20account%20check.) and I'll tell you what your account needs and what it should cost, whoever you hire.

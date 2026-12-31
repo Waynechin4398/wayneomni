@@ -3,10 +3,10 @@ title: Meta Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: Meta Ads Management Malaysia (Facebook & Instagram)
-seoDescription: Facebook and Instagram ads for Malaysian businesses. Lead ads, click-to-WhatsApp and website campaigns with Pixel and Conversions API tracking and real lead quality.
+seoTitle: Meta Ads Management (Facebook & Instagram)
+seoDescription: Facebook and Instagram ads management. Lead ads, click-to-WhatsApp and website campaigns with Pixel and Conversions API tracking and real lead quality.
 short: Create demand on Facebook and Instagram, and turn it into real enquiries.
-intro: Facebook and Instagram campaigns for Malaysian businesses, from lead ads and click-to-WhatsApp to website conversions, with the creative, tracking and follow-up planned together.
+intro: Facebook and Instagram campaigns, from lead ads and click-to-WhatsApp to website conversions, with the creative, tracking and follow-up planned together.
 painPoints:
   - Lead ads bring lots of names, but many are fake, unreachable or never answer WhatsApp.
   - Ads Manager reports results that the sales team does not recognise.

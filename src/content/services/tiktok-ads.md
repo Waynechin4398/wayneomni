@@ -3,10 +3,10 @@ title: TikTok Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: TikTok Ads Management Malaysia — Lead Gen & TikTok Shop
-seoDescription: TikTok Ads for Malaysian brands and sellers. In-feed, Spark Ads, lead generation and TikTok Shop GMV Max, measured against real sales, not only platform ROI.
+seoTitle: TikTok Ads Management — Lead Gen & TikTok Shop
+seoDescription: TikTok Ads for brands and sellers. In-feed, Spark Ads, lead generation and TikTok Shop GMV Max, measured against real sales, not only platform ROI.
 short: Reach buyers on TikTok with creative that feels native, and measure what it really sells.
-intro: TikTok Ads Manager and TikTok Shop campaigns for Malaysian brands, from Spark Ads and lead generation to GMV Max, with creative built for the feed and results checked against real sales.
+intro: TikTok Ads Manager and TikTok Shop campaigns for brands and sellers, from Spark Ads and lead generation to GMV Max, with creative built for the feed and results checked against real sales.
 painPoints:
   - Ads look like ads, so people scroll past in the first second.
   - TikTok reports strong ROI, but it is unclear how much of it would have sold anyway through organic or affiliate content.
@@ -23,7 +23,7 @@ solutions:
     description: Platform results are compared with organic and affiliate sales, and holdout tests are used where the budget allows, so you see what the ads added.
 idealFor:
   - TikTok Shop sellers and ecommerce brands
-  - Consumer brands targeting younger Malaysian audiences
+  - Consumer brands targeting younger audiences
   - Service businesses testing TikTok lead generation
   - Brands with creators or in-house video capacity
 outcomes:
@@ -41,7 +41,7 @@ deliverables:
 faqs:
   - question: How is TikTok Ads management scoped and quoted?
     answer: Management is quoted in writing based on your campaign goals (lead generation, traffic or TikTok Shop), creative testing volume and tracking setup. Your ad spend is paid directly to TikTok from your own account.
-  - question: Is TikTok Ads worth it for a service business in Malaysia?
+  - question: Is TikTok Ads worth it for a service business?
     answer: It can be, especially for consumer services with a visual story. TikTok is better at creating interest than capturing people already searching, so it often works alongside Google Search rather than replacing it. I usually recommend a small, well-tracked test first.
   - question: What is the difference between Spark Ads and normal ads?
     answer: Spark Ads promote an existing TikTok post from your account or a creator's, keeping its likes and comments. Normal in-feed ads are uploaded only as ads. Spark Ads often feel more native, but need the post owner's authorisation.

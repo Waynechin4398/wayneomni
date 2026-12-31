@@ -2,10 +2,10 @@
 title: SEO Management
 number: "04"
 group: Acquire
-seoTitle: "SEO Management Malaysia — Organic Search & AI Visibility"
-seoDescription: "Ongoing SEO management for Malaysian businesses: technical SEO, commercial service pages, content authority, local Google Business Profile and AEO/GEO foundations."
+seoTitle: "SEO Management — Organic Search & AI Visibility"
+seoDescription: "Ongoing SEO management: technical SEO, commercial service pages, content authority, local Google Business Profile and AEO/GEO foundations."
 short: Turn Google Search and AI discovery into a steady source of organic enquiries.
-intro: Ongoing SEO management for Malaysian businesses that want compounding organic enquiries, not vanity traffic charts. I combine technical SEO, commercial service pages, local search optimisation and AEO/GEO foundations across English, Chinese and Bahasa Melayu, with the Search Agent monitoring daily and Wayne approving every change.
+intro: Ongoing SEO management for businesses that want compounding organic enquiries, not vanity traffic charts. I combine technical SEO, commercial service pages, local search optimisation and AEO/GEO foundations across English, Chinese and Bahasa Melayu, with the Search Agent monitoring daily and Wayne approving every change.
 painPoints:
   - Your website looks fine, yet buyers searching for your core services on Google find competitors first.
   - Past SEO work produced generic blog posts and keyword spreadsheets that never turned into real enquiries.
@@ -15,13 +15,13 @@ solutions:
   - title: Technical SEO & site health first
     description: I audit crawlability, indexing, Core Web Vitals, site architecture and schema markup so search engines and AI crawlers can read, trust and index your priority pages cleanly.
   - title: Commercial pages built for buyer intent
-    description: Core service and location pages are structured around how Malaysian buyers actually search in English, Chinese and Bahasa Melayu — clear positioning, proof and enquiry paths rather than keyword stuffing.
+    description: Core service and location pages are structured around how buyers actually search in English, Chinese and Bahasa Melayu — clear positioning, proof and enquiry paths rather than keyword stuffing.
   - title: Content authority & local visibility
     description: Helpful decision-stage guides, internal linking, content refreshes and Google Business Profile optimisation build topical authority and strengthen local map pack presence.
   - title: AEO & GEO foundations with enquiry tracking
     description: Pages are formatted answer-first with clear entity signals so they perform in traditional search and modern AI answers, measured against Search Console, GA4 and real enquiries rather than rankings alone.
 idealFor:
-  - Malaysian service businesses and B2B firms wanting steady organic leads alongside or beyond paid ads
+  - Service businesses and B2B firms wanting steady organic leads, alongside paid ads or beyond them
   - Clinics, education centres, home-service providers and local brands relying on Google Search and Maps
   - Companies with an existing website that gets traffic but too few qualified enquiries
   - Businesses targeting multilingual buyers across English, Chinese and Bahasa Melayu
@@ -59,7 +59,7 @@ faqs:
     answer: No, and you should be cautious of anyone who promises it. Google rankings and AI answers depend on competition, algorithms and market changes outside any agency's control. I commit to clean technical execution, answer-first content, transparent monthly priorities and honest measurement.
   - question: How does SEO Management differ from your AI Visibility page?
     answer: SEO Management is the full ongoing service covering technical SEO, commercial service pages, content authority, local SEO and AEO/GEO foundations. Our dedicated AI Visibility page goes deeper into how Answer Engine Optimisation (AEO) and Generative Engine Optimisation (GEO) help brands get cited in Google AI Overviews, ChatGPT, Gemini and Perplexity. Both work together as one search system.
-  - question: Do you handle multilingual SEO in Malaysia?
+  - question: Do you handle multilingual SEO?
     answer: Yes. I plan search strategy and content across English, Chinese and Bahasa Melayu based on how buyers actually search in each language, rather than running word-for-word machine translations.
   - question: Should I run SEO Management alongside Google Ads?
     answer: Often, yes. Google Ads brings enquiries quickly and reveals which keywords convert into real customers. SEO Management builds a compounding organic asset so you are less dependent on paying for every click over time, and search-term data from Ads directly sharpens SEO priorities.
@@ -86,4 +86,4 @@ order: 4
 draft: false
 ---
 
-Full-stack SEO Management for Malaysian businesses across technical SEO, commercial pages, local search and AEO/GEO foundations.
+Full-stack SEO Management across technical SEO, commercial pages, local search and AEO/GEO foundations.
