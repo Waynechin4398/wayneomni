@@ -134,11 +134,10 @@ body { font-family: var(--body); font-size: 17px; line-height: 1.55; color: var(
 .site-header > * { pointer-events: auto; }
 .site-header .brand, .site-header .menu-toggle { position: relative; z-index: 90; }
 .site-header.scrolled { background: transparent; box-shadow: none; border-color: transparent; backdrop-filter: none; }
-.brand { color: var(--ink); transition: opacity .3s ease, transform .3s ease; }
+.brand { transition: opacity .3s ease, transform .3s ease; }
 .brand-wordmark { display: block; width: clamp(170px, 15vw, 240px); height: auto; }
-.wordmark-core { fill: var(--wm-core, var(--lime)); }
 .site-header.scrolled .brand { opacity: 0; transform: translateY(-12px); pointer-events: none; }
-body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events: auto; color: var(--ink); }
+body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events: auto; }
 .desktop-nav {
   margin-left: auto;
   padding: .3rem .3rem .3rem 1.35rem;
@@ -400,15 +399,14 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: var(--paper); border-top: 0; padding-bottom: 0; overflow: hidden; }
-.footer-wordmark { display: block; width: clamp(220px, 26vw, 360px); height: auto; color: var(--paper); margin-bottom: 2rem; }
+.footer-wordmark { display: block; width: clamp(220px, 26vw, 360px); height: auto; margin-bottom: 2rem; }
 .footer-main h2 { font: 800 clamp(2.6rem, 5.2vw, 5.4rem)/.94 var(--display); letter-spacing: -.03em; max-width: 12ch; color: var(--paper); }
 .footer-links span { color: var(--lime); font-family: var(--mono); font-size: .68rem; }
 .footer-links div { font-size: .95rem; }
 .footer-links a:hover { color: var(--lime); }
 .footer-bottom { border-top: 1.5px solid rgba(242,241,236,.16); color: #a8a69e; font: 400 .72rem/1.4 var(--mono); }
-.footer-word { width: 100%; margin: 3rem 0 0; opacity: 1; color: var(--lime); line-height: 0; }
-.footer-word svg { display: block; width: 100%; height: auto; --wm-core: var(--ink); }
-.footer-word .wordmark-core { fill: var(--ink); }
+.footer-word { width: 100%; margin: 3rem 0 0; opacity: 1; --wordmark-text: var(--lime); line-height: 0; }
+.footer-word svg { display: block; width: 100%; height: auto; }
 
 /* ---------- Page heroes ---------- */
 .page-hero { min-height: 74vh; padding-top: calc(92px + clamp(3rem, 9vw, 7rem)); background: var(--lime); color: var(--ink); border-bottom: 0; overflow: hidden; position: relative; }
