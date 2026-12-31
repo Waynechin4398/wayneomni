@@ -1,0 +1,100 @@
+---
+import PdpaNotice from "../../components/PdpaNotice.astro";
+import site from "../../data/site.json";
+---
+<PdpaNotice
+  lang="zh-Hans"
+  title="个人资料保护通知"
+  description="wayneomni.com 收集哪些个人资料、为什么收集、谁会收到，以及怎样查看、更正或删除你的资料。"
+  updated="最后更新：2027年1月1日"
+>
+  <p>这一页说明本网站收集哪些个人资料、为什么收集、谁会收到，以及你可以要求我怎样处理。马来西亚《2010年个人资料保护法令》（PDPA）规定要有这份通知。</p>
+  <p>Wayne Omni 是 {site.legalName}（SSM {site.ssmNumber}）对外用的名称，你的资料由这家商号负责。文中的「我」是经营这家商号的 Wayne。</p>
+  <p class="legal-notice"><strong>简单来说：</strong>我用你留下的资料来回复你。资料会存在 Cloudflare，也会用电邮发给我，AI 会写一份摘要给我。其中一部分在马来西亚以外处理。你随时可以要求查看、更正或删除你的资料。</p>
+
+  <h2>我收集什么</h2>
+  <p>这些资料来自你本人、你的浏览器，或者代你联络我的人。</p>
+  <h3>五金店表单</h3>
+  <p>你的称呼、WhatsApp 号码和店的地区。你也可以填最想多卖什么货。</p>
+  <h3>联系页面的表单（英文）</h3>
+  <p>你的名字、电邮地址和留言。你也可以填公司、网站，以及想要的服务、卖给谁、需要多少询盘、行业、地区、广告花费和怎样找到我。</p>
+  <h3>送出任何一张表单时，系统会加上</h3>
+  <ul>
+    <li>日期和时间、你打勾同意的记录，以及你在哪一页送出表单</li>
+    <li>你最初怎样来到这个网站，例如 Google 搜索或广告</li>
+    <li>你的网络所在的国家，以及浏览器类型</li>
+    <li>你的 IP 地址转换成的一串代码（hash），用来限制垃圾讯息。询问记录里没有你完整的 IP 地址。</li>
+    <li>下面提到的 AI 摘要、优先级别和回复草稿</li>
+  </ul>
+  <h3>WhatsApp、电邮、电话和 Calendly</h3>
+  <p>你在那里发给我或告诉我的内容，我都会收到。从这个网站打开的 WhatsApp 讯息会带一小段标记，例如「[ref: 五金店广告页]」，让我知道你从哪里来。送出讯息之前，你可以删掉这段标记。WhatsApp 和 Calendly 也会按照它们自己的隐私政策处理你的资料。</p>
+  <h3>你浏览网站时</h3>
+  <ul>
+    <li><strong>Google Analytics</strong> 会记录你看了哪些页面、点了哪些按钮和链接，以及设备和所在地的大概资料。它会在你的浏览器存放名字以「_ga」开头的 cookies。你在表单里填的内容不会传给 Google Analytics。</li>
+    <li><strong>计算器和「lead plan check」小测验：</strong>如果你点计算器里的 WhatsApp 按钮，你选的数字会写在那个链接里，所以 Google Analytics 也会记录下来。你在小测验里选的答案，它也会记录。</li>
+    <li><strong>Cloudflare Web Analytics</strong> 会记录网页地址、打开速度和浏览器类型，不使用 cookies。</li>
+    <li><strong>浏览器里的一条记录</strong>（「wo_first_touch」）会记住你从哪里来、最先打开哪一页和时间，让我知道哪些页面和广告带来询问。90 天后会换成新的记录。</li>
+  </ul>
+
+  <h2>我为什么用这些资料</h2>
+  <ul>
+    <li>回复你，和你约时间通话或见面</li>
+    <li>如果我们合作，用来准备建议书、做事和保存业务记录</li>
+    <li>挡掉垃圾讯息，保护网站安全</li>
+    <li>了解哪些页面和广告带来询问，改进网站</li>
+    <li>履行法律责任</li>
+  </ul>
+  <p>送出表单，不会让你订阅任何宣传电邮。</p>
+
+  <h2>AI 怎样使用你的资料</h2>
+  <p>你送出表单后，由 Cloudflare 运行的 AI 会写一份简短摘要给我，建议优先级别（高、中、低），再拟一份回复草稿。怎样回复由我自己决定。AI 写的内容，我没看过就不会发给你。</p>
+  <ul>
+    <li><strong>五金店表单：</strong>AI 会收到你的称呼、店的地区和想卖的货。你的 WhatsApp 号码不会传给 AI。</li>
+    <li><strong>联系页面的表单：</strong>AI 会收到你的名字、电邮地址、公司、网站、留言，以及你填的服务和询盘需求。</li>
+  </ul>
+
+  <h2>谁会收到</h2>
+  <ul>
+    <li><strong>Cloudflare：</strong>存放网站和询问记录，运行 AI，转发寄到 wayneomni.com 的电邮，以及统计网页浏览。</li>
+    <li><strong>Resend：</strong>把你的询问用电邮发给我。如果你用的是联系页面的表单，它也会寄一份副本给你。</li>
+    <li><strong>Google：</strong>提供 Google Analytics，以及我接收询问的邮箱。</li>
+    <li><strong>WhatsApp（Meta）和 Calendly：</strong>你选择使用它们时，才会收到你的资料。</li>
+    <li><strong>专业顾问或政府机构：</strong>为了上面的用途有需要，或法律有规定时，可能会收到。</li>
+  </ul>
+
+  <h2>传到马来西亚以外的资料</h2>
+  <p>上面这些服务商在马来西亚以外也有系统。Resend 的电邮资料存放在美国。Cloudflare 和 Google 可能在其他国家处理资料。你的资料传到那里，是为了做上面列出的工作。</p>
+  <p>你打勾并送出表单，就表示同意这样做。如果不同意，请不要送出表单，可以直接打电话给我。</p>
+
+  <h2>怎样存放，存多久</h2>
+  <p>表单通过加密连接（HTTPS）送出，存放在 Cloudflare 的数据库。表单资料最多保留 24 个月。你也可以要求我提早删除。</p>
+
+  <h2>一定要提供吗？</h2>
+  <p>不一定，由你决定。必填的资料没有填，表单就送不出去，因为我需要这些资料来处理你的询问。选填的部分可以留空。</p>
+
+  <h2>你的选择和权利</h2>
+  <p>你随时可以用电邮或 WhatsApp 联络我，要求：</p>
+  <ul>
+    <li>知道我存有你的哪些资料，并拿一份副本</li>
+    <li>更正错误、不完整或过时的资料</li>
+    <li>撤回同意，让我停止使用你的资料</li>
+    <li>删除你的资料</li>
+    <li>不要用你的资料向你发宣传</li>
+    <li>停止可能对你或别人造成重大损害或困扰的用途</li>
+    <li>在技术可行时，把你的资料直接转给另一家机构</li>
+    <li>限制我使用你在留言里提到的其他人的资料</li>
+  </ul>
+  <p>我可能会先请你证明身份。要求查看或更正资料时，PDPA 给我 21 天答复。如果需要更多时间，我必须在期限前用书面告诉你原因，并在接下来的 14 天内完成。如果法律允许我拒绝，我也必须用书面告诉你原因。</p>
+  <p>想减少浏览记录，可以在浏览器里封锁或删除 cookies 和网站数据，或者安装 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google 提供的停用插件</a>。网站和表单照样可以用。</p>
+
+  <h2>联络我</h2>
+  <ul>
+    <li><strong>联络人：</strong>Wayne，Wayne Omni 创办人</li>
+    <li><strong>电话和 WhatsApp：</strong><a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+    <li><strong>电邮：</strong><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+  </ul>
+  <p>如果你不满意我的答复，可以<a href="https://daftar.pdp.gov.my/p_aduan" target="_blank" rel="noopener noreferrer">向个人资料保护专员投诉</a>。</p>
+
+  <h2>这份通知的更改</h2>
+  <p>这些做法有改变时，我会更新这一页和上面的日期。</p>
+</PdpaNotice>
