@@ -72,7 +72,7 @@ collections:
             widget: object
             collapsed: true
             fields:
-              - { label: SEO title, name: title, widget: string, required: false, hint: "Leave empty to use the brand title (Wayne Omni — AI Agent Marketing Team, Malaysia)." }
+              - { label: SEO title, name: title, widget: string, required: false, hint: "Leave empty to use the brand title (Wayne Omni — Lead Generation)." }
               - { label: Meta description, name: description, widget: text, hint: "Shown under the title in Google results. Aim for 140–160 characters." }
           - label: About
             name: about

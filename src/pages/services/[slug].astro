@@ -30,7 +30,6 @@ const serviceSchema = {
       serviceType: service.data.title,
       description: service.data.seoDescription ?? service.data.intro,
       url: pageUrl,
-      areaServed: { "@type": "Country", name: "Malaysia" },
       provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
     },
     {
