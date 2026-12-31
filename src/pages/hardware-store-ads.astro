@@ -1,0 +1,420 @@
+---
+// 五金店 AI 广告: Chinese landing page for hardware-store owners in Malaysia.
+//
+// Switches live in src/data/hardware-store-ads.json:
+//   monitoring24h  false until MarketingOS really watches live ChatGPT ad accounts around the clock.
+//                  true restores the "24 小时" copy in the hero, the comparison table and the hours chart.
+//   cases          [{ "industry", "work", "result", "period", "evidence" }]  shown only when evidence is filled in.
+//   testimonial    { "quote", "name", "company", "permission": true }        shown only with the client's permission.
+import LandingLayout from "../layouts/LandingLayout.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import Wordmark from "../components/Wordmark.astro";
+import site from "../data/site.json";
+import pages from "../data/pages.json";
+import settings from "../data/hardware-store-ads.json";
+import "../styles/hardware-store-ads.css";
+
+interface CaseItem { industry: string; work: string; result: string; period: string; evidence: string }
+interface Testimonial { quote: string; name: string; company: string; permission: boolean }
+
+const { monitoring24h } = settings;
+const cases = (settings.cases as CaseItem[]).filter((item) => item.evidence);
+const testimonial = settings.testimonial as Testimonial | null;
+const quote = testimonial?.permission ? testimonial : null;
+const hasProof = cases.length > 0 || Boolean(quote);
+
+// "[ref: …]" tells Wayne which page a message came from. It sits before "我的店在：" so the owner can type
+// straight after it, and it stops the shared first-touch script from appending its own tag at the end.
+const whatsappBase = site.whatsappUrl.split("?")[0];
+const pageRef = "[ref: 五金店广告页]";
+const waLink = (middle = "") =>
+  `${whatsappBase}?text=${encodeURIComponent(`你好 Wayne，我开五金店，想了解 AI 广告。${middle}${pageRef}\n我的店在：`)}`;
+const waHref = waLink();
+
+const calc = { margin: 200, cost: 2000 };
+const breakEven = Math.ceil(calc.cost / calc.margin);
+const triple = Math.ceil((calc.cost * 3) / calc.margin);
+const calcHref = waLink(`我一单大概赚 RM${calc.margin.toLocaleString("en-US")}，一个月想放 RM${calc.cost.toLocaleString("en-US")}，算出来要多接 ${breakEven} 单回本。`);
+
+const compareRows = [
+  { label: "谁来做", them: "一个团队，人工算在收费里", me: "我亲自做，AI 系统帮忙" },
+  ...(monitoring24h
+    ? [
+        { label: "谁看着广告", them: "员工，每天上班 8 小时", me: "AI 系统，每天 24 小时" },
+        { label: "广告出问题", them: "可能等到上班才发现", me: "系统马上提醒，我来调整" },
+      ]
+    : [
+        { label: "谁看着广告", them: "团队里的员工", me: "我每天检查，AI 系统帮忙整理数据" },
+        { label: "广告出问题", them: "由负责的员工处理", me: "我亲自调整" },
+      ]),
+];
+const hours = Array.from({ length: 24 }, (_, hour) => hour);
+
+const faqs = [
+  { question: "打了广告，AI 就会推荐我的店吗？", answer: "你的广告会显示在 AI 的回答下面，并标明是广告。付钱不会改变 AI 的回答。想让 AI 在回答里提到你，是第二阶段 GEO 做的事，也没有人可以保证。" },
+  { question: "广告费要多少？", answer: "ChatGPT 规定每个广告系列每天最少 RM35，一个月大约 RM1,050。这笔是付给 ChatGPT 的广告费，我的服务费另外算，见面时报给你。" },
+  { question: "我没有网站，可以做吗？", answer: "可以。客户点广告后需要有一页可以看，我会帮你做一页，写清楚你卖什么、在哪里、怎样 WhatsApp 你。" },
+  { question: "一定会有生意吗？", answer: "没有人可以保证。先用小钱试，看几个人问价、几个人买，再决定加钱还是停。" },
+  { question: "我不会用电脑，怎么办？", answer: "不用学。客户会 WhatsApp 你，你照平时那样报价就可以。" },
+];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "zh-Hans",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: { "@type": "Answer", text: faq.answer },
+  })),
+};
+---
+<LandingLayout
+  title={pages.hardwareStoreAds.title}
+  description={pages.hardwareStoreAds.description}
+  lang="zh-Hans"
+  ogLocale="zh_CN"
+  image="/images/hardware-store-ads-og.png"
+  imageAlt="客户问 AI「附近的五金店」，会看到你的店吗？"
+>
+  <script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+
+  <header class="top dark peg">
+    <Wordmark />
+    <a href={waHref} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="hardware_store_header">WhatsApp</a>
+  </header>
+
+  <main>
+    <section class="hero dark peg"><div class="in g">
+      <div>
+        <h1><span class="nb">客户问 AI</span><span class="nb hl">「附近的五金店」</span><span class="nb">会看到你的店吗？</span></h1>
+        <p class="lead">AI 现在也可以打广告了。我帮五金店在 ChatGPT 打广告，客户想买货的时候看到你，直接 WhatsApp 你问价。</p>
+        <div class="cta"><WhatsAppButton href={waHref} location="hardware_store_hero" tone="lime">WhatsApp 问 Wayne</WhatsAppButton><a class="txtlink" href="#meet">约个时间见面</a></div>
+        <ul class="facts">
+          <li><b>6<small> 年</small></b>广告经验</li>
+          <li><b>50%</b>每个询问的成本，最高降幅</li>
+          {monitoring24h
+            ? <li><b>24<small> 小时</small></b>AI 系统监控</li>
+            : <li><b class="zh">每天</b>我检查广告，AI 系统整理数据</li>}
+        </ul>
+      </div>
+      <div>
+        <div class="chat" role="group" aria-label="ChatGPT 广告示意画面">
+          <p class="chat-top">ChatGPT<span>示意画面</span></p>
+          <div class="ask"><span class="sr">附近的五金店</span><span class="t" id="typed" aria-hidden="true">附近的五金店</span><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" /></svg></i></div>
+          <p class="ans">你附近有几间五金店。出门前可以先问店家有没有现货、几点关门。</p>
+          <div class="ad"><span class="tag">广告</span><strong>你的五金店</strong><span>水管、油漆、电线、门锁，欢迎问价</span><span class="go"><span>WhatsApp 问价</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15 15 5M7 5h8v8" /></svg></span></div>
+        </div>
+        <p class="cap">实际画面以 ChatGPT 显示为准。</p>
+      </div>
+    </div></section>
+
+    <section><div class="in">
+      <h2><span class="nb">以前问朋友，</span><span class="nb">现在问 AI。</span></h2>
+      <p class="lead">不只年轻人，中年人和老人家也开始用 AI 找东西。</p>
+      <div class="people">
+        <figure><blockquote>五金店 near me</blockquote><figcaption>刚搬新家的年轻人</figcaption></figure>
+        <figure><blockquote>厨房水管漏水，要买什么来修？</blockquote><figcaption>自己修家里的中年人</figcaption></figure>
+        <figure><blockquote>附近哪里有卖门锁？</blockquote><figcaption>用讲的来问的老人家</figcaption></figure>
+      </div>
+      <div class="stats"><div><b>67%</b><span>马来西亚成年人，过去 3 个月用过 AI 工具</span></div><div><b>1/3</b><span>55 岁以上的人，也有大约三分之一用过</span></div></div>
+      <p class="src">来源：<a href="https://vodus.com/article/ai-usage-in-malaysia-2026-adoption-trust-and-whats-next" target="_blank" rel="noopener">Vodus 马来西亚调查</a>，2,556 名成年人，2025 年 12 月 29 日至 2026 年 1 月 2 日。上面三句是举例。</p>
+    </div></section>
+
+    <section class="limebg"><div class="in early">
+      <div>
+        <h2><span class="nb">AI 也能打广告，</span><span class="nb">很多老板还不知道。</span></h2>
+        <p class="lead">ChatGPT 从 2026 年 9 月 23 日起，开始在马来西亚开放广告。我做过调查，目前几乎没看到五金店在打。</p>
+        <p class="race">谁先跑，谁先赢。</p>
+      </div>
+      <div class="hooks peg" role="img" aria-label="八个广告位，只有一个有人用，就是你的店"><span>空位</span><span>空位</span><span class="you">你的<br />店</span><span>空位</span><span>空位</span><span>空位</span><span>空位</span><span>空位</span></div>
+    </div></section>
+
+    <section class="white"><div class="in">
+      <h2><span class="nb">为什么 AI 广告</span><span class="nb">适合五金店？</span></h2>
+      <div class="vs">
+        <article class="a"><h3>一般的社交媒体广告</h3><p>客户在滑手机，看朋友，看视频。</p><p class="punch">很少人滑到一半，会突然想买水管。</p></article>
+        <article class="b"><h3>AI 广告</h3><p>客户自己开口问：「哪里可以买到水管？」</p><p class="punch">这时候看到你的店，他本来就要买。</p></article>
+      </div>
+      <ol class="steps">
+        <li><b aria-hidden="true">1</b><h3>客户问 AI</h3><p>找附近的五金店，或者问哪里买得到某样材料。</p></li>
+        <li><b aria-hidden="true">2</b><h3>你的店出现</h3><p>广告显示在 AI 的回答下面，会标明是广告。</p></li>
+        <li><b aria-hidden="true">3</b><h3>客户来问价</h3><p>点进来看你卖什么，再 WhatsApp 你。</p></li>
+      </ol>
+      <div class="cta"><WhatsAppButton href={waHref} location="hardware_store_fit">问我的店适不适合</WhatsAppButton></div>
+    </div></section>
+
+    <section><div class="in">
+      <h2><span class="nb">先赚钱，</span><span class="nb">再慢慢养网站。</span></h2>
+      <p class="lead">两样都适合五金店，不过我建议分开做，先后次序很重要。</p>
+      <div class="phase">
+        <article class="p1"><span class="when">第一阶段</span><h3>AI 广告</h3><p>先把正在找货的客户带进来。跑一段时间就看得到哪种货有人问、哪种货有得赚，再决定要不要加钱。</p>
+          <dl><div><dt>先试</dt><dd>挑一两种最想多卖的货来打。</dd></div><div><dt>看数</dt><dd>几个人问价，几个人真的买。</dd></div><div><dt>再加</dt><dd>有赚才加钱，没赚就改或者停。</dd></div></dl></article>
+        <article class="p2"><span class="when">第二阶段，有赚了才做</span><h3>SEO、AEO、GEO</h3><p>让网站自己带客户来，不用每次点击都付广告费。五金店的客户问来问去都是那些问题，答案写好一次，可以用很久。</p>
+          <dl><div><dt>SEO</dt><dd>客户在 Google 搜索时，更容易找到你的网站。</dd></div><div><dt>AEO</dt><dd>把客户常问的问题写好答案，让 Google 和 AI 可以直接引用。</dd></div><div><dt>GEO</dt><dd>让 ChatGPT 这类 AI 认识你的店，回答时有机会提到你。</dd></div></dl></article>
+      </div>
+    </div></section>
+
+    <section class="dark"><div class="in">
+      <h2><span class="nb">不用养一队人，</span><span class="nb hl">收费可以低很多。</span></h2>
+      <p class="lead">大公司要养一整个团队，这笔人工会算进你的收费。我一个人做，重复的工作交给自己开发的 AI 营销系统，所以可以收得比较低。</p>
+      <div class="cmp" role="table" aria-label="大公司和 Wayne 的比较">
+        <div class="r hd" role="row"><span class="k" role="columnheader"><span class="sr">比较项目</span></span><span class="o" role="columnheader">大公司</span><span class="n" role="columnheader">找 Wayne</span></div>
+        <div class="r" role="row"><span class="k" role="rowheader">每个月收费</span><span class="o" role="cell"><b class="big">RM7,000</b><span class="sr">，</span><span class="note">含广告费</span></span><span class="n" role="cell"><b class="big"><span class="nb">服务费不到</span><span class="nb">它的一半</span></b><span class="sr">，</span><span class="note">广告费另付</span></span></div>
+        {compareRows.map((row) => (
+          <div class="r" role="row"><span class="k" role="rowheader">{row.label}</span><span class="o" role="cell">{row.them}</span><span class="n" role="cell">{row.me}</span></div>
+        ))}
+      </div>
+      {monitoring24h && (
+        <div class="hours" aria-hidden="true">
+          <div><p><span>人看广告</span><span>8 小时</span></p><div class="tick">{hours.map((hour) => <i class:list={{ on: hour >= 9 && hour < 17 }}></i>)}</div></div>
+          <div><p class="hl"><span>AI 系统看广告</span><span>24 小时</span></p><div class="tick ai">{hours.map(() => <i></i>)}</div></div>
+        </div>
+      )}
+    </div></section>
+
+    <section class="white"><div class:list={["in", "proof", { solo: !hasProof }]}>
+      <div class="claim">
+        <p class="huge">50%</p>
+        <div><p class="say">我帮过数个公司降低每个询问的成本，最多的降了 50%。</p><p class="lead">我做广告 6 年了。每间公司的情况不一样，你的店能做到多少，要跑了才知道。</p></div>
+      </div>
+      {hasProof && (
+        <div class="slots">
+          {cases.map((item) => <div><strong>{item.industry}</strong><p>{item.work}</p><p>{item.result}（{item.period}）</p></div>)}
+          {quote && <figure><blockquote>{quote.quote}</blockquote><figcaption>{quote.name}，{quote.company}</figcaption></figure>}
+        </div>
+      )}
+    </div></section>
+
+    <section class="limebg"><div class="in">
+      <h2><span class="nb">广告只是一个</span><span class="nb">数学游戏。</span></h2>
+      <p class="lead">放 RM1 进去，目标是赚回 RM3 或更多。拉一拉下面两条线，用你店里的数字算。</p>
+      <div class="calc" id="calc" data-whatsapp-base={whatsappBase}>
+        <div>
+          <div class="f"><label for="calc-margin">一单扣掉货本和送货费，赚多少？</label><output id="calc-margin-out" for="calc-margin">RM200</output><input id="calc-margin" type="range" min="50" max="1000" step="50" value={calc.margin} aria-valuetext="RM200" /></div>
+          <div class="f"><label for="calc-cost">一个月的广告费加服务费</label><output id="calc-cost-out" for="calc-cost">RM2,000</output><input id="calc-cost" type="range" min="1000" max="6000" step="500" value={calc.cost} aria-valuetext="RM2,000" /></div>
+          <noscript><p class="how">算法：广告费加服务费，除以一单赚的钱，就是回本要多接几单。再乘 3，就是 RM1 换 RM3 要多接几单。</p></noscript>
+        </div>
+        <div class="res">
+          <div role="status">
+            <p class="row"><span>回本要多接</span><b><span id="calc-even">{breakEven}</span><small> 单</small></b></p>
+            <p class="row win"><span>RM1 换 RM3 要多接</span><b><span id="calc-triple">{triple}</span><small> 单</small></b></p>
+          </div>
+          <WhatsAppButton id="calc-wa" href={calcHref} location="hardware_store_calculator" tone="lime">拿这个数字问 Wayne</WhatsAppButton>
+          <p class="cap">这是计算方法，不是成绩保证。</p>
+        </div>
+      </div>
+    </div></section>
+
+    <section class="dark peg" id="meet"><div class="in meet">
+      <div>
+        <h2><span class="nb">先见个面，</span><span class="nb">我讲给你听。</span></h2>
+        <ul><li>现在的客户怎样找店，趋势去到哪里</li><li>AI 广告怎么跑，RM1 换 RM3 怎么算</li><li>你的店适不适合，适合的话先推哪种货</li></ul>
+        <WhatsAppButton href={waHref} location="hardware_store_meet" tone="lime">WhatsApp 约时间</WhatsAppButton>
+      </div>
+      <div class="form">
+        <div class="done" id="sent" tabindex="-1">
+          <h3>收到了，谢谢你。</h3>
+          <p>我会用 WhatsApp 联络你，约个时间见面。</p>
+          <WhatsAppButton href={waHref} location="hardware_store_form_success">想快一点，WhatsApp 我</WhatsAppButton>
+        </div>
+        <form id="visit-form" action={`${site.leadEndpoint}?form=hardware-store`} method="post">
+          <h3>或者留个电话，我找你</h3>
+          <div class="field"><label for="visit-name">怎么称呼你？</label><input id="visit-name" type="text" name="name" autocomplete="name" maxlength="120" required /></div>
+          <div class="field"><label for="visit-phone">WhatsApp 号码</label><input id="visit-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="012-345 6789" maxlength="30" required /></div>
+          <div class="field"><label for="visit-area">店在哪一区？</label><input id="visit-area" type="text" name="area" maxlength="80" required /></div>
+          <div class="field"><label for="visit-item">最想多卖什么货？ <small>可以不填</small></label><input id="visit-item" type="text" name="item" maxlength="120" /></div>
+          <div class="trap" aria-hidden="true"><label for="visit-fax">这一格请留空</label><input id="visit-fax" type="text" name="fax" tabindex="-1" autocomplete="off" /></div>
+          <div class="field ok"><input id="visit-consent" type="checkbox" name="consent" required /><span><label for="visit-consent">我同意 Wayne Omni 用这些资料联络我。</label><a href="/pdpa/" target="_blank" rel="noopener">PDPA 说明</a></span></div>
+          {site.turnstileSiteKey && (
+            <Fragment>
+              <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-appearance="interaction-only" data-language="zh-cn"></div>
+              <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+            </Fragment>
+          )}
+          <button class="btn onpaper" type="submit"><span>约 Wayne 见面</span><i aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14 14 6M7 6h7v7" /></svg></i></button>
+          <p class="msg" role="status" id="visit-status"></p>
+          <div class="fail" id="visit-fail" hidden>
+            <WhatsAppButton href={waHref} location="hardware_store_form_error">直接 WhatsApp 我</WhatsAppButton>
+          </div>
+        </form>
+      </div>
+    </div></section>
+
+    <section class="faq"><div class="in">
+      <h2>老板常问</h2>
+      <div class="wrap">
+        {faqs.map((faq, index) => <details open={index === 0}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+      </div>
+    </div></section>
+  </main>
+
+  <footer><span>Wayne Omni</span><a href="/privacy/" target="_blank" rel="noopener">隐私政策</a><a href="/pdpa/" target="_blank" rel="noopener">PDPA</a></footer>
+  <div class="stick"><WhatsAppButton href={waHref} location="hardware_store_sticky">WhatsApp 问 Wayne</WhatsAppButton></div>
+</LandingLayout>
+
+<script>
+  import { trackLinkClicks } from "../scripts/track-links";
+  import { normalisePhone } from "../../server/leads/phone.js";
+
+  type LandingWindow = Window & {
+    gtag?: (...args: unknown[]) => void;
+    woFirstTouch?: () => string;
+    turnstile?: { reset: () => void };
+  };
+  const w = window as LandingWindow;
+  const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+
+  trackLinkClicks();
+
+  // Add where the visitor first came from (e.g. "chatgpt") to the page tag in every WhatsApp message.
+  const source = (w.woFirstTouch?.() ?? "").split(" · ")[0];
+  const pageRef = "[ref: 五金店广告页]";
+  const tag = source && source !== "direct" ? pageRef.replace("]", ` · ${source}]`) : pageRef;
+  document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+    link.href = link.href.replace(encodeURIComponent(pageRef), encodeURIComponent(tag));
+  });
+
+  // ---- Break-even calculator ----
+  const margin = byId<HTMLInputElement>("calc-margin");
+  const cost = byId<HTMLInputElement>("calc-cost");
+  const calcLink = byId<HTMLAnchorElement>("calc-wa");
+  const whatsappBase = byId("calc").dataset.whatsappBase;
+  const rm = (value: number) => `RM${value.toLocaleString("en-US")}`;
+  const updateCalc = () => {
+    const perOrder = Number(margin.value);
+    const monthly = Number(cost.value);
+    const even = Math.ceil(monthly / perOrder);
+    byId("calc-margin-out").textContent = rm(perOrder);
+    byId("calc-cost-out").textContent = rm(monthly);
+    margin.setAttribute("aria-valuetext", rm(perOrder));
+    cost.setAttribute("aria-valuetext", rm(monthly));
+    byId("calc-even").textContent = String(even);
+    byId("calc-triple").textContent = String(Math.ceil((monthly * 3) / perOrder));
+    const text = `你好 Wayne，我开五金店，想了解 AI 广告。我一单大概赚 ${rm(perOrder)}，一个月想放 ${rm(monthly)}，算出来要多接 ${even} 单回本。${tag}\n我的店在：`;
+    calcLink.href = `${whatsappBase}?text=${encodeURIComponent(text)}`;
+  };
+  let calcCounted = false;
+  [margin, cost].forEach((slider) => {
+    slider.addEventListener("input", updateCalc);
+    slider.addEventListener("change", () => {
+      if (calcCounted) return; // one event per visit, not one per drag
+      calcCounted = true;
+      w.gtag?.("event", "calculator_use", { calculator_name: "hardware_store_break_even", cta_location: "hardware_store_calculator" });
+    });
+  });
+  updateCalc(); // browsers restore slider positions on back/forward
+
+  // ---- Meeting form ----
+  const form = byId<HTMLFormElement>("visit-form");
+  const button = form.querySelector<HTMLButtonElement>("button[type='submit']")!;
+  const buttonLabel = button.querySelector("span")!;
+  const status = byId("visit-status");
+  const fail = byId("visit-fail");
+  const idleLabel = buttonLabel.textContent;
+  form.noValidate = true; // Chinese messages below replace the browser's own bubbles
+
+  const setError = (name: string, message: string) => {
+    const input = form.elements.namedItem(name) as HTMLInputElement | null;
+    const field = input?.closest(".field");
+    if (!input || !field) return;
+    field.querySelector(".err")?.remove();
+    input.removeAttribute("aria-invalid");
+    input.removeAttribute("aria-describedby");
+    if (!message) return;
+    const note = document.createElement("p");
+    note.className = "err";
+    note.id = `${input.id}-error`;
+    note.textContent = message;
+    field.append(note);
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", note.id);
+  };
+  const showErrors = (errors: Record<string, string>) => {
+    ["name", "phone", "area", "consent"].forEach((name) => setError(name, errors[name] ?? ""));
+    const first = Object.keys(errors)[0];
+    if (first) (form.elements.namedItem(first) as HTMLInputElement | null)?.focus();
+    return Boolean(first);
+  };
+  form.addEventListener("input", (event) => setError((event.target as HTMLInputElement).name, ""));
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (button.getAttribute("aria-busy") === "true") return;
+    const data = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, String(value).trim()]));
+    const errors: Record<string, string> = {};
+    if (!data.name) errors.name = "请填写怎么称呼你。";
+    if (!normalisePhone(data.phone)) errors.phone = "请填写正确的 WhatsApp 号码，例如 012-345 6789。";
+    if (!data.area) errors.area = "请填写店在哪一区。";
+    if (!data.consent) errors.consent = "请先打勾，我才可以联络你。";
+    status.textContent = "";
+    fail.hidden = true;
+    if (showErrors(errors)) return;
+
+    data.page = window.location.pathname;
+    if (w.woFirstTouch) data.first_touch = w.woFirstTouch();
+    button.setAttribute("aria-busy", "true");
+    buttonLabel.textContent = "正在送出…";
+    const timeout = new AbortController();
+    const timer = window.setTimeout(() => timeout.abort(), 20000);
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        headers: { "content-type": "application/json", accept: "application/json" },
+        body: JSON.stringify(data),
+        signal: timeout.signal,
+      });
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
+      if (response.ok && result.ok) {
+        w.gtag?.("event", "generate_lead", { form_name: "hardware_store_visit", method: "website_form", page_location: window.location.href });
+        const done = byId("sent");
+        form.hidden = true;
+        done.classList.add("on");
+        done.focus({ preventScroll: true });
+        done.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        return;
+      }
+      if (result.fields && showErrors(result.fields)) return;
+      throw new Error(result.error);
+    } catch (error) {
+      // Only show text the API wrote for this form (always Chinese); anything else gets the generic line.
+      const message = error instanceof Error && /[一-鿿]/.test(error.message) ? error.message : "没有送出去，请再试一次。";
+      status.textContent = `${message}也可以直接 WhatsApp 我。`;
+      fail.hidden = false;
+      w.turnstile?.reset();
+    } finally {
+      window.clearTimeout(timer);
+      button.removeAttribute("aria-busy");
+      buttonLabel.textContent = idleLabel;
+    }
+  });
+
+  // ---- Typed questions in the hero: two rounds, only while on screen, never with reduced motion ----
+  const typed = byId("typed");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (!calm.matches && "IntersectionObserver" in window) {
+    const questions = ["附近的五金店", "五金店 near me", "哪里可以买到水管？"];
+    let visible = true;
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(typed);
+    const wait = (ms: number) => new Promise((resolve) => window.setTimeout(resolve, ms));
+    const play = async () => {
+      for (let turn = 1; turn <= questions.length * 2; turn += 1) {
+        await wait(2600);
+        while (!visible) await wait(500);
+        if (calm.matches) break;
+        for (let text = typed.textContent ?? ""; text; ) {
+          text = text.slice(0, -1);
+          typed.textContent = text;
+          await wait(55);
+        }
+        await wait(350);
+        for (const letter of questions[turn % questions.length]) {
+          typed.textContent += letter;
+          await wait(130);
+        }
+      }
+      typed.textContent = questions[0];
+      typed.classList.add("still");
+    };
+    void play();
+  }
+</script>

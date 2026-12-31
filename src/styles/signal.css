@@ -1,3 +1,5 @@
+@import "./tokens.css";
+
 /* ==========================================================================
    Wayne Omni — SIGNAL theme (October 2026)
    Synced with the Signal wordmark: Ink #111111 · Signal lime #D4FF3A · Paper #F2F1EC.
@@ -11,29 +13,6 @@
    --cobalt = "accent that reads on this surface" (ink on light/lime, lime on ink)
    --green  = lime highlight, --signal-red = ink (old red hover states)
    ========================================================================== */
-
-:root {
-  --ink: #111111;
-  --ink-2: #1b1b19;
-  --paper: #f2f1ec;
-  --white: #ffffff;
-  --lime: #d4ff3a;
-  --lime-soft: #ecffad;
-  --lilac: #c9b8ff;
-  --cobalt: var(--ink);
-  --green: var(--lime);
-  --signal-red: var(--ink);
-  --muted: #5d5c55;
-  --line: rgba(17,17,17,.16);
-  --metal: #dad8d0;
-  --metal-light: #eceae3;
-  --metal-dark: #77756e;
-  --display: "Unbounded Variable", "Arial Black", "Helvetica Neue", sans-serif;
-  --body: "Instrument Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --pill: 999px;
-  --radius: 28px;
-}
 
 /* Surfaces that flip the accent */
 .dark-section, .page-hero.dark, .case-hero, .site-footer, .service-index, .console, .values-section,

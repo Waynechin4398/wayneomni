@@ -9,7 +9,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "cms": "decap-server",
-    "content:check": "node scripts/content-check.mjs"
+    "content:check": "node scripts/content-check.mjs",
+    "leads:check": "node --disable-warning=ExperimentalWarning scripts/lead-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/instrument-sans": "5.3.0",

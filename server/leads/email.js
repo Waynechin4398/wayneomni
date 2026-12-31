@@ -39,18 +39,29 @@ function shell({ preheader, body }) {
 </table></td></tr></table></body></html>`;
 }
 
+const foundVia = (lead) => [lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—";
+
+// Rows for a lead that left a phone number instead of an email (see phone-lead.js).
+const phoneRows = (lead) => [
+  ["称呼", lead.name],
+  ["WhatsApp", lead.phone],
+  ["店在哪一区", lead.area],
+  ["最想多卖", lead.item || "没有填"],
+  ["来源", foundVia(lead)],
+];
+
 function detailRows(lead, { internal = false } = {}) {
-  const rows = [
+  const rows = lead.phone ? phoneRows(lead).map(([label, value]) => [label, `<strong>${escapeHtml(value)}</strong>`]) : [
     ["Name", escapeHtml(lead.name)],
     ["Email", `<a href="mailto:${escapeHtml(lead.email)}" style="color:${INK}">${escapeHtml(lead.email)}</a>`],
     ["Company", escapeHtml(lead.company || "—")],
     ["Website", lead.website ? `<a href="${escapeHtml(lead.website)}" style="color:${INK}">${escapeHtml(lead.website)}</a>` : "—"],
-    ...(internal ? [["Found via", escapeHtml([lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—")]] : []),
+    ...(internal ? [["Found via", escapeHtml(foundVia(lead))]] : []),
   ];
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;margin:0 0 16px;">${rows
     .map(([k, v]) => `<tr><td style="padding:6px 0;color:${MUTED};width:96px;vertical-align:top;font-family:'Courier New',monospace;font-size:12px;text-transform:uppercase;">${k}</td><td style="padding:6px 0;vertical-align:top;">${v}</td></tr>`)
-    .join("")}</table>
-<div style="padding:14px 16px;background:${PAPER};border-radius:12px;font-size:14px;">${nl2br(lead.brief)}</div>`;
+    .join("")}</table>${lead.phone ? "" : `
+<div style="padding:14px 16px;background:${PAPER};border-radius:12px;font-size:14px;">${nl2br(lead.brief)}</div>`}`;
 }
 
 const PRIORITY_LABEL = { high: "High", medium: "Medium", low: "Low" };
@@ -61,7 +72,10 @@ export function buildLeadAlert({ lead, triage, provider, aiError, isPreview }) {
   const firstName = lead.name.split(/\s+/)[0];
   const priority = triage?.priority;
   const tag = [isPreview ? "[Preview]" : "", priority === "high" ? "[High]" : ""].filter(Boolean).join(" ");
-  const subject = `${tag ? `${tag} ` : ""}New lead: ${lead.name}${lead.company ? ` — ${lead.company}` : ""}`;
+  const subject = `${tag ? `${tag} ` : ""}New lead: ${lead.name}${lead.company ? ` — ${lead.company}` : ""}${lead.phone ? ` — 五金店，${lead.area}` : ""}`;
+  // Wayne answers on WhatsApp when there is no email, so the draft goes into a chat link.
+  const chat = (text = "") => `https://wa.me/${lead.phone.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+  const button = (href, label) => `<p style="margin:18px 0 0;"><a href="${escapeHtml(href)}" style="display:inline-block;background:${LIME};color:${INK};border:2px solid ${INK};border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;">${label}</a></p>`;
 
   let aiHtml = "";
   let aiText = "";
@@ -77,11 +91,14 @@ ${triage.questions.length ? `<p style="margin:10px 0 4px;font-size:14px;"><stron
 </div>
 <h2 style="font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin:28px 0 10px;font-family:'Courier New',monospace;">Draft reply (review before sending)</h2>
 <div style="border:2px dashed ${INK};border-radius:14px;padding:16px;font-size:14px;">
-<p style="margin:0 0 10px;"><strong>Subject:</strong> ${escapeHtml(triage.reply_subject)}</p>
-<p style="margin:0;">${nl2br(triage.reply_body)}</p>
+${lead.phone ? "" : `<p style="margin:0 0 10px;"><strong>Subject:</strong> ${escapeHtml(triage.reply_subject)}</p>
+`}<p style="margin:0;">${nl2br(triage.reply_body)}</p>
 </div>
-<p style="margin:18px 0 0;"><a href="${escapeHtml(mailto)}" style="display:inline-block;background:${LIME};color:${INK};border:2px solid ${INK};border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;">Reply with this draft ↗</a></p>
-<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">Or just hit Reply — this email's reply-to is ${escapeHtml(lead.email)}. Nothing has been sent to ${escapeHtml(firstName)} by AI.</p>`;
+${lead.phone
+  ? `${button(chat(triage.reply_body), "用这份草稿 WhatsApp 对方 ↗")}
+<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">对方没有留 email，直接回复这封邮件不会送到对方。AI 没有发出任何讯息。</p>`
+  : `${button(mailto, "Reply with this draft ↗")}
+<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">Or just hit Reply — this email's reply-to is ${escapeHtml(lead.email)}. Nothing has been sent to ${escapeHtml(firstName)} by AI.</p>`}`;
     aiText = [
       `\nAI READ (${provider || ""})`,
       triage.summary,
@@ -89,32 +106,40 @@ ${triage.questions.length ? `<p style="margin:10px 0 4px;font-size:14px;"><stron
       triage.services.length ? `Fits: ${triage.services.join(", ")}` : null,
       ...(triage.questions.length ? ["Ask on the call:", ...triage.questions.map((q) => `- ${q}`)] : []),
       "\nDRAFT REPLY (review before sending)",
-      `Subject: ${triage.reply_subject}`,
+      lead.phone ? null : `Subject: ${triage.reply_subject}`,
       triage.reply_body,
     ].filter((line) => line !== null).join("\n");
+  } else if (lead.phone) {
+    aiHtml = `${button(chat(), "WhatsApp 联络对方 ↗")}
+<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">对方没有留 email，直接回复这封邮件不会送到对方。这次没有 AI 摘要${aiError ? `（${escapeHtml(aiError)}）` : ""}。</p>`;
   } else {
     aiHtml = `<p style="margin:24px 0 0;font-size:13px;color:${MUTED};">AI summary unavailable for this lead${aiError ? ` (${escapeHtml(aiError)})` : ""}. Hit Reply to answer ${escapeHtml(firstName)} directly.</p>`;
   }
 
+  const heading = lead.phone ? "五金店 AI 广告：想约见面" : "New project brief";
   const meta = `<p style="margin:28px 0 0;font-size:11px;color:${MUTED};font-family:'Courier New',monospace;">${escapeHtml(formatMyt(lead.created_at))} · ${escapeHtml(lead.source_page || "/contact")}${lead.country ? ` · ${escapeHtml(lead.country)}` : ""} · ID ${escapeHtml(lead.id)}</p>`;
 
   const html = shell({
-    preheader: triage?.summary || `${lead.name} sent a project brief.`,
-    body: `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'Courier New',monospace;color:${MUTED};">New project brief${isPreview ? " · preview site" : ""}</p>
+    preheader: triage?.summary || (lead.phone ? `${lead.phone}，店在${lead.area}` : `${lead.name} sent a project brief.`),
+    body: `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'Courier New',monospace;color:${MUTED};">${heading}${isPreview ? " · preview site" : ""}</p>
 <h1 style="margin:0 0 18px;font-size:24px;line-height:1.15;">${escapeHtml(lead.name)}${lead.company ? ` <span style="color:${MUTED};font-weight:400">· ${escapeHtml(lead.company)}</span>` : ""}</h1>
 ${detailRows(lead, { internal: true })}${aiHtml}${meta}`,
   });
 
   const text = [
-    `New project brief${isPreview ? " (preview site)" : ""}`,
+    `${heading}${isPreview ? " (preview site)" : ""}`,
     "",
-    `Name: ${lead.name}`,
-    `Email: ${lead.email}`,
-    `Company: ${lead.company || "—"}`,
-    `Website: ${lead.website || "—"}`,
-    `Found via: ${[lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—"}`,
-    "",
-    lead.brief,
+    ...(lead.phone
+      ? [...phoneRows(lead).map(([label, value]) => `${label}: ${value}`), `打开对话: ${chat()}`]
+      : [
+          `Name: ${lead.name}`,
+          `Email: ${lead.email}`,
+          `Company: ${lead.company || "—"}`,
+          `Website: ${lead.website || "—"}`,
+          `Found via: ${foundVia(lead)}`,
+          "",
+          lead.brief,
+        ]),
     aiText,
     "",
     `${formatMyt(lead.created_at)} · ${lead.source_page || "/contact"} · ID ${lead.id}`,

@@ -15,6 +15,7 @@ import StaggeredText from "../components/StaggeredText.astro";
 import MotionSystem from "../components/MotionSystem.astro";
 import InteractionLayer from "../components/InteractionLayer.astro";
 import { ClientRouter } from "astro:transitions";
+import SiteAnalytics from "../components/SiteAnalytics.astro";
 import site from "../data/site.json";
 
 interface Props {
@@ -96,63 +97,7 @@ const structuredData = {
     <meta name="theme-color" content="#d4ff3a" />
     <meta name="google-site-verification" content="hYYLKQxIv8oE0I-0RH7PoVSzFSuKoiRZzP90wQBS7u8" />
     <ClientRouter />
-    <!-- Google tag (gtag.js) -->
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function(){ window.dataLayer.push(arguments); };
-      window.gtag('js', new Date());
-      window.gtag('config', 'G-WPMY8CH9ZJ');
-      function loadWayneAnalytics(){
-        if (document.querySelector('script[data-wayne-ga4]')) return;
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-WPMY8CH9ZJ';
-        script.dataset.wayneGa4 = 'true';
-        document.head.appendChild(script);
-      }
-      if ('requestIdleCallback' in window) window.requestIdleCallback(loadWayneAnalytics, { timeout: 2500 });
-      else window.addEventListener('load', function(){ setTimeout(loadWayneAnalytics, 1); }, { once: true });
-    </script>
-    <script is:inline>
-      // First-touch source: remembered for 90 days so WhatsApp messages and the brief form say where a lead came from.
-      (function(){
-        var KEY = 'wo_first_touch';
-        function detect(){
-          var q = new URLSearchParams(location.search);
-          if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || /cpc|ppc|paid/i.test(q.get('utm_medium') || '')) return (q.get('utm_source') || 'google') + ' ads';
-          if (q.get('utm_source')) return q.get('utm_source') + (q.get('utm_medium') ? ' / ' + q.get('utm_medium') : '');
-          if (q.get('fbclid')) return 'facebook';
-          var host = '';
-          try { host = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
-          if (!host || host.indexOf('wayneomni.com') > -1) return 'direct';
-          if (/chatgpt\.com|openai\.com/.test(host)) return 'chatgpt';
-          if (/perplexity/.test(host)) return 'perplexity';
-          if (/gemini\.google/.test(host)) return 'gemini';
-          if (/copilot|bing\./.test(host)) return 'bing';
-          if (/^google\.|\.google\./.test(host)) return 'google search';
-          if (/facebook|instagram|fb\.me/.test(host)) return 'facebook';
-          if (/linkedin|lnkd\.in/.test(host)) return 'linkedin';
-          return host;
-        }
-        var touch;
-        try { touch = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
-        if (!touch || Date.now() - touch.t > 7776000000 || (touch.s === 'direct' && detect() !== 'direct')) {
-          touch = { s: detect(), p: location.pathname, t: Date.now() };
-          try { localStorage.setItem(KEY, JSON.stringify(touch)); } catch (e) {}
-        }
-        window.woFirstTouch = function(){ return touch.s + ' · ' + touch.p; };
-        document.addEventListener('click', function(event){
-          var link = event.target.closest && event.target.closest('a[href*="wa.me/"]');
-          if (!link) return;
-          try {
-            var url = new URL(link.href);
-            var text = url.searchParams.get('text') || 'Hi Wayne, I found Wayne Omni and would like to discuss my ads.';
-            if (text.indexOf('[ref:') === -1) url.searchParams.set('text', text + ' [ref: ' + touch.s + ' · ' + location.pathname + ']');
-            link.href = url.toString();
-          } catch (e) {}
-        }, true);
-      })();
-    </script>
+    <SiteAnalytics />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
