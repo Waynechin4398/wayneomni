@@ -13,7 +13,7 @@ const pageUrl = Astro.site ? new URL("/calculator/", Astro.site).toString() : un
 const webAppSchema = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "B2C & B2B Ad Budget & Lead Calculator (Malaysia)",
+  name: "B2C & B2B Ad Budget & Lead Calculator",
   url: pageUrl,
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any",
@@ -37,7 +37,7 @@ const faqs = [
   {
     question: "Why does the B2B calculator include a Lead Qualification Rate?",
     answer:
-      "In Malaysian B2B campaigns, raw enquiries often include students, jobseekers, small accounts or out-of-area requests that do not fit your ideal customer profile (ICP). Separating raw enquiries from qualified B2B leads (SQLs) gives you a far more realistic view of cost per qualified lead and cost per closed deal.",
+      "In B2B campaigns, raw enquiries often include students, jobseekers, small accounts or out-of-area requests that do not fit your ideal customer profile (ICP). Separating raw enquiries from qualified B2B leads (SQLs) gives you a far more realistic view of cost per qualified lead and cost per closed deal.",
   },
   {
     question: "Are the prefilled Malaysia values guaranteed benchmarks for my industry?",
@@ -47,10 +47,10 @@ const faqs = [
   {
     question: "How does Wayne Omni run industry market research before I commit budget?",
     answer:
-      "Before recommending an ad budget, I research actual search demand and click costs in your target Malaysian areas, review competitor ads and landing pages, check your offer positioning, and verify how your enquiries will be tracked and followed up. From there, I send a tailored recommendation grounded in your market.",
+      "Before recommending an ad budget, I research actual search demand and click costs in your target areas, review competitor ads and landing pages, check your offer positioning, and verify how your enquiries will be tracked and followed up. From there, I send a tailored recommendation grounded in your market.",
   },
   {
-    question: "How much monthly paid media budget should a Malaysian business start with?",
+    question: "How much monthly paid media budget should a business start with?",
     answer:
       "A practical starting budget depends on your industry’s click cost and how many clicks are needed to gather reliable conversion data each month. If click prices are high and the budget only buys a handful of clicks a week, ad platforms take much longer to optimise and results feel inconsistent.",
   },
@@ -65,7 +65,7 @@ const researchFactors = [
   {
     number: "01",
     title: "Search demand & CPC spread",
-    copy: "Commercial keywords in high-ticket Malaysian sectors such as dental, renovation, specialist medical or industrial B2B can cost several times more per click than general consumer services.",
+    copy: "Commercial keywords in high-ticket sectors such as dental, renovation, specialist medical or industrial B2B can cost several times more per click than general consumer services.",
   },
   {
     number: "02",
@@ -88,7 +88,7 @@ const researchFactors = [
   <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppSchema)} />
 
   <section class="page-hero calc-hero" data-page-hero>
-    <span class="eyebrow">Free tool · B2C &amp; B2B Ad Budget Calculator · Malaysia</span>
+    <span class="eyebrow">Free tool · B2C &amp; B2B Ad Budget Calculator</span>
     <h1>Plan your ad budget, before you spend.</h1>
     <p>Start with your monthly paid media budget, target leads or target closed deals. Adjust the prefilled Malaysia starting assumptions to see how clicks, enquiries and deals connect — then WhatsApp me for market-researched numbers tailored to your industry.</p>
   </section>
@@ -154,7 +154,7 @@ const researchFactors = [
       </div>
       <div>
         <h2 id="research-heading">Why real numbers require market research.</h2>
-        <p>A calculator shows how your funnel behaves mathematically, but two Malaysian businesses on the same RM 3,000 ad budget can see completely different results. Here are the four variables I check before advising on paid media spend.</p>
+        <p>A calculator shows how your funnel behaves mathematically, but two businesses on the same RM 3,000 ad budget can see completely different results. Here are the four variables I check before advising on paid media spend.</p>
       </div>
     </div>
 

@@ -118,8 +118,8 @@ You shouldn't need to. The safest set-up is that Google bills your own card or c
 
 Give a new search campaign one to two months. The first weeks are for cleaning search terms and tracking; cost per enquiry usually settles after that.
 
-### Does Wayne Omni work outside Kuala Lumpur?
+### Does Wayne Omni work with businesses in any location?
 
-Yes. Wayne Omni manages Google Ads for businesses across Malaysia, in English, Chinese and Bahasa Melayu.
+Yes. Wayne Omni manages Google Ads in English, Chinese and Bahasa Melayu, wherever your business is.
 
 **Want to know what your current account is costing you?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20I%27d%20like%20a%20free%20Google%20Ads%20account%20check.) and I'll show you where the spend goes and what I would fix first.
