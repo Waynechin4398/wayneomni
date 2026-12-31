@@ -1,12 +1,11 @@
 ---
 // WhatsApp call-to-action for landing pages. Works without JavaScript; the click is counted
 // by trackLinkClicks() through the data-ga-* attributes.
-interface Props { href: string; location: string; tone?: "ink" | "lime"; class?: string; id?: string }
-const { href, location, tone = "ink", class: className, id } = Astro.props;
+interface Props { href: string; location: string; tone?: "ink" | "lime"; class?: string }
+const { href, location, tone = "ink", class: className } = Astro.props;
 ---
 <a
   class:list={["btn", tone === "lime" ? "onink" : "onpaper", className]}
-  id={id}
   href={href}
   target="_blank"
   rel="noopener noreferrer"

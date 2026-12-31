@@ -34,7 +34,7 @@ The content schemas live in `src/content.config.ts`. Case-study metrics require 
 
 `/hardware-store-ads/` is a standalone Chinese page with its own light layout (`LandingLayout.astro`). `src/data/hardware-store-ads.json` holds its switches:
 
-- `monitoring24h`: keep `false` until MarketingOS really monitors live ChatGPT ad accounts. `true` restores the 24-hour copy in the hero, comparison table and hours chart.
+- `monitoring24h`: keep `false` until MarketingOS really monitors live ChatGPT ad accounts. `true` restores the 24-hour copy in the hero and the hours chart under the comparison table.
 - `cases` and `testimonial`: hidden while empty. A case also needs `evidence`, and a testimonial needs `"permission": true`.
 
 After changing a heading, run `node scripts/hardware-store-check.mjs` on a fresh build. It reports characters missing from the heading font; `scripts/build-landing-fonts.sh` rebuilds it.

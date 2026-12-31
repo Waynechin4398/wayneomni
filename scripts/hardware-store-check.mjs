@@ -19,17 +19,19 @@ assert.ok((await readFile("dist/sitemap.xml", "utf8")).includes("/hardware-store
 // Claims
 assert.ok(!text.includes("待补"), "no placeholder cases");
 assert.ok(!text.includes("获客成本"), "50% is about the cost per enquiry");
-assert.ok(text.includes("RM7,000，含广告费") && text.includes("服务费不到它的一半，广告费另付"), "price comparison states what is included");
+const table = decode(body.match(/<div class="cmp"[\s\S]*?<\/section>/)[0]);
+assert.ok(table.includes("每个月服务费RM7,000不到它的一半") && !table.includes("广告费"), "price row compares service fees only");
+assert.ok(!/计算器|含广告费|RM35|RM1,050|可以保证/.test(html), "retired copy stays out of the page, its metadata and its schema");
 assert.equal(text.includes("24 小时"), settings.monitoring24h, "24-hour copy follows the monitoring24h switch");
 assert.ok(text.includes("付钱不会改变 AI 的回答"));
 
 // WhatsApp links work without JavaScript and name this page
 const links = [...body.matchAll(/<a\b[^>]*href="(https:\/\/wa\.me\/[^"]+)"[^>]*>/g)];
-assert.ok(links.length >= 8, `expected every WhatsApp button, got ${links.length}`);
+assert.ok(links.length >= 7, `expected every WhatsApp button, got ${links.length}`);
 for (const [tag, href] of links) {
   const url = new URL(href.replaceAll("&amp;", "&"));
   assert.equal(url.pathname, "/601123394398");
-  assert.match(url.searchParams.get("text"), /^你好 Wayne，我开五金店，想了解 AI 广告。[\s\S]*\[ref: 五金店广告页\]\n我的店在：$/);
+  assert.match(url.searchParams.get("text"), /^你好 Wayne，我开五金店，想了解 AI 广告。\[ref: 五金店广告页\]\n我的店在：$/);
   assert.ok(tag.includes('data-ga-event="contact_whatsapp"') && /data-ga-location="hardware_store_\w+"/.test(tag), "tracked");
 }
 

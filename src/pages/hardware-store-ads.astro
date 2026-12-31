@@ -3,7 +3,7 @@
 //
 // Switches live in src/data/hardware-store-ads.json:
 //   monitoring24h  false until MarketingOS really watches live ChatGPT ad accounts around the clock.
-//                  true restores the "24 小时" copy in the hero, the comparison table and the hours chart.
+//                  true restores the "24 小时" copy in the hero and the hours chart under the comparison table.
 //   cases          [{ "industry", "work", "result", "period", "evidence" }]  shown only when evidence is filled in.
 //   testimonial    { "quote", "name", "company", "permission": true }        shown only with the client's permission.
 import LandingLayout from "../layouts/LandingLayout.astro";
@@ -25,37 +25,21 @@ const hasProof = cases.length > 0 || Boolean(quote);
 
 // "[ref: …]" tells Wayne which page a message came from. It sits before "我的店在：" so the owner can type
 // straight after it, and it stops the shared first-touch script from appending its own tag at the end.
-const whatsappBase = site.whatsappUrl.split("?")[0];
-const pageRef = "[ref: 五金店广告页]";
-const waLink = (middle = "") =>
-  `${whatsappBase}?text=${encodeURIComponent(`你好 Wayne，我开五金店，想了解 AI 广告。${middle}${pageRef}\n我的店在：`)}`;
-const waHref = waLink();
-
-const calc = { margin: 200, cost: 2000 };
-const breakEven = Math.ceil(calc.cost / calc.margin);
-const triple = Math.ceil((calc.cost * 3) / calc.margin);
-const calcHref = waLink(`我一单大概赚 RM${calc.margin.toLocaleString("en-US")}，一个月想放 RM${calc.cost.toLocaleString("en-US")}，算出来要多接 ${breakEven} 单回本。`);
+const waHref = `${site.whatsappUrl.split("?")[0]}?text=${encodeURIComponent("你好 Wayne，我开五金店，想了解 AI 广告。[ref: 五金店广告页]\n我的店在：")}`;
 
 const compareRows = [
   { label: "谁来做", them: "一个团队，人工算在收费里", me: "我亲自做，AI 系统帮忙" },
-  ...(monitoring24h
-    ? [
-        { label: "谁看着广告", them: "员工，每天上班 8 小时", me: "AI 系统，每天 24 小时" },
-        { label: "广告出问题", them: "可能等到上班才发现", me: "系统马上提醒，我来调整" },
-      ]
-    : [
-        { label: "谁看着广告", them: "团队里的员工", me: "我每天检查，AI 系统帮忙整理数据" },
-        { label: "广告出问题", them: "由负责的员工处理", me: "我亲自调整" },
-      ]),
+  { label: "谁管理广告", them: "员工整理报表，耗时且滞后", me: "AI 每天监管并汇报，数据透明清晰" },
+  { label: "广告出问题", them: "员工没办法及时发现问题，无法及时处理", me: "AI 立刻提醒，我立马解决问题" },
 ];
 const hours = Array.from({ length: 24 }, (_, hour) => hour);
 
 const faqs = [
-  { question: "打了广告，AI 就会推荐我的店吗？", answer: "你的广告会显示在 AI 的回答下面，并标明是广告。付钱不会改变 AI 的回答。想让 AI 在回答里提到你，是第二阶段 GEO 做的事，也没有人可以保证。" },
-  { question: "广告费要多少？", answer: "ChatGPT 规定每个广告系列每天最少 RM35，一个月大约 RM1,050。这笔是付给 ChatGPT 的广告费，我的服务费另外算，见面时报给你。" },
-  { question: "我没有网站，可以做吗？", answer: "可以。客户点广告后需要有一页可以看，我会帮你做一页，写清楚你卖什么、在哪里、怎样 WhatsApp 你。" },
-  { question: "一定会有生意吗？", answer: "没有人可以保证。先用小钱试，看几个人问价、几个人买，再决定加钱还是停。" },
+  { question: "打了广告，AI 就会推荐我的店吗？", answer: "你的广告会显示在 AI 的回答下面，并标明是广告。付钱不会改变 AI 的回答。想让 AI 在回答里提到你，是第二阶段 GEO 做的事。" },
+  { question: "广告费要多少？", answer: "我需要先知道你的目标，见面时我会建议。" },
+  { question: "我没有网站，可以做吗？", answer: "可以。客户点广告后需要有一页可以看，我会帮你做一页，写清楚你的主打产品、在哪里、怎样 WhatsApp 你。" },
   { question: "我不会用电脑，怎么办？", answer: "不用学。客户会 WhatsApp 你，你照平时那样报价就可以。" },
+  { question: "无法及时回复客户？", answer: "我们有一套 AI WhatsApp 客服系统，连接你的所有产品数据，回答客户问题。" },
 ];
 const faqSchema = {
   "@context": "https://schema.org",
@@ -110,11 +94,11 @@ const faqSchema = {
 
     <section><div class="in">
       <h2><span class="nb">以前问朋友，</span><span class="nb">现在问 AI。</span></h2>
-      <p class="lead">不只年轻人，中年人和老人家也开始用 AI 找东西。</p>
+      <p class="lead">装修工人、设计师、年轻人和老人家，都开始用 AI 找东西。</p>
       <div class="people">
-        <figure><blockquote>五金店 near me</blockquote><figcaption>刚搬新家的年轻人</figcaption></figure>
-        <figure><blockquote>厨房水管漏水，要买什么来修？</blockquote><figcaption>自己修家里的中年人</figcaption></figure>
-        <figure><blockquote>附近哪里有卖门锁？</blockquote><figcaption>用讲的来问的老人家</figcaption></figure>
+        <figure><blockquote>五金店 near me</blockquote><figcaption>装修工人</figcaption></figure>
+        <figure><blockquote>厨房水管漏水，要买什么来修？</blockquote><figcaption>年轻人和老人家</figcaption></figure>
+        <figure><blockquote>哪里买得到黑色的门把手？</blockquote><figcaption>设计师</figcaption></figure>
       </div>
       <div class="stats"><div><b>67%</b><span>马来西亚成年人，过去 3 个月用过 AI 工具</span></div><div><b>1/3</b><span>55 岁以上的人，也有大约三分之一用过</span></div></div>
       <p class="src">来源：<a href="https://vodus.com/article/ai-usage-in-malaysia-2026-adoption-trust-and-whats-next" target="_blank" rel="noopener">Vodus 马来西亚调查</a>，2,556 名成年人，2025 年 12 月 29 日至 2026 年 1 月 2 日。上面三句是举例。</p>
@@ -157,9 +141,9 @@ const faqSchema = {
     <section class="dark"><div class="in">
       <h2><span class="nb">不用养一队人，</span><span class="nb hl">收费可以低很多。</span></h2>
       <p class="lead">大公司要养一整个团队，这笔人工会算进你的收费。我一个人做，重复的工作交给自己开发的 AI 营销系统，所以可以收得比较低。</p>
-      <div class="cmp" role="table" aria-label="大公司和 Wayne 的比较">
-        <div class="r hd" role="row"><span class="k" role="columnheader"><span class="sr">比较项目</span></span><span class="o" role="columnheader">大公司</span><span class="n" role="columnheader">找 Wayne</span></div>
-        <div class="r" role="row"><span class="k" role="rowheader">每个月收费</span><span class="o" role="cell"><b class="big">RM7,000</b><span class="sr">，</span><span class="note">含广告费</span></span><span class="n" role="cell"><b class="big"><span class="nb">服务费不到</span><span class="nb">它的一半</span></b><span class="sr">，</span><span class="note">广告费另付</span></span></div>
+      <div class="cmp" role="table" aria-label="大公司和 Wayne Omni 的比较">
+        <div class="r hd" role="row"><span class="k" role="columnheader"><span class="sr">比较项目</span></span><span class="o" role="columnheader">大公司</span><span class="n" role="columnheader">找 Wayne Omni</span></div>
+        <div class="r" role="row"><span class="k" role="rowheader">每个月服务费</span><span class="o" role="cell"><b class="big">RM7,000</b></span><span class="n" role="cell"><b class="big"><span class="nb">不到</span><span class="nb">它的一半</span></b></span></div>
         {compareRows.map((row) => (
           <div class="r" role="row"><span class="k" role="rowheader">{row.label}</span><span class="o" role="cell">{row.them}</span><span class="n" role="cell">{row.me}</span></div>
         ))}
@@ -172,11 +156,8 @@ const faqSchema = {
       )}
     </div></section>
 
-    <section class="white"><div class:list={["in", "proof", { solo: !hasProof }]}>
-      <div class="claim">
-        <p class="huge">50%</p>
-        <div><p class="say">我帮过数个公司降低每个询问的成本，最多的降了 50%。</p><p class="lead">我做广告 6 年了。每间公司的情况不一样，你的店能做到多少，要跑了才知道。</p></div>
-      </div>
+    <section class="white" aria-label="每个询问的成本降幅"><div class:list={["in", "proof", { solo: !hasProof }]}>
+      <p class="say">我帮过数个公司降低每个询问的成本，<span class="drop">最多的降了 <span class="nb"><strong>50%</strong>。</span></span></p>
       {hasProof && (
         <div class="slots">
           {cases.map((item) => <div><strong>{item.industry}</strong><p>{item.work}</p><p>{item.result}（{item.period}）</p></div>)}
@@ -185,23 +166,14 @@ const faqSchema = {
       )}
     </div></section>
 
-    <section class="limebg"><div class="in">
-      <h2><span class="nb">广告只是一个</span><span class="nb">数学游戏。</span></h2>
-      <p class="lead">放 RM1 进去，目标是赚回 RM3 或更多。拉一拉下面两条线，用你店里的数字算。</p>
-      <div class="calc" id="calc" data-whatsapp-base={whatsappBase}>
-        <div>
-          <div class="f"><label for="calc-margin">一单扣掉货本和送货费，赚多少？</label><output id="calc-margin-out" for="calc-margin">RM200</output><input id="calc-margin" type="range" min="50" max="1000" step="50" value={calc.margin} aria-valuetext="RM200" /></div>
-          <div class="f"><label for="calc-cost">一个月的广告费加服务费</label><output id="calc-cost-out" for="calc-cost">RM2,000</output><input id="calc-cost" type="range" min="1000" max="6000" step="500" value={calc.cost} aria-valuetext="RM2,000" /></div>
-          <noscript><p class="how">算法：广告费加服务费，除以一单赚的钱，就是回本要多接几单。再乘 3，就是 RM1 换 RM3 要多接几单。</p></noscript>
-        </div>
-        <div class="res">
-          <div role="status">
-            <p class="row"><span>回本要多接</span><b><span id="calc-even">{breakEven}</span><small> 单</small></b></p>
-            <p class="row win"><span>RM1 换 RM3 要多接</span><b><span id="calc-triple">{triple}</span><small> 单</small></b></p>
-          </div>
-          <WhatsAppButton id="calc-wa" href={calcHref} location="hardware_store_calculator" tone="lime">拿这个数字问 Wayne</WhatsAppButton>
-          <p class="cap">这是计算方法，不是成绩保证。</p>
-        </div>
+    <section class="limebg"><div class="in game">
+      <div>
+        <h2><span class="nb">广告只是一个</span><span class="nb">数字游戏。</span></h2>
+        <p class="lead">很多老板怕打广告，是因为觉得广告是花钱。</p>
+      </div>
+      <div class="turn">
+        <p>但事实上，广告只是一个数字游戏，它的目标是<b class="hl">用 RM1 换 RM3 或更多</b>的盈利模式。</p>
+        <p class="punch"><span class="nb">只要算得过账，</span><span class="nb">它就不是开销，</span><span class="nb">而是帮你印钞的生意工具。</span></p>
       </div>
     </div></section>
 
@@ -273,36 +245,6 @@ const faqSchema = {
   document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
     link.href = link.href.replace(encodeURIComponent(pageRef), encodeURIComponent(tag));
   });
-
-  // ---- Break-even calculator ----
-  const margin = byId<HTMLInputElement>("calc-margin");
-  const cost = byId<HTMLInputElement>("calc-cost");
-  const calcLink = byId<HTMLAnchorElement>("calc-wa");
-  const whatsappBase = byId("calc").dataset.whatsappBase;
-  const rm = (value: number) => `RM${value.toLocaleString("en-US")}`;
-  const updateCalc = () => {
-    const perOrder = Number(margin.value);
-    const monthly = Number(cost.value);
-    const even = Math.ceil(monthly / perOrder);
-    byId("calc-margin-out").textContent = rm(perOrder);
-    byId("calc-cost-out").textContent = rm(monthly);
-    margin.setAttribute("aria-valuetext", rm(perOrder));
-    cost.setAttribute("aria-valuetext", rm(monthly));
-    byId("calc-even").textContent = String(even);
-    byId("calc-triple").textContent = String(Math.ceil((monthly * 3) / perOrder));
-    const text = `你好 Wayne，我开五金店，想了解 AI 广告。我一单大概赚 ${rm(perOrder)}，一个月想放 ${rm(monthly)}，算出来要多接 ${even} 单回本。${tag}\n我的店在：`;
-    calcLink.href = `${whatsappBase}?text=${encodeURIComponent(text)}`;
-  };
-  let calcCounted = false;
-  [margin, cost].forEach((slider) => {
-    slider.addEventListener("input", updateCalc);
-    slider.addEventListener("change", () => {
-      if (calcCounted) return; // one event per visit, not one per drag
-      calcCounted = true;
-      w.gtag?.("event", "calculator_use", { calculator_name: "hardware_store_break_even", cta_location: "hardware_store_calculator" });
-    });
-  });
-  updateCalc(); // browsers restore slider positions on back/forward
 
   // ---- Meeting form ----
   const form = byId<HTMLFormElement>("visit-form");
