@@ -1,0 +1,15 @@
+---
+// WhatsApp call-to-action for landing pages. Works without JavaScript; the click is counted
+// by trackLinkClicks() through the data-ga-* attributes.
+interface Props { href: string; location: string; tone?: "ink" | "lime"; class?: string }
+const { href, location, tone = "ink", class: className } = Astro.props;
+---
+<a
+  class:list={["btn", tone === "lime" ? "onink" : "onpaper", className]}
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-ga-event="contact_whatsapp"
+  data-ga-method="whatsapp"
+  data-ga-location={location}
+><slot /><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.2-3.9A8.2 8.2 0 1 1 8.3 19.1z" /><path d="M9 8.8c0 3.4 2.8 6.2 6.2 6.2l.6-1.7-2-1-.9.9a4.5 4.5 0 0 1-2.1-2.1l.9-.9-1-2z" fill="currentColor" stroke="none" /></svg></i></a>

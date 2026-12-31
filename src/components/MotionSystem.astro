@@ -1,6 +1,8 @@
 <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 
 <script>
+  import { trackLinkClicks } from "../scripts/track-links";
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   let pageController = new AbortController();
@@ -351,21 +353,7 @@
   window.addEventListener("resize", requestScrollUpdate, { passive: true });
   document.addEventListener("astro:page-load", initializePage);
 
-  document.addEventListener("click", (event) => {
-    const clickedElement = event.target as Element | null;
-    const trackedLink = clickedElement?.closest<HTMLAnchorElement>("a[data-ga-event]");
-    if (!trackedLink) return;
-    const analyticsWindow = window as Window & { gtag?: (command: "event", eventName: string, parameters: Record<string, string>) => void };
-    const eventName = trackedLink.dataset.gaEvent;
-    if (!eventName || typeof analyticsWindow.gtag !== "function") return;
-    analyticsWindow.gtag("event", eventName, {
-      contact_method: trackedLink.dataset.gaMethod ?? "unknown",
-      cta_location: trackedLink.dataset.gaLocation ?? "unknown",
-      link_url: trackedLink.href,
-      link_text: trackedLink.textContent?.trim().replace(/\s+/g, " ") ?? "",
-      transport_type: "beacon",
-    });
-  });
+  trackLinkClicks();
 
   if (document.readyState !== "loading") initializePage();
 </script>
