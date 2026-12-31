@@ -162,7 +162,7 @@ It might be. If your ad sets show "Learning limited" and you get only a handful 
 
 ### Can Wayne Omni fix my Meta ads?
 
-Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) starts from RM800 a month, with an ad budget from RM1,000 a month paid to Meta by you. AI agents check cost per lead daily, and Wayne approves every change.
+Yes. Wayne Omni's [Meta Ads management](/services/meta-ads/) covers the objective, tracking, budget structure, creative testing and lead follow-up setup, with your ad budget paid directly to Meta from your own account. AI agents check cost per lead daily, and Wayne approves every change.
 
 ---
 
