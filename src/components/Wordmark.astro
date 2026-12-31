@@ -1,22 +1,32 @@
 ---
-// Signal wordmark — "WAYNE ◎MNI". Letter outlines are Unbounded ExtraBold converted to paths
-// (src/data/wordmark.json), so the logo renders identically without the font loaded.
-// Letters and ring use currentColor; the target core uses --wm-core (lime by default).
+// Signal wordmark: "WAYNE OMNI" with the O drawn as the brand eye (static, pupil centred).
+// Letter outlines are Unbounded ExtraBold converted to paths (src/data/wordmark.json), so the
+// logo renders identically without the font loaded.
+//
+// Colours are SVG attributes, so the logo needs no stylesheet. Use surface="light" on paper,
+// white or lime, and surface="dark" on ink: there the outline turns white, which makes the
+// white of the eye the full size of the O. Where the background changes at runtime, set
+// --wordmark-text and --wordmark-outline on a parent instead (see .site-header in global.css).
+// overflow="visible" stops browsers shaving the round edge of the eye at fractional heights.
 import geom from "../data/wordmark.json";
 
-interface Props { class?: string; title?: string; decorative?: boolean; }
-const { class: className, title = "Wayne Omni", decorative = false } = Astro.props;
+interface Props { class?: string; title?: string; decorative?: boolean; surface?: "light" | "dark"; }
+const { class: className, title = "Wayne Omni", decorative = false, surface = "light" } = Astro.props;
+const [text, outline] = surface === "dark" ? ["#F2F1EC", "#FFFFFF"] : ["#111111", "#111111"];
 ---
 <svg
   class:list={["wordmark", className]}
-  viewBox={`0 0 ${geom.W} ${geom.H}`}
+  viewBox={`0 ${geom.y0} ${geom.W} ${geom.H}`}
   xmlns="http://www.w3.org/2000/svg"
   role={decorative ? undefined : "img"}
   aria-label={decorative ? undefined : title}
   aria-hidden={decorative ? "true" : undefined}
   focusable="false"
+  overflow="visible"
 >
-  <path fill="currentColor" d={geom.d_letters} />
-  <circle cx={geom.cx} cy={geom.cy} r={geom.r_ring} fill="none" stroke="currentColor" stroke-width={geom.ring_w} />
-  <circle class="wordmark-core" cx={geom.cx} cy={geom.cy} r={geom.r_core} stroke="currentColor" stroke-width={geom.core_stroke} />
+  <path fill={`var(--wordmark-text, ${text})`} d={geom.d_letters} />
+  <circle cx={geom.cx} cy={geom.cy} r={geom.r_ring} fill="#FFFFFF" stroke={`var(--wordmark-outline, ${outline})`} stroke-width={geom.ring_w} />
+  <circle cx={geom.cx} cy={geom.cy} r={geom.r_iris} fill="#D4FF3A" stroke="#111111" stroke-width={geom.iris_w} />
+  <circle cx={geom.cx} cy={geom.cy} r={geom.r_pupil} fill="#111111" />
+  <circle cx={geom.shine_x} cy={geom.shine_y} r={geom.r_shine} fill="#FFFFFF" />
 </svg>
