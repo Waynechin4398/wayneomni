@@ -14,6 +14,19 @@ respond → in the background: AI summary + draft reply → alert email to Wayne
 | Email | Resend HTTP API (`RESEND_API_KEY`) | Free (3,000/month, 100/day) |
 | Spam check | Cloudflare Turnstile (optional) | Free |
 
+## Two forms, one endpoint
+
+| Form | Request | Required | Copy to the lead | Rate limit |
+| --- | --- | --- | --- | --- |
+| Contact page brief | `/api/lead` | name, email, brief, consent | Yes | 2 per email in 10 minutes, 5 per IP in an hour |
+| `/hardware-store-ads/` meeting form (Chinese) | `/api/lead?form=hardware-store` | name, phone, area, consent | No, there is no email | 2 per phone number in 10 minutes, 5 per IP in an hour |
+
+The meeting form needs no migration: `email` is saved as an empty string, and the phone, area and product
+are saved in `brief` with the phone on the first line. Its alert email has a WhatsApp button instead of a
+reply-to address. The logic is in `phone-lead.js` and `phone.js`.
+
+`pnpm leads:check` tests both forms against an in-memory database with email and AI mocked.
+
 ## Settings (Pages → wayne-omni → Settings)
 
 Bindings (already added): `DB` → D1 `wayne-omni-leads`, `AI` → Workers AI.

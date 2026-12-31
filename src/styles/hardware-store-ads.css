@@ -63,7 +63,6 @@ h1 .hl { margin-left: -.42em; }
 /* Header */
 .top { display: flex; justify-content: space-between; align-items: center; padding-block: 18px; }
 .wordmark { display: block; width: 150px; height: auto; }
-.wordmark-core { fill: var(--wm-core, var(--lime)); }
 .top a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 18px; border: 1.5px solid #77756e; border-radius: var(--pill); font-weight: 700; font-size: 16px; text-decoration: none; }
 
 /* Hero */
