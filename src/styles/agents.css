@@ -138,7 +138,7 @@
   .service-agent-grid, .dogfood-grid, .visibility-terms { grid-template-columns: 1fr; }
   .dogfood-grid article, .visibility-terms article { min-height: 0; }
   .compare-row { grid-template-columns: 1fr 1fr; }
-  .compare-row strong { grid-column: 1 / -1; padding-bottom: 0; }
+  .compare-row strong { grid-column: 1 / -1; background: var(--paper); border-bottom: 2px solid var(--ink); }
   .compare-row .compare-old { border-left: 0; }
   .compare-row-head span:nth-child(2) { grid-column: 1; }
 }
