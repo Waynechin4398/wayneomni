@@ -526,8 +526,8 @@ button { color: inherit; }
   }
   .site-header.header-hidden { transform: translateY(-105%); }
   .site-header.scrolled { background: rgba(244,244,241,.97); border-bottom-color: var(--ink); backdrop-filter: blur(14px); }
-  body:has(.page-hero.dark) .site-header:not(.scrolled) .brand,
-  body:has(.case-hero) .site-header:not(.scrolled) .brand { color: var(--paper); }
+  /* Dark heroes: light logo. It keeps these colours while it fades out on scroll; the open menu is lime, so it goes back to ink. */
+  body:not(.menu-open):has(.page-hero.dark, .case-hero) .site-header .brand { --wordmark-text: var(--paper); --wordmark-outline: #fff; }
 
 
 

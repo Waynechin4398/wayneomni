@@ -6,12 +6,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="footer-main">
     <div class="footer-brand">
-      <Wordmark class="footer-wordmark" />
+      <Wordmark class="footer-wordmark" surface="dark" />
       <span class="eyebrow light">{site.location}</span>
       <h2>{site.tagline}</h2>
     </div>
     <div class="footer-links">
-      <div><span>Explore</span><a href="/ai-agents">How it works</a><a href="/services">Services</a><a href="/services/seo-management">SEO Management</a><a href="/ai-visibility">AI Visibility</a>{site.showWork && <a href="/work">Work</a>}<a href="/about">About</a><a href="/insights">Insights</a></div>
+      <div><span>Explore</span><a href="/ai-agents">How it works</a><a href="/services">Services</a><a href="/calculator">Budget Calculator</a><a href="/services/seo-management">SEO Management</a><a href="/ai-visibility">AI Visibility</a>{site.showWork && <a href="/work">Work</a>}<a href="/about">About</a><a href="/insights">Insights</a></div>
       <div><span>Start</span><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a><a href="/contact">Get my lead plan</a><a href="/contact#schedule">Schedule a meeting</a><a href={site.linkedinUrl} rel="noopener me" target="_blank" data-ga-event="social_click" data-ga-method="linkedin" data-ga-location="footer">LinkedIn</a></div>
       <div><span>Legal</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/pdpa">PDPA notice</a></div>
     </div>
@@ -21,5 +21,5 @@ const year = new Date().getFullYear();
     <a class="back-to-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
     <span>English · 中文 · Bahasa Melayu</span>
   </div>
-  <div class="footer-word" data-footer-drift aria-hidden="true"><Wordmark decorative /></div>
+  <div class="footer-word" data-footer-drift aria-hidden="true"><Wordmark decorative surface="dark" /></div>
 </footer>

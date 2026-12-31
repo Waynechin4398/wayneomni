@@ -15,8 +15,11 @@ const services = (await getCollection("services", ({ data }) => !data.draft))
   <PageHero dark eyebrow="Services" title="Channels and systems, run properly." intro="Hire Wayne Omni for Paid Ads, SEO Management, landing pages or a full website — or combine them into a custom lead generation plan. Every engagement is scoped around your market, run day to day by AI agents and reviewed by Wayne." />
   <section class="section plain-section" style="padding-top:3rem;padding-bottom:3rem">
     <div class="home-plans-foot" style="margin-top:0;border-top:0;padding-top:0">
-      <p><b>Not sure which mix fits your business?</b> Share your goals and target customers. I’ll review your current setup and send a custom-scoped plan across Paid Ads, SEO Management and conversion pages.</p>
-      <a class="button primary" href="/contact/">Request a custom plan <span aria-hidden="true">↗</span></a>
+      <p><b>Not sure which mix fits your business?</b> Share your goals and target customers — or test paid media ad spend and lead scenarios first with the free Malaysia calculator.</p>
+      <div class="button-row" style="margin-top:0">
+        <a class="button primary" href="/contact/">Request a custom plan <span aria-hidden="true">↗</span></a>
+        <a class="button ghost" href="/calculator/" data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="services_index">Estimate your ad budget &amp; leads <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </section>
   <section class="service-index">

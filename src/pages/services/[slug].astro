@@ -43,6 +43,7 @@ const serviceSchema = {
     },
   ],
 };
+const isAdService = ["google-ads", "meta-ads", "tiktok-ads", "paid-media"].includes(service.id);
 const siblingPages = parentService
   ? allServices.filter((item) => item.data.parent === parentService.id && item.id !== service.id).sort((a, b) => a.data.order - b.data.order)
   : [];
@@ -195,5 +196,5 @@ const siblingPages = parentService
   </section>
   )}
 
-  <CtaBand eyebrow="Start with the constraint" title={service.data.ctaTitle} copy={service.data.ctaCopy} serviceId={service.id} />
+  <CtaBand eyebrow="Start with the constraint" title={service.data.ctaTitle} copy={service.data.ctaCopy} serviceId={service.id} showCalculator={isAdService} />
 </BaseLayout>

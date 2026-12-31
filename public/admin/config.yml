@@ -102,6 +102,13 @@ collections:
             fields:
               - { label: SEO title, name: title, widget: string, required: false, hint: "Shown in Google results. Aim for 50–60 characters. Leave empty to use the page title." }
               - { label: Meta description, name: description, widget: text, hint: "Shown under the title in Google results. Aim for 140–160 characters." }
+          - label: Hardware store ads (Chinese landing page)
+            name: hardwareStoreAds
+            widget: object
+            collapsed: true
+            fields:
+              - { label: SEO title, name: title, widget: string, hint: "Chinese title shown in Google results. Aim for 20–28 characters." }
+              - { label: Meta description, name: description, widget: text, hint: "Chinese description shown under the title in Google results. Aim for 60–80 characters." }
           - label: Insights (blog index)
             name: insights
             widget: object
