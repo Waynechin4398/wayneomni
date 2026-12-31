@@ -1,0 +1,26 @@
+---
+// Shared shell for /privacy/, /cookies/ and /terms/. The PDPA notice has its own shell with a language switch:
+// src/components/PdpaNotice.astro. Keep the facts on these pages in line with that notice.
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description} noindex>
+  <article class="legal legal-page">
+    <span class="eyebrow">Legal</span>
+    <h1>{title}</h1>
+    <p>Last updated: {updated}</p>
+    <slot />
+  </article>
+</BaseLayout>
+
+<style>
+  .legal-page h1 { margin-bottom: 1.6rem; }
+  .legal-page :global(h3) { margin: 1.8rem 0 .4rem; font-size: 1.12rem; line-height: 1.35; }
+  .legal-page :global(h3 + p) { margin-top: 0; }
+  .legal-page :global(ul) { padding-left: 1.2rem; }
+  .legal-page :global(li + li) { margin-top: .5rem; }
+  .legal-page :global(:is(p, li) a) { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--lime); text-underline-offset: .18em; }
+  .legal-page :global(strong) { color: var(--ink); }
+</style>

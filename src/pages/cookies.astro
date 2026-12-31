@@ -1,13 +1,48 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
+import site from "../data/site.json";
 ---
-<BaseLayout title="Cookie Policy" noindex>
-  <article class="legal">
-    <span class="eyebrow">Legal · Draft for review</span><h1>Cookie Policy</h1>
-    <p class="legal-notice">The staging site does not intentionally activate marketing analytics. This policy must be updated when the final analytics, advertising and consent tools are selected.</p>
-    <h2>Essential technologies</h2><p>Essential storage may be used to operate security, preferences or core website functions.</p>
-    <h2>Analytics</h2><p>If analytics are enabled, non-essential measurement should follow the final consent configuration and identify the provider, purpose and retention period.</p>
-    <h2>Advertising</h2><p>Advertising pixels or remarketing technologies should not load before the required consent choice is recorded.</p>
-    <h2>Managing preferences</h2><p>The public site should provide a clear way to accept, reject or revise non-essential cookie preferences.</p>
-  </article>
-</BaseLayout>
+<LegalPage
+  title="Cookie Policy"
+  description="The cookies and browser storage wayneomni.com uses, what they do, and how to block or clear them."
+  updated="1 January 2027"
+>
+  <p>This page lists what this website saves in your browser, why, and how to block or clear it.</p>
+  <p class="legal-notice"><strong>In short:</strong> when you open a page, this website saves two Google Analytics cookies and one note in your browser. There is no accept or reject button here, so use your browser settings to block or clear them. The website and its forms still work.</p>
+
+  <h2>What is used</h2>
+  <h3>Google Analytics cookies</h3>
+  <p>Google Analytics shows me which pages people view and which buttons and links they click. It uses two cookies:</p>
+  <ul>
+    <li><strong>_ga</strong> tells one browser from another.</li>
+    <li><strong>_ga_WPMY8CH9ZJ</strong> keeps track of each visit.</li>
+  </ul>
+  <p>Google sets both to last up to two years. Some browsers remove them sooner.</p>
+  <p>What you type into a form is not sent to Google Analytics. It does record your figures if you tap the WhatsApp button in a calculator, and the answers you choose in the lead plan check. Google explains <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how it uses information from sites that use its services</a>.</p>
+
+  <h3>A note in your browser’s storage</h3>
+  <p><strong>wo_first_touch</strong> is browser storage, not a cookie. It remembers where you came from, the first page you opened and the time, so I can tell which pages and ads bring enquiries. If you send a form, the source and first page are sent with it. If you start a WhatsApp message from this website, a short tag with the source and page is added to it. You can delete the tag before you send.</p>
+  <p>The note stays until you clear it. After 90 days, your next visit replaces it.</p>
+
+  <h3>Cloudflare Web Analytics</h3>
+  <p>Cloudflare Web Analytics counts page visits and measures loading speed. It does not use cookies or browser storage.</p>
+
+  <h3>Advertising</h3>
+  <p>This website does not use advertising pixels or remarketing cookies.</p>
+
+  <h3>Websites I link to</h3>
+  <p>WhatsApp, Calendly, LinkedIn and other websites may use their own cookies when you open them from here. Their own policies apply.</p>
+
+  <h2>How to block or clear them</h2>
+  <ul>
+    <li><strong>In your browser:</strong> block or clear cookies and site data for wayneomni.com. See the steps for <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a>, <a href="https://support.apple.com/en-my/105082" target="_blank" rel="noopener noreferrer">Safari on iPhone</a>, <a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" target="_blank" rel="noopener noreferrer">Safari on Mac</a>, <a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer">Firefox</a> or <a href="https://support.microsoft.com/en-us/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use" target="_blank" rel="noopener noreferrer">Edge</a>.</li>
+    <li><strong>Google Analytics only:</strong> on a computer, install <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google’s opt-out add-on</a>.</li>
+  </ul>
+  <p>If you clear them without blocking them, they are saved again on your next visit.</p>
+
+  <h2>Your data and your rights</h2>
+  <p>The <a href="/privacy/">Privacy Policy</a> and <a href="/pdpa/">PDPA notice</a> explain what else I collect and what you can ask me to do with it. For questions, email me at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+  <h2>Changes to this page</h2>
+  <p>When the cookies or tools change, I update this page and the date at the top.</p>
+</LegalPage>
