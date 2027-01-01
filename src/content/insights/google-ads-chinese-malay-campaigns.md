@@ -140,7 +140,7 @@ It can work with a clear language switch, but separate pages (or URLs) per langu
 
 ### Can Wayne Omni run multilingual Google Ads?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) covers English, Chinese and Malay campaigns, custom-scoped to your market and locations. AI agents check search terms in every language daily, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) covers English, Chinese and Malay campaigns, planned around your market and locations. AI agents check search terms in every language daily, and Wayne approves every change.
 
 ---
 

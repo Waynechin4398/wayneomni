@@ -49,7 +49,7 @@ process:
     description: Move budget toward combinations that earn it while maintaining a pipeline of new creative and hypotheses.
 faqs:
   - question: Which advertising platforms do you manage?
-    answer: I work across Meta, Google, TikTok and LinkedIn. The recommendation depends on where demand exists, how your audience researches and whether the campaign goal is immediate response, lead generation or longer-consideration growth.
+    answer: I work across Meta, Google, TikTok, LinkedIn and ChatGPT Ads. The recommendation depends on where demand exists, how your audience researches and whether the campaign goal is immediate response, lead generation or longer-consideration growth.
   - question: How much advertising budget do I need?
     answer: There is no responsible universal minimum. The budget must be large enough to reach the audience and generate useful learning within your sales economics. I will assess the offer, market, conversion path and available creative before recommending a channel and test plan.
   - question: Is creative included?

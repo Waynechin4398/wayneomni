@@ -8,7 +8,7 @@ import FaqBlock from "../components/FaqBlock.astro";
 import CtaBand from "../components/CtaBand.astro";
 import pricing from "../data/pricing.json";
 
-const { minimumFee, percentFrom, percent, maximumFee, customAbove, setupFeePerPlatform, platforms } = pricing;
+const { minimumFee, percentFrom, percent, maximumFee, annualSaving, customAbove, setupFeePerPlatform, platforms } = pricing;
 const rm = (amount: number) => `RM${amount.toLocaleString("en-US")}`;
 const serviceFee = (spend: number) =>
   spend < percentFrom ? minimumFee : Math.min((spend * percent) / 100, maximumFee);
@@ -16,37 +16,44 @@ const feeRule = (spend: number) => {
   if (spend < percentFrom) return "Minimum";
   return (spend * percent) / 100 > maximumFee ? "Maximum" : `${percent}% of ad spend`;
 };
+// Annual plan: the monthly service fee less the saving. The client pays 12 months of it upfront.
+const lessSaving = (amount: number) => (amount * (100 - annualSaving)) / 100;
+const annualFee = (spend: number) => lessSaving(serviceFee(spend));
+const yearTotal = (spend: number) => annualFee(spend) * 12;
 // The first whole ringgit of ad spend where the percentage reaches the maximum fee.
 const maximumFrom = Math.ceil((maximumFee * 100) / percent);
-const examples = pricing.examples.map((spend) => ({ spend, fee: serviceFee(spend), rule: feeRule(spend) }));
+const examples = pricing.examples.map((spend) => ({ spend, fee: serviceFee(spend), rule: feeRule(spend), annual: annualFee(spend), year: yearTotal(spend) }));
+// A client who raises the ad budget during the year pays the difference between the two service fees.
+const { from: raisedFrom, to: raisedTo } = pricing.raisedBudgetExample;
+const raisedMonthly = serviceFee(raisedTo) - serviceFee(raisedFrom);
+const raisedAnnual = lessSaving(raisedMonthly);
 const contactUrl = "/contact/?service=paid-media#audit";
 
 const title = "Paid Ads Pricing & Service Fees";
-const description = `My service fee for paid ads: ${rm(minimumFee)} a month for ad spend below ${rm(percentFrom)}, then ${percent}% of your total ad spend, up to ${rm(maximumFee)} a month. See worked examples.`;
+const description = `Paid ads service fee: ${rm(minimumFee)} a month for ad spend below ${rm(percentFrom)}, then ${percent}%, up to ${rm(maximumFee)} a month. Pay for the full year upfront and save ${annualSaving}%.`;
 
 const tiers = [
   {
     spend: `Below ${rm(percentFrom)}`,
-    price: rm(minimumFee),
-    unit: "a month",
-    rule: "Minimum service fee",
+    monthly: { price: rm(minimumFee), unit: "a month", rule: "Minimum service fee" },
+    annual: { price: rm(lessSaving(minimumFee)), unit: "a month", rule: `${rm(lessSaving(minimumFee) * 12)} for the year, paid upfront` },
     copy: `For any ad spend below ${rm(percentFrom)} a month, on one platform or several.`,
   },
   {
     spend: `${rm(percentFrom)} to ${rm(customAbove)}`,
-    price: `${percent}%`,
-    unit: "of total ad spend",
-    rule: `Maximum ${rm(maximumFee)} a month`,
-    copy: `You reach the maximum at about ${rm(maximumFrom)} in ad spend. From there up to ${rm(customAbove)}, the service fee stays at ${rm(maximumFee)}.`,
+    monthly: { price: `${percent}%`, unit: "of total ad spend", rule: `Maximum ${rm(maximumFee)} a month` },
+    annual: {
+      price: `${lessSaving(percent)}%`,
+      unit: "of total ad spend",
+      rule: `Maximum ${rm(lessSaving(maximumFee))} a month. ${rm(yearTotal(percentFrom))} to ${rm(yearTotal(customAbove))} for the year, paid upfront`,
+    },
+    copy: `You reach the maximum at about ${rm(maximumFrom)} in monthly ad spend. From there up to ${rm(customAbove)}, the service fee stays the same.`,
     featured: true,
   },
   {
     spend: `Above ${rm(customAbove)}`,
-    price: "Customised",
-    unit: "plan",
-    rule: "Service fee quoted for you",
-    copy: "Tell me your platforms, your ad spend and what you want to achieve. I’ll put together a plan for you.",
-    custom: true,
+    custom: { price: "Customised", unit: "plan", rule: "Service fee quoted for you" },
+    copy: `Tell me your platforms, your ad spend and what you want to achieve. I’ll put together a plan for you. The ${annualSaving}% annual saving does not apply to this plan.`,
   },
 ];
 
@@ -55,11 +62,19 @@ const splitTotal = split.reduce((total, item) => total + item.spend, 0);
 const faqs = [
   {
     question: "Is my ad spend included in the service fee?",
-    answer: "No. Ad spend is separate. If you have your own ad account, the platform bills you directly. If you don’t, I pay the platform and show you its invoices, and my invoice covers the service fee and that month’s ad budget.",
+    answer: "No. Ad spend is separate. If you have your own ad account, the platform bills you directly. If you don’t, I pay the platform, show you its invoices and invoice you for that month’s ad budget. On the monthly plan, the same invoice covers the service fee. On the annual plan, you have already paid the service fee for the year.",
   },
   {
     question: `Is the ${percent}% charged per platform or on the total?`,
-    answer: `On the total. I add up your monthly ad spend on all platforms and work out one service fee. For example, ${split.map((item) => `${rm(item.spend)} on ${item.name}`).join(" and ")} is ${rm(splitTotal)} in total, so the service fee is ${rm(serviceFee(splitTotal))}.`,
+    answer: `On the total. I add up your monthly ad spend on all platforms and work out one service fee. For example, ${split.map((item) => `${rm(item.spend)} on ${item.name}`).join(" and ")} is ${rm(splitTotal)} in total, so the service fee is ${rm(serviceFee(splitTotal))} a month on the monthly plan.`,
+  },
+  {
+    question: "How much do I save with the annual plan?",
+    answer: `${annualSaving}% of the service fee. You pay the service fee for the full year upfront. For example, with ${rm(splitTotal)} in ad spend a month, you pay ${rm(yearTotal(splitTotal))} for the year, which is ${rm(annualFee(splitTotal))} a month instead of ${rm(serviceFee(splitTotal))}. Ad spend is not paid upfront for the year. The saving does not apply to ad spend, the account setup fee or the customised plan.`,
+  },
+  {
+    question: "What if I raise my ad budget during the year?",
+    answer: `I work out the service fee on your new total and invoice the difference then. On the annual plan, the difference has the same ${annualSaving}% saving. For example, going from ${rm(raisedFrom)} to ${rm(raisedTo)} a month adds ${rm(raisedAnnual)} a month on the annual plan, or ${rm(raisedMonthly)} a month on the monthly plan.`,
   },
   {
     question: "Is the account setup fee monthly?",
@@ -67,7 +82,7 @@ const faqs = [
   },
   {
     question: "What is the maximum service fee?",
-    answer: `${rm(maximumFee)} a month, for ad spend up to ${rm(customAbove)} a month. Above ${rm(customAbove)}, I put together a customised plan.`,
+    answer: `${rm(maximumFee)} a month on the monthly plan, or ${rm(lessSaving(maximumFee))} a month on the annual plan, for ad spend up to ${rm(customAbove)} a month. Above ${rm(customAbove)}, I put together a customised plan.`,
   },
   {
     question: "Do these fees cover landing pages, websites or SEO?",
@@ -76,7 +91,8 @@ const faqs = [
 ];
 
 const siteUrl = Astro.site?.toString();
-const monthly = { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, unitText: "MONTH" };
+const perMonth = { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, unitText: "MONTH" };
+const perYear = { ...perMonth, unitText: "YEAR" };
 const schema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -88,19 +104,30 @@ const schema = {
   offers: [
     {
       "@type": "Offer",
-      name: `Service fee: monthly ad spend below ${rm(percentFrom)}`,
-      priceSpecification: { ...monthly, price: minimumFee },
+      name: `Monthly plan: ad spend below ${rm(percentFrom)} a month`,
+      priceSpecification: { ...perMonth, price: minimumFee },
     },
     {
       "@type": "Offer",
-      name: `Service fee: monthly ad spend from ${rm(percentFrom)} to ${rm(customAbove)}`,
+      name: `Monthly plan: ad spend from ${rm(percentFrom)} to ${rm(customAbove)} a month`,
       description: `${percent}% of total monthly ad spend across all platforms, maximum ${rm(maximumFee)} a month.`,
-      priceSpecification: { ...monthly, minPrice: serviceFee(percentFrom), maxPrice: maximumFee },
+      priceSpecification: { ...perMonth, minPrice: serviceFee(percentFrom), maxPrice: maximumFee },
     },
     {
       "@type": "Offer",
-      name: `Service fee: monthly ad spend above ${rm(customAbove)}`,
-      description: "Customised plan.",
+      name: `Annual plan: ad spend below ${rm(percentFrom)} a month`,
+      description: `${rm(lessSaving(minimumFee))} a month, paid upfront for the full year. ${annualSaving}% less than the monthly plan.`,
+      priceSpecification: { ...perYear, price: lessSaving(minimumFee) * 12 },
+    },
+    {
+      "@type": "Offer",
+      name: `Annual plan: ad spend from ${rm(percentFrom)} to ${rm(customAbove)} a month`,
+      description: `${lessSaving(percent)}% of total monthly ad spend across all platforms, maximum ${rm(lessSaving(maximumFee))} a month, paid upfront for the full year. ${annualSaving}% less than the monthly plan.`,
+      priceSpecification: { ...perYear, minPrice: yearTotal(percentFrom), maxPrice: yearTotal(customAbove) },
+    },
+    {
+      "@type": "Offer",
+      name: `Customised plan: ad spend above ${rm(customAbove)} a month`,
     },
     {
       "@type": "Offer",
@@ -117,18 +144,36 @@ const schema = {
   <section class="page-hero fees-hero" data-page-hero>
     <span class="eyebrow">Pricing · Paid ads</span>
     <h1>One service fee for all your ads.</h1>
-    <p>{rm(minimumFee)} a month for ad spend below {rm(percentFrom)}. From {rm(percentFrom)}, {percent}% of your total ad spend, up to {rm(maximumFee)} a month. Your ad spend is separate.</p>
+    <p>{rm(minimumFee)} a month for ad spend below {rm(percentFrom)}. From {rm(percentFrom)}, {percent}% of your total ad spend, up to {rm(maximumFee)} a month. Save {annualSaving}% when you pay the service fee for a full year upfront. Your ad spend is separate.</p>
   </section>
 
-  <section class="section fees-tiers" id="service-fee" aria-label="Monthly service fee">
-    <SectionIntro number="01" eyebrow="Service fee" title="Start with your monthly ad spend." copy="Add up what you spend on all platforms together. That total decides your service fee for the month." />
+  <section class="section fees-tiers" id="service-fee" aria-label="Service fee">
+    <SectionIntro number="01" eyebrow="Service fee" title="Start with your monthly ad spend." copy={`Add up what you spend on all platforms together. That total decides your service fee. Pay it monthly, or pay for the full year upfront and save ${annualSaving}%.`} />
     <div class="fees-grid">
       {tiers.map((tier, index) => (
         <article class:list={["plan-card", { "is-featured": tier.featured }]} data-reveal="fade-up" data-reveal-delay={index * 70}>
           <span class="fees-label">Monthly ad spend</span>
           <h3>{tier.spend}</h3>
-          <p class:list={["plan-price", { "is-word": tier.custom }]}>{tier.price} <small>{tier.unit}</small></p>
-          <p class="fees-rule">{tier.rule}</p>
+          {tier.monthly && (
+            <div class="fees-plan">
+              <p class="fees-label">Monthly plan</p>
+              <p class="plan-price">{tier.monthly.price} <small>{tier.monthly.unit}</small></p>
+              <p class="fees-rule">{tier.monthly.rule}</p>
+            </div>
+          )}
+          {tier.annual && (
+            <div class="fees-plan fees-plan-annual">
+              <p class="fees-label">Annual plan · Save {annualSaving}%</p>
+              <p class="plan-price">{tier.annual.price} <small>{tier.annual.unit}</small></p>
+              <p class="fees-rule">{tier.annual.rule}</p>
+            </div>
+          )}
+          {tier.custom && (
+            <div class="fees-plan">
+              <p class="plan-price is-word">{tier.custom.price} <small>{tier.custom.unit}</small></p>
+              <p class="fees-rule">{tier.custom.rule}</p>
+            </div>
+          )}
           <p class="fees-copy">{tier.copy}</p>
           {tier.custom && (
             <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="customised_plan" data-ga-location="pricing_tier">Contact me <span aria-hidden="true">↗</span></a>
@@ -140,15 +185,19 @@ const schema = {
   </section>
 
   <section class="section fees-examples" id="examples" aria-label="Worked examples">
-    <SectionIntro number="02" eyebrow="Worked examples" title="The service fee in numbers." copy="Each line is the service fee for one month. Your ad spend and the one-time account setup fee are not included." />
+    <SectionIntro number="02" eyebrow="Worked examples" title="The service fee in numbers." copy="Each line shows the service fee for one month, and the total you pay upfront for the year on the annual plan. Your ad spend and the one-time account setup fee are not included." />
     <table class="fees-table">
-      <caption class="sr-only">Monthly service fee by monthly ad spend</caption>
+      <caption class="sr-only">Service fee on the monthly and annual plans, by monthly ad spend</caption>
       <thead>
-        <tr><th scope="col">Monthly ad spend</th><th scope="col">How it is set</th><th scope="col">Service fee</th></tr>
+        <tr><th scope="col">Monthly ad spend</th><th scope="col">Monthly plan (per month)</th><th scope="col">Annual plan (per month)</th></tr>
       </thead>
       <tbody>
         {examples.map((example) => (
-          <tr><th scope="row">{rm(example.spend)}</th><td>{example.rule}</td><td>{rm(example.fee)}</td></tr>
+          <tr>
+            <th scope="row">{rm(example.spend)}</th>
+            <td>{rm(example.fee)} <small>{example.rule}</small></td>
+            <td>{rm(example.annual)} <small>{rm(example.year)} <span>a year, upfront</span></small></td>
+          </tr>
         ))}
       </tbody>
     </table>
@@ -158,8 +207,31 @@ const schema = {
     </div>
   </section>
 
+  <section class="section fees-annual" id="annual-plan" aria-label="Annual plan">
+    <SectionIntro number="03" eyebrow="Annual plan" title={`Pay for the year and save ${annualSaving}%.`} copy={`The annual plan is for ad spend up to ${rm(customAbove)} a month. It is not available for the customised plan.`} />
+    <div class="fees-grid">
+      <article class="plan-card" data-reveal="fade-up">
+        <h3>You pay the full year upfront</h3>
+        <p class="fees-copy">You pay 12 months of service fee upfront, less {annualSaving}%. With {rm(splitTotal)} in ad spend a month, that is {rm(yearTotal(splitTotal))} for the year, or {rm(annualFee(splitTotal))} a month.</p>
+      </article>
+      <article class="plan-card" data-reveal="fade-up" data-reveal-delay={70}>
+        <h3>It covers the service fee only</h3>
+        <p class="fees-copy">You do not pay your ad spend upfront for the year. The {annualSaving}% saving does not apply to your ad spend or to the {rm(setupFeePerPlatform)} account setup fee.</p>
+      </article>
+      <article class="plan-card" data-reveal="fade-up" data-reveal-delay={140}>
+        <h3>If you raise your ad budget</h3>
+        <p class="fees-copy">I work out the service fee on your new total and invoice the difference then, with the same {annualSaving}% saving.</p>
+        <dl class="fees-raise">
+          <dt>From {rm(raisedFrom)} to {rm(raisedTo)} a month</dt>
+          <dd><span>Annual plan</span> <strong>+{rm(raisedAnnual)} a month</strong></dd>
+          <dd><span>Monthly plan</span> <strong>+{rm(raisedMonthly)} a month</strong></dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
   <section class="section dark-section" id="platforms" aria-label="Platforms and account setup">
-    <SectionIntro light number="03" eyebrow="Platforms & setup" title="Use one platform or several." copy="Split your ad spend across any of these platforms. I charge one service fee on the total, not one for each platform." />
+    <SectionIntro light number="04" eyebrow="Platforms & setup" title="Use one platform or several." copy="Split your ad spend across any of these platforms. I charge one service fee on the total, not one for each platform." />
     <ul class="fees-platforms" aria-label="Ad platforms">
       {platforms.map((platform) => <li>{platform}</li>)}
     </ul>
@@ -168,13 +240,13 @@ const schema = {
       <article class="fees-setup" data-reveal="fade-up">
         <span class="fees-label">Account setup · One-time</span>
         <h3>{rm(setupFeePerPlatform)} <small>per platform</small></h3>
-        <p>Charged once for each platform, on top of the monthly service fee. Two platforms, such as Meta and Google, come to {rm(setupFeePerPlatform * 2)}.</p>
+        <p>Charged once for each platform, on top of the service fee. Two platforms, such as Meta and Google, come to {rm(setupFeePerPlatform * 2)}.</p>
       </article>
       <article data-reveal="fade-up" data-reveal-delay={70}>
         <span class="fees-label">Ad spend</span>
         <h3>Separate from the service fee</h3>
         <p>If you have your own ad account, the platform bills you directly.</p>
-        <p>If you don’t, I pay the platform and show you its invoices. My invoice then covers the service fee and that month’s ad budget.</p>
+        <p>If you don’t, I pay the platform, show you its invoices and invoice you for that month’s ad budget. On the monthly plan, the same invoice covers the service fee. On the annual plan, you have already paid it for the year.</p>
       </article>
       <article data-reveal="fade-up" data-reveal-delay={140}>
         <span class="fees-label">Other services</span>

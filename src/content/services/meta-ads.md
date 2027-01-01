@@ -39,8 +39,8 @@ deliverables:
   - Offline conversion setup where your CRM supports it
   - Weekly optimisation notes and monthly report
 faqs:
-  - question: How is Meta Ads management scoped and quoted?
-    answer: Management is quoted in writing after reviewing your offer, number of campaigns, languages, creative needs and tracking setup. If you have your own ad account, Meta bills you directly. If you don't, I pay Meta and show you Meta's invoices.
+  - question: How much does Meta Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. The amounts are on the Pricing page. If you have your own ad account, Meta bills you directly. If you don't, I pay Meta and show you Meta's invoices.
   - question: Should I use lead ads or send people to WhatsApp?
     answer: Both can work. Instant forms are easy to complete but attract more low-intent submissions. Click-to-WhatsApp starts a real conversation but needs someone to reply quickly. I choose based on your sales process and team capacity, and often test both.
   - question: Do you also manage Instagram ads?

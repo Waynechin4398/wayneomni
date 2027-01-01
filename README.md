@@ -41,7 +41,7 @@ After changing a heading, run `node scripts/hardware-store-check.mjs` on a fresh
 
 ## Pricing page
 
-`/pricing/` shows the paid ads service fees. Every amount on the page, its meta description and its structured data comes from `src/data/pricing.json`. Change prices there only. Landing pages, websites and SEO Management are quoted separately and have no public prices.
+`/pricing/` shows the paid ads service fees. Every amount on the page, its meta description and its structured data comes from `src/data/pricing.json`. Change prices there only. The annual plan figures are calculated from the monthly fees and `annualSaving`, the percentage a client saves by paying the service fee for a full year upfront. Landing pages, websites and SEO Management are quoted separately and have no public prices.
 
 ## Quality checks
 

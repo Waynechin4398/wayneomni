@@ -6,14 +6,18 @@
 .page-hero.fees-hero > p { max-width: min(56ch, calc(100% - clamp(130px, 18vw, 280px))); margin: 0; }
 .page-hero.fees-hero::after { width: clamp(180px, 21vw, 310px); top: 14%; }
 
-.fees-tiers, .fees-examples { padding-block: clamp(3.5rem, 7vw, 6rem); }
-.fees-tiers .section-intro, .fees-examples .section-intro { padding-bottom: clamp(2rem, 4vw, 3.2rem); }
+.fees-tiers, .fees-examples, .fees-annual { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.fees-tiers .section-intro, .fees-examples .section-intro, .fees-annual .section-intro { padding-bottom: clamp(2rem, 4vw, 3.2rem); }
 .fees-label { font: 500 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
 /* ---------- Tiers ---------- */
 .fees-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
 .fees-grid h3 { font: 800 clamp(1.15rem, 1.7vw, 1.5rem)/1.15 var(--display); letter-spacing: -.02em; margin: .6rem 0 0; }
-.fees-grid .plan-price { font-size: clamp(2.4rem, 4vw, 3.6rem); margin: 1.6rem 0 .6rem; }
+.fees-plan { margin-top: 1.6rem; }
+.fees-plan .fees-label { margin: 0; }
+.fees-grid .plan-price { font-size: clamp(2.4rem, 4vw, 3.6rem); margin: .7rem 0 .6rem; }
+.fees-plan-annual { padding: 1.1rem 1.2rem 1.2rem; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); }
+.fees-grid .fees-plan-annual .plan-price { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
 .fees-grid .plan-price.is-word { font-size: clamp(1.55rem, 2.5vw, 2.3rem); line-height: 1.15; overflow-wrap: normal; }
 .fees-grid .plan-price small { display: inline-block; font-size: 1rem; }
 .fees-rule { margin: 0; font-weight: 700; font-size: 1.05rem; }
@@ -27,13 +31,23 @@
 .fees-table { width: 100%; border-collapse: collapse; }
 .fees-table th, .fees-table td { padding: 1.05rem .8rem; text-align: left; border-bottom: 1px solid var(--line); }
 .fees-table thead th { padding-block: .8rem; font: 500 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; border-bottom: 2px solid var(--ink); vertical-align: bottom; }
-.fees-table tbody th, .fees-table td:last-child { font: 800 clamp(1.05rem, 1.9vw, 1.5rem)/1.2 var(--display); letter-spacing: -.02em; white-space: nowrap; }
-.fees-table :is(th, td):last-child { text-align: right; }
+.fees-table tbody th, .fees-table td { font: 800 clamp(1.05rem, 1.9vw, 1.5rem)/1.2 var(--display); letter-spacing: -.02em; vertical-align: top; }
+.fees-table tbody th { white-space: nowrap; }
+.fees-table td small { display: block; margin-top: .35rem; font: 500 .95rem/1.35 var(--body); letter-spacing: 0; }
+.fees-table td small span { white-space: nowrap; }
+.fees-table :is(th, td):not(:first-child) { text-align: right; }
 .fees-table :is(th, td):first-child { padding-left: 0; }
 .fees-table :is(th, td):last-child { padding-right: 0; }
-#platforms { scroll-margin-top: 60px; }
+#annual-plan, #platforms { scroll-margin-top: 60px; }
 .fees-calculator { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 2rem; }
 .fees-calculator p { margin: 0; }
+
+/* ---------- Annual plan ---------- */
+.fees-annual { border-top: 2px solid var(--ink); }
+.fees-annual h3 { margin-top: 0; }
+.fees-raise { margin: 0; padding-top: 1rem; border-top: 2px solid var(--ink); line-height: 1.4; }
+.fees-raise dt { font-weight: 700; }
+.fees-raise dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin: .55rem 0 0; }
 
 /* ---------- Platforms and setup ---------- */
 .fees-platforms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -56,8 +70,8 @@
   .page-hero.fees-hero > :is(h1, p) { max-width: 100%; }
 }
 @media (max-width: 480px) {
-  .fees-table th, .fees-table td { padding-inline: .35rem; }
-  .fees-table tbody th, .fees-table td:last-child { font-size: clamp(.82rem, 4.1vw, 1.1rem); }
+  .fees-table th, .fees-table td { padding-inline: .25rem; }
+  .fees-table tbody th, .fees-table td { font-size: clamp(.8rem, 4vw, 1.1rem); }
   .fees-table thead th { font-size: .66rem; letter-spacing: .04em; }
-  .fees-table td:nth-child(2) { font-size: .92rem; line-height: 1.35; }
+  .fees-table td small { font-size: clamp(.78rem, 3.6vw, .86rem); }
 }

@@ -49,7 +49,7 @@ This guide explains how each model works, what you actually pay, where each one 
 
 You pay the agency a fixed fee to manage your ads, and the ad spend is separate. Usually the ads run in your own ad accounts, and Google, Meta or TikTok bills you directly.
 
-For example, Wayne Omni's [Google Ads management](/services/google-ads/) is quoted as a clear monthly scope based on your campaigns and goals. If you have your own account, Google bills you directly; if you don't, Wayne Omni pays Google and shows you the invoices. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing models in more detail.
+Some monthly fees follow your ad spend instead. Wayne Omni's [Google Ads management](/services/google-ads/), for example, has a monthly [service fee](/pricing/) based on your total ad spend, with a minimum and a maximum. If you have your own account, Google bills you directly; if you don't, Wayne Omni pays Google and shows you the invoices. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing models in more detail.
 
 **What's good about it**
 
