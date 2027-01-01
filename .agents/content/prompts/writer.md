@@ -13,6 +13,7 @@ Draft from the approved strategy and source ledger.
   - Do not state a markup, limits or payment timing. For the second mode, do not state whose name the account is in or who owns the Pixel.
   - General advice to readers may still say that having their own account is the safest set-up.
 - Match the frontmatter schema in `src/content.config.ts`.
+- **Bilingual requirement (mandatory from 2027-01-02):** Every new page, service, landing page, or insight article must be produced in BOTH English (under root / `src/content/insights/` or `src/content/services/`) AND a standalone Simplified Chinese version (Malaysian Chinese business/marketing phrasing, under `/zh/` / `src/content/insights-zh/` or `src/content/services-zh/` with the exact same slug). Never mix English and Chinese on the same page. Rewrite internal links in the Chinese version to `/zh/...` (keeping `/pdpa/zh/`, `/marketing-team/zh/`, and `/hardware-store-ads/` intact).
 - Set `draft: true` for all new entries.
 - For case studies, leave `approvedMetrics: []` unless all evidence fields and permission are supplied.
 

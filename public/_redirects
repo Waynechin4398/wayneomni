@@ -7,3 +7,17 @@
 /services/crm-automation/ /ai-agents/ 301
 /work/kamidental-patient-acquisition /services/ 301
 /work/kamidental-patient-acquisition/ /services/ 301
+
+# Chinese route aliases and folded service redirects (preserving live /pdpa/zh/ and /marketing-team/zh/).
+/zh/pdpa /pdpa/zh/ 301
+/zh/pdpa/ /pdpa/zh/ 301
+/zh/marketing-team /marketing-team/zh/ 301
+/zh/marketing-team/ /marketing-team/zh/ 301
+/zh/how-it-works /zh/ai-agents/ 301
+/zh/how-it-works/ /zh/ai-agents/ 301
+/zh/services/social-media /zh/ai-agents/ 301
+/zh/services/social-media/ /zh/ai-agents/ 301
+/zh/services/email-marketing /zh/ai-agents/ 301
+/zh/services/email-marketing/ /zh/ai-agents/ 301
+/zh/services/crm-automation /zh/ai-agents/ 301
+/zh/services/crm-automation/ /zh/ai-agents/ 301

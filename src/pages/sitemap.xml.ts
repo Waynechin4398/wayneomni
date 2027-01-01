@@ -17,6 +17,15 @@ const staticPaths = [
   "/marketing-team/zh/",
   "/pricing/",
   "/services/",
+  "/zh/",
+  "/zh/about/",
+  "/zh/ai-agents/",
+  "/zh/ai-visibility/",
+  "/zh/calculator/",
+  "/zh/contact/",
+  "/zh/insights/",
+  "/zh/pricing/",
+  "/zh/services/",
   ...(siteData.showWork ? ["/work/"] : []),
 ];
 
@@ -42,18 +51,25 @@ export const GET: APIRoute = async ({ site }) => {
     });
   }
 
-  const [services, caseStudies, insights] = await Promise.all([
+  const [services, servicesZh, caseStudies, insights, insightsZh] = await Promise.all([
     getCollection("services", ({ data }) => !data.draft),
+    getCollection("servicesZh", ({ data }) => !data.draft),
     getCollection("caseStudies", ({ data }) => !data.draft),
     getCollection("insights", ({ data }) => !data.draft),
+    getCollection("insightsZh", ({ data }) => !data.draft),
   ]);
 
   const entries: SitemapEntry[] = [
     ...staticPaths.map((path) => ({ path })),
     ...services.map((entry) => ({ path: `/services/${entry.id}/` })),
+    ...servicesZh.map((entry) => ({ path: `/zh/services/${entry.id}/` })),
     ...(siteData.showWork ? caseStudies : []).map((entry) => ({ path: `/work/${entry.id}/` })),
     ...insights.map((entry) => ({
       path: `/insights/${entry.id}/`,
+      lastModified: entry.data.updatedDate ?? entry.data.publishDate,
+    })),
+    ...insightsZh.map((entry) => ({
+      path: `/zh/insights/${entry.id}/`,
       lastModified: entry.data.updatedDate ?? entry.data.publishDate,
     })),
   ].sort((a, b) => a.path.localeCompare(b.path));
