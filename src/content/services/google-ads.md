@@ -37,6 +37,7 @@ deliverables:
   - Keyword, campaign and match-type structure
   - Negative keyword and location controls
   - Ad copy and asset testing plan
+  - Ad images and ad video editing
   - Landing-page recommendations per campaign
   - Weekly optimisation notes and monthly report
 faqs:
