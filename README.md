@@ -43,6 +43,8 @@ After changing a heading, run `node scripts/hardware-store-check.mjs` on a fresh
 
 `/pricing/` shows the paid ads service fees. Every amount on the page, its meta description and its structured data comes from `src/data/pricing.json`. Change prices there only. The annual plan figures are calculated from the monthly fees and `annualSaving`, the percentage a client saves by paying the service fee for a full year upfront. Landing pages, websites and SEO Management are quoted separately and have no public prices.
 
+The same file holds the ticked list of included services (`services`), what is listed as quoted separately under it (`quotedSeparately`), the ad spend amounts in the worked examples (`examples`) and the amounts in the ad spend picker (`picker`). The Monthly / Annual switch and the picker are plain radio buttons and CSS, so they work without JavaScript.
+
 ## Quality checks
 
 ```sh

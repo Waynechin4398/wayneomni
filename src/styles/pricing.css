@@ -1,30 +1,122 @@
-/* /pricing/: paid ads service fees. Tier cards reuse .plan-card and .plan-price from leadgen.css. */
+/* /pricing/: paid ads service fees. */
 
-/* ---------- Hero: compact, so the fees show early ---------- */
-.page-hero.fees-hero { min-height: auto; padding: calc(92px + clamp(1.5rem, 3.2vw, 2.6rem)) var(--pad) clamp(2rem, 3.4vw, 2.8rem); }
-.page-hero.fees-hero h1 { font-size: clamp(2.35rem, 4.8vw, 4.5rem); line-height: .96; margin: 1rem 0 .9rem; max-width: min(15ch, calc(100% - clamp(130px, 18vw, 280px))); }
+/* ---------- Hero: compact, so the plans show early ---------- */
+.page-hero.fees-hero { min-height: auto; padding: clamp(1.6rem, 3.2vw, 2.6rem) var(--pad) clamp(1.6rem, 2.8vw, 2.4rem); }
+.page-hero.fees-hero h1 { font-size: clamp(2.2rem, 4.4vw, 4rem); line-height: .96; margin: .9rem 0 .8rem; max-width: min(15ch, calc(100% - clamp(130px, 18vw, 280px))); }
 .page-hero.fees-hero > p { max-width: min(56ch, calc(100% - clamp(130px, 18vw, 280px))); margin: 0; }
-.page-hero.fees-hero::after { width: clamp(180px, 21vw, 310px); top: 14%; }
+.page-hero.fees-hero::after { width: clamp(170px, 19vw, 260px); top: 12%; }
 
-.fees-tiers, .fees-examples, .fees-annual { padding-block: clamp(3.5rem, 7vw, 6rem); }
-.fees-tiers .section-intro, .fees-examples .section-intro, .fees-annual .section-intro { padding-bottom: clamp(2rem, 4vw, 3.2rem); }
-.fees-label { font: 500 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.fees-examples { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.fees-examples .section-intro { padding-bottom: clamp(2rem, 4vw, 3.2rem); }
+.fees-label { margin: 0; font: 500 .72rem/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 
-/* ---------- Tiers ---------- */
-.fees-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
-.fees-grid h3 { font: 800 clamp(1.15rem, 1.7vw, 1.5rem)/1.15 var(--display); letter-spacing: -.02em; margin: .6rem 0 0; }
-.fees-plan { margin-top: 1.6rem; }
-.fees-plan .fees-label { margin: 0; }
-.fees-grid .plan-price { font-size: clamp(2.4rem, 4vw, 3.6rem); margin: .7rem 0 .6rem; }
-.fees-plan-annual { padding: 1.1rem 1.2rem 1.2rem; border: 2px solid var(--ink); border-radius: 18px; background: var(--paper); }
-.fees-grid .fees-plan-annual .plan-price { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
-.fees-grid .plan-price.is-word { font-size: clamp(1.55rem, 2.5vw, 2.3rem); line-height: 1.15; overflow-wrap: normal; }
-.fees-grid .plan-price small { display: inline-block; font-size: 1rem; }
-.fees-rule { margin: 0; font-weight: 700; font-size: 1.05rem; }
-.fees-copy { margin: .9rem 0 1.6rem; line-height: 1.6; }
-.fees-grid .plan-card > :last-child { margin-bottom: 0; }
-.fees-setup-line { margin: 1.8rem 0 0; padding: 1.1rem 1.4rem; border: 2px solid var(--ink); border-radius: 20px; background: var(--white); font-size: 1.05rem; line-height: 1.5; }
-.fees-setup-line a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+/* ---------- Monthly / Annual switch ---------- */
+.fees-plans { padding-block: clamp(2rem, 3.6vw, 3rem) clamp(3rem, 6vw, 5rem); }
+.fees-plans-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.2rem 2rem; margin-bottom: clamp(1.4rem, 2.4vw, 2rem); }
+.fees-plans-head h2 { margin: 0; font: 800 clamp(1.7rem, 3.3vw, 2.9rem)/1.02 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.fees-switch { display: flex; min-width: 0; margin: 0; padding: .35rem; border: 2px solid var(--ink); border-radius: var(--pill); background: var(--white); }
+.fees-switch label { position: relative; flex: 1 0 auto; cursor: pointer; }
+.fees-switch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fees-switch label > span { display: flex; align-items: center; justify-content: center; gap: .7rem; min-height: 54px; padding: 0 .55rem 0 1.5rem; border-radius: var(--pill); font: 700 1.12rem/1 var(--body); }
+.fees-switch label:first-of-type > span { padding-inline: 1.5rem; }
+.fees-switch b { padding: .68rem .9rem; border-radius: var(--pill); background: var(--lime); color: var(--ink); font: 800 .88rem/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.fees-switch input:checked + span { background: var(--ink); color: var(--white); }
+.fees-switch input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* Both prices share one grid cell, so switching never changes a height. No transitions: the price changes at once. */
+.fees-swap { display: grid; }
+.fees-swap, .fees-swap *, .fees-amount { transition-property: none; }
+.fees-swap > * { grid-area: 1 / 1; align-self: end; min-width: 0; }
+.when-monthly, .fees-plans:has([value="monthly"]:checked) .when-annual { visibility: hidden; }
+.fees-plans:has([value="monthly"]:checked) .when-monthly { visibility: inherit; }
+@supports not selector(:has(*)) { .fees-switch { display: none; } }
+
+/* ---------- Plan cards ---------- */
+.fees-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 1.2rem; }
+/* Row 1 lines up the coloured heads and their buttons. The customised card stops after row 2; the notes sit under it in row 3. */
+.fees-card { --head: var(--ink); display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; border: 2px solid var(--ink); border-radius: var(--radius); background: linear-gradient(var(--head) 50%, var(--white) 0); overflow: hidden; }
+.fees-card.is-plain { --head: var(--metal); grid-row: 1 / span 2; }
+.fees-side { display: grid; grid-area: 3 / 3; gap: 1.2rem; align-content: start; padding-top: 1.2rem; }
+.fees-card.is-lime { --head: var(--lime); box-shadow: 8px 8px 0 var(--ink); }
+.fees-card-head { container-type: inline-size; display: flex; flex-direction: column; padding: 1.6rem 1.5rem 1.5rem; background: var(--head); }
+.is-dark .fees-card-head { color: var(--paper); }
+.fees-card h3 { margin: .55rem 0 0; font: 800 clamp(1.1rem, 1.55vw, 1.4rem)/1.15 var(--display); letter-spacing: -.03em; }
+.fees-copy { margin: .5rem 0 0; line-height: 1.5; }
+.fees-card-price { padding-top: 1.3rem; }
+.fees-was { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem clamp(.5rem, 3.6cqi, .8rem); margin: 0; }
+.fees-was s { font: 800 clamp(1.2rem, 9cqi, 2rem)/1 var(--display); letter-spacing: -.045em; color: #5f7118; text-decoration: line-through; text-decoration-color: var(--ink); text-decoration-thickness: 4px; }
+:is(.is-dark, .fees-amount) .fees-was s { color: #a5a399; text-decoration-color: var(--lime); }
+.fees-off { padding: .5rem .8rem; border-radius: var(--pill); background: var(--ink); color: var(--lime); font: 800 clamp(.82rem, 5.4cqi, 1.15rem)/1 var(--display); letter-spacing: -.02em; white-space: nowrap; }
+.is-dark .fees-off { background: var(--lime); color: var(--ink); }
+.fees-now { margin: .55rem 0 0; font: 800 clamp(2rem, 16.6cqi, 4.3rem)/1 var(--display); letter-spacing: -.06em; white-space: nowrap; }
+.is-lime .fees-card-head .fees-now { font-size: clamp(3rem, 19cqi, 4.9rem); }
+.fees-now small { font: 600 clamp(.85rem, 4.9cqi, 1.15rem)/1 var(--body); letter-spacing: 0; }
+.fees-now.is-word { margin-top: 0; font-size: clamp(1.5rem, 11.4cqi, 2.5rem); line-height: 1.1; letter-spacing: -.045em; }
+.fees-note { margin: .7rem 0 0; font-weight: 700; line-height: 1.4; }
+.fees-save { margin: 1rem 0 0; padding: .9rem 1rem 1rem; border-radius: 18px; background: var(--lime); color: var(--ink); }
+.fees-save strong { display: block; font: 800 clamp(1rem, 6.4cqi, 1.45rem)/1.12 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.is-lime .fees-card-head .fees-save { background: var(--ink); color: var(--paper); }
+.is-lime .fees-card-head .fees-save strong { color: var(--lime); font-size: clamp(1.1rem, 5cqi, 1.45rem); }
+.fees-save span { display: block; margin-top: .4rem; font-weight: 600; line-height: 1.3; }
+.fees-save.is-quiet { background: transparent; box-shadow: inset 0 0 0 2px rgba(242, 241, 236, .35); color: var(--paper); }
+.fees-save.is-quiet span { color: var(--lime); }
+.is-lime .fees-card-head .fees-save.is-quiet { background: transparent; box-shadow: inset 0 0 0 2px var(--ink); color: var(--ink); }
+.is-lime .fees-card-head .fees-save.is-quiet :is(strong, span) { color: inherit; }
+.fees-card .button { width: 100%; min-height: 64px; margin-top: auto; padding-right: .6rem; font-size: 1.15rem; }
+.fees-card-price { padding-bottom: 1.1rem; }
+.is-dark .button { border-color: var(--white); }
+
+/* Ad spend picker in the percentage card */
+.fees-picker { margin: 0 0 1.5rem; padding: 1rem; border: 0; border-radius: 22px; background: var(--ink); color: var(--paper); min-width: 0; }
+.fees-picker legend { float: left; width: 100%; margin-bottom: .7rem; padding: 0; font-weight: 600; line-height: 1.3; }
+.fees-picker > div { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .4rem; }
+.fees-picker input, .fees-picker label { grid-area: var(--row) / var(--col); min-height: 44px; margin: 0 0 .4rem; }
+.fees-picker input { z-index: 1; width: 100%; height: calc(100% - .4rem); opacity: 0; cursor: pointer; }
+.fees-picker label { display: grid; place-items: center; border: 2px solid rgba(242, 241, 236, .4); border-radius: var(--pill); font: 700 .95rem/1 var(--body); }
+.fees-picker input:checked + label { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+.fees-picker input:focus-visible + label { outline: 3px solid var(--lime); outline-offset: 2px; }
+.fees-amount { grid-area: 3 / 1 / auto / -1; visibility: hidden; }
+.fees-picker input:checked + label + .fees-amount { visibility: inherit; }
+.fees-amount .fees-was { margin-top: .5rem; }
+.fees-amount .fees-was s { font-size: 1.15rem; text-decoration-thickness: 3px; }
+.fees-amount .fees-now { margin-top: .3rem; font-size: clamp(1.7rem, 10.5cqi, 2.5rem); letter-spacing: -.045em; }
+.fees-amount .fees-save { margin-top: .8rem; padding: .75rem .9rem .8rem; }
+@container (min-width: 370px) {
+  .fees-picker > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .fees-picker input, .fees-picker label { grid-area: 1 / var(--n); }
+  .fees-picker label { font-size: .78rem; }
+}
+
+/* Included services */
+.fees-card-body { container-type: inline-size; grid-row: 2 / -1; padding: 1.5rem; border-top: 2px solid var(--ink); background: var(--white); }
+.fees-card-body h4 { margin: 0 0 1rem; font: 700 1.05rem/1.3 var(--body); }
+.fees-ticks, .fees-separate { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; line-height: 1.4; }
+.fees-ticks li, .fees-separate li { position: relative; padding-left: 2rem; }
+.fees-ticks li::before { content: ""; position: absolute; left: 0; top: .08em; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--lime); box-shadow: inset 0 0 0 2px var(--ink); }
+.fees-ticks li::after { content: ""; position: absolute; left: .48rem; top: .33rem; width: .34rem; height: .62rem; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fees-separate { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); gap: .45rem; }
+.fees-separate li::before { content: ""; position: absolute; left: .3rem; top: .68em; width: .75rem; height: 2px; background: currentColor; }
+.fees-narrow { display: none; }
+.fees-narrow summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 .5rem 0 1.1rem; border: 2px solid var(--ink); border-radius: var(--pill); font-weight: 600; cursor: pointer; list-style: none; }
+.fees-narrow summary::-webkit-details-marker { display: none; }
+.fees-narrow summary span { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--lime); font-size: 1.2rem; line-height: 1; }
+.fees-narrow[open] summary { margin-bottom: 1.2rem; }
+.fees-narrow[open] summary span { transform: rotate(45deg); }
+
+/* What applies to every plan */
+.fees-terms { list-style: none; margin: 0; padding: .3rem 1.5rem; border: 2px solid var(--ink); border-radius: 22px; line-height: 1.5; }
+.fees-terms li { padding-block: 1rem; }
+.fees-terms li + li { border-top: 1px solid var(--line); }
+.fees-terms strong { display: block; }
+.fees-terms a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .18em; }
+.fees-raise { padding: 1.4rem 1.5rem; border: 2px solid var(--ink); border-radius: 22px; background: var(--white); }
+.fees-raise h3 { margin: 0 0 .6rem; font: 800 1.1rem/1.25 var(--display); letter-spacing: -.025em; }
+.fees-raise p { margin: 0; line-height: 1.5; }
+.fees-raise dl { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); line-height: 1.4; }
+.fees-raise dt { font-weight: 700; }
+.fees-raise dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin: .5rem 0 0; }
+.whatsapp-float { transition: opacity .2s linear, visibility .2s linear; }
+.whatsapp-float.is-aside { opacity: 0; visibility: hidden; }
 
 /* ---------- Worked examples ---------- */
 .fees-examples { background: var(--white); border-top: 2px solid var(--ink); }
@@ -35,19 +127,13 @@
 .fees-table tbody th { white-space: nowrap; }
 .fees-table td small { display: block; margin-top: .35rem; font: 500 .95rem/1.35 var(--body); letter-spacing: 0; }
 .fees-table td small span { white-space: nowrap; }
-.fees-table :is(th, td):not(:first-child) { text-align: right; }
 .fees-table :is(th, td):first-child { padding-left: 0; }
-.fees-table :is(th, td):last-child { padding-right: 0; }
-#annual-plan, #platforms { scroll-margin-top: 60px; }
+.fees-table td:last-child { background: var(--lime); font: 600 1rem/1.35 var(--body); letter-spacing: 0; vertical-align: middle; border-bottom-color: var(--ink); }
+.fees-table td:last-child strong { display: block; font: 800 clamp(1rem, 1.5vw, 1.25rem)/1.2 var(--display); letter-spacing: -.03em; }
+.fees-table :is(th, td):last-child { padding-left: 1.2rem; }
+#platforms { scroll-margin-top: 60px; }
 .fees-calculator { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin-top: 2rem; }
 .fees-calculator p { margin: 0; }
-
-/* ---------- Annual plan ---------- */
-.fees-annual { border-top: 2px solid var(--ink); }
-.fees-annual h3 { margin-top: 0; }
-.fees-raise { margin: 0; padding-top: 1rem; border-top: 2px solid var(--ink); line-height: 1.4; }
-.fees-raise dt { font-weight: 700; }
-.fees-raise dd { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1rem 1rem; margin: .55rem 0 0; }
 
 /* ---------- Platforms and setup ---------- */
 .fees-platforms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -64,14 +150,42 @@
 .fees-extras .fees-setup h3 small { display: inline-block; font: 600 1.05rem/1.2 var(--body); letter-spacing: 0; }
 .fees-extras .fees-setup p { color: var(--ink); }
 
-@media (max-width: 900px) {
-  .fees-grid, .fees-extras { grid-template-columns: 1fr; }
-  .page-hero.fees-hero { padding-top: calc(76px + 2rem); }
-  .page-hero.fees-hero > :is(h1, p) { max-width: 100%; }
+@media (max-width: 1000px) {
+  .fees-grid { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+  .fees-grid, .fees-plans-head { max-width: 600px; margin-inline: auto; }
+  .fees-card, .fees-card.is-plain { grid-row: auto; grid-template-rows: auto; }
+  .fees-card-body { grid-row: auto; }
+  .fees-side { grid-area: auto; padding-top: 0; }
+  .fees-card.is-lime { box-shadow: 6px 6px 0 var(--ink); }
+  .fees-wide { display: none; }
+  .fees-narrow { display: block; }
+  .fees-extras { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 480px) {
-  .fees-table th, .fees-table td { padding-inline: .25rem; }
-  .fees-table tbody th, .fees-table td { font-size: clamp(.8rem, 4vw, 1.1rem); }
-  .fees-table thead th { font-size: .66rem; letter-spacing: .04em; }
+@media (max-width: 900px) {
+  .page-hero.fees-hero::after { width: 170px; right: -50px; opacity: 1; }
+}
+@media (max-width: 700px) {
+  .page-hero.fees-hero > :is(h1, p) { max-width: 100%; }
+  .page-hero.fees-hero::after { display: none; }
+  .fees-switch { width: 100%; }
+  .fees-switch label { flex: 1 1 auto; }
+  .fees-switch label > span, .fees-switch label:first-of-type > span { padding-inline: .8rem; }
+  .fees-switch label:last-of-type > span { padding-right: .5rem; gap: .5rem; }
+  .fees-switch b { padding-inline: .7rem; font-size: .8rem; }
+  /* The saving moves to its own line under each row. The roles in the markup keep it a table. */
+  .fees-table, .fees-table :is(thead, tbody) { display: block; }
+  .fees-table tr { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.06fr); column-gap: .4rem; border-bottom: 2px solid var(--ink); }
+  .fees-table tbody tr { padding-block: 1rem; }
+  .fees-table th, .fees-table td { padding: 0; border: 0; }
+  .fees-table thead th { padding: 0 0 .7rem; border: 0; font-size: .66rem; letter-spacing: .04em; align-self: end; }
+  .fees-table thead th:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .fees-table tbody th, .fees-table td { font-size: clamp(.84rem, 4.1vw, 1.1rem); }
   .fees-table td small { font-size: clamp(.78rem, 3.6vw, .86rem); }
+  .fees-table td:last-child { grid-column: 1 / -1; margin-top: .8rem; padding: .6rem .9rem; border-radius: 12px; }
+  .fees-table td:last-child strong { display: inline; font-size: 1.05rem; }
+}
+@media (max-width: 360px) {
+  .fees-switch label > span, .fees-switch label:first-of-type > span { padding-inline: .6rem; font-size: 1rem; }
+  .fees-switch label:last-of-type > span { padding-right: .35rem; gap: .4rem; }
+  .fees-switch b { padding: .6rem .55rem; font-size: .7rem; }
 }

@@ -1,0 +1,28 @@
+---
+// One price on /pricing/, for both plans. The Monthly / Annual switch shows one and hides the other;
+// both keep their space, so nothing moves. The annual price shows the monthly price crossed out.
+interface Props {
+  monthly: string;
+  annual: string;
+  /** What follows the price on screen, and how a screen reader should say it. */
+  unit: string;
+  spokenUnit?: string;
+  off?: string;
+  /** What the annual plan saves, for example "RM1,200 a year". */
+  saving: string;
+  annualNote: string;
+  monthlyNote: string;
+}
+const { monthly, annual, unit, spokenUnit = unit, off, saving, annualNote, monthlyNote } = Astro.props;
+---
+<div class="fees-swap">
+  <div class="when-annual">
+    <p class="fees-was"><s><span class="sr-only">Monthly plan price: </span>{monthly}</s> {off && <b class="fees-off">{off}</b>}</p>
+    <p class="fees-now"><span class="sr-only">Annual plan price: </span>{annual} <small aria-hidden="true">{unit}</small><span class="sr-only">{spokenUnit}</span></p>
+    <p class="fees-save"><strong>Save {saving}</strong> <span>{annualNote}</span></p>
+  </div>
+  <div class="when-monthly">
+    <p class="fees-now"><span class="sr-only">Monthly plan price: </span>{monthly} <small aria-hidden="true">{unit}</small><span class="sr-only">{spokenUnit}</span></p>
+    <p class="fees-save is-quiet"><strong>{monthlyNote}</strong> <span>Annual saves {saving}</span></p>
+  </div>
+</div>

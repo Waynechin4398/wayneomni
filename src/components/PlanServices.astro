@@ -1,0 +1,10 @@
+---
+// What the paid ads service fee covers. Edit the two lists in src/data/pricing.json.
+import pricing from "../data/pricing.json";
+---
+<ul class="fees-ticks">
+  {pricing.services.map((service) => <li>{service}</li>)}
+</ul>
+<ul class="fees-separate">
+  {pricing.quotedSeparately.map((service) => <li>{service} is quoted separately</li>)}
+</ul>
