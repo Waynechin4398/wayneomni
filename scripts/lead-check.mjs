@@ -73,6 +73,20 @@ const tests = {
     assert.equal(c.mails[0].subject, "[High] New lead: Test Person — Example Co");
     assert.deepEqual(c.mails[1].to, ["test@example.com"]);
   },
+  "contact form: ChatGPT Ads is a listed service, an unknown one is kept as text only": async () => {
+    const c = setup();
+    c.env.AI = { run: async (_model, input) => {
+      c.prompts.push(input.messages);
+      return { response: { summary: "Summary", services: ["ChatGPT Ads", "Unlisted Ads"], priority: "high", priority_reason: "Reason", questions: [], reply_subject: "Subject", reply_body: "Body" } };
+    } };
+    assert.equal((await send(c, EMAIL, { ...brief, service: "ChatGPT Ads" })).status, 200);
+    assert.equal((await send(c, EMAIL, { ...brief, email: "other@example.com", service: "Unlisted Ads" })).status, 200);
+    const [listed, unlisted] = c.rows();
+    assert.equal(listed.brief, "Lead plan: Interested service: ChatGPT Ads · Area: Penang\n\nWe need more enquiries this month.");
+    assert.equal(unlisted.brief, "Lead plan: Interested service: Unlisted Ads · Area: Penang\n\nWe need more enquiries this month.");
+    for (const row of [listed, unlisted]) assert.deepEqual(JSON.parse(row.ai_summary).services, ["ChatGPT Ads"], "the AI can only tag listed services");
+    for (const messages of c.prompts) assert.ok(JSON.stringify(messages).includes("TikTok Ads, ChatGPT Ads, Paid Media"), "the AI is told about ChatGPT Ads");
+  },
   "contact form: email and brief stay required, limit stays per email": async () => {
     const c = setup();
     const missing = await send(c, EMAIL, { ...brief, email: "", brief: "" });

@@ -3,7 +3,7 @@ title: Paid Media
 number: "03"
 group: Acquire
 short: Make every advertising decision answer to the full customer journey.
-intro: Plan and manage Meta, Google, TikTok and LinkedIn campaigns with the creative, landing experience, tracking and follow-up treated as one acquisition system.
+intro: Plan and manage Meta, Google, TikTok, LinkedIn and ChatGPT Ads campaigns with the creative, landing experience, tracking and follow-up treated as one acquisition system.
 painPoints:
   - Reports show clicks and impressions, but the business still cannot see which campaigns create useful enquiries.
   - Campaigns keep changing audiences and settings without producing clear learning.
@@ -13,7 +13,7 @@ solutions:
   - title: Fix measurement before scale
     description: I map the conversion path, tracking gaps and lead handoffs before using larger budgets to amplify an unclear system.
   - title: Give each channel a role
-    description: Meta, Google, TikTok and LinkedIn are selected for the demand, audience and buying journey they can realistically serve—not because every brand needs every platform.
+    description: Meta, Google, TikTok, LinkedIn and ChatGPT Ads are selected for the demand, audience and buying journey they can realistically serve—not because every brand needs every platform.
   - title: Build a creative learning loop
     description: Hooks, offers, formats and proof are organised into controlled tests so each campaign produces usable insight for the next one.
   - title: Optimise beyond the ad account
@@ -49,7 +49,7 @@ process:
     description: Move budget toward combinations that earn it while maintaining a pipeline of new creative and hypotheses.
 faqs:
   - question: Which advertising platforms do you manage?
-    answer: I work across Meta, Google, TikTok and LinkedIn. The recommendation depends on where demand exists, how your audience researches and whether the campaign goal is immediate response, lead generation or longer-consideration growth.
+    answer: I work across Meta, Google, TikTok, LinkedIn and ChatGPT Ads. The recommendation depends on where demand exists, how your audience researches and whether the campaign goal is immediate response, lead generation or longer-consideration growth.
   - question: How much advertising budget do I need?
     answer: There is no responsible universal minimum. The budget must be large enough to reach the audience and generate useful learning within your sales economics. I will assess the offer, market, conversion path and available creative before recommending a channel and test plan.
   - question: Is creative included?
@@ -69,10 +69,10 @@ agent:
     - "Drafts new hooks, copy and creative variants for the next round of tests"
     - "Proposes budget shifts toward the combinations that are earning it"
   approval: "Budget changes, new campaigns and every ad are reviewed by Wayne before they go live. Spend limits are agreed with you first."
-seoTitle: Paid Ads Management (Google, Meta, TikTok)
-seoDescription: Paid advertising across Google, Meta and TikTok, with tracking, landing pages and lead follow-up treated as one system.
+seoTitle: Paid Ads Management (Google, Meta, TikTok, ChatGPT)
+seoDescription: Paid advertising across Google, Meta, TikTok and ChatGPT Ads, with tracking, landing pages and lead follow-up treated as one system.
 order: 3
 draft: false
 ---
 
-Acquisition across Meta, Google, TikTok and LinkedIn with the page, tracking and follow-up treated as part of the campaign.
+Acquisition across Meta, Google, TikTok, LinkedIn and ChatGPT Ads with the page, tracking and follow-up treated as part of the campaign.
