@@ -117,15 +117,16 @@ To choose between the first two, search for your service and town on Google. If 
 
 This is a made-up example, not a client result. A tuition centre advertises one SPM Maths class on Google for four weeks. I assume RM4 a click and RM400 profit per new student before ad costs.
 
-| | Good result | Bad result |
+- **Clicks:** RM500 ÷ RM4 = 125
+- **Total cost:** RM500 + 8% tax (RM40) = RM540
+
+| | Good result: 6 enquiries | Bad result: 1 enquiry |
 | --- | --- | --- |
-| Ads plus 8% tax | RM500 + RM40 = RM540 | RM500 + RM40 = RM540 |
-| Clicks | RM500 ÷ RM4 = 125 | RM500 ÷ RM4 = 125 |
-| Enquiries | 6 | 1 |
 | Cost per enquiry | RM540 ÷ 6 = RM90 | RM540 ÷ 1 = RM540 |
 | New students | 2 | 0 |
 | Profit before ads | 2 × RM400 = RM800 | RM0 |
-| After ads and tax | RM800 − RM540 = **RM260 left** | **RM540 lost** |
+| Minus total cost | RM800 − RM540 | RM0 − RM540 |
+| Result | **RM260 left** | **RM540 lost** |
 
 In the bad result, the centre loses the amount it set at the start and no more. It should check the searches, page and offer before it spends again.
 
