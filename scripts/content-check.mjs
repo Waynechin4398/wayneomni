@@ -42,6 +42,10 @@ for (const field of ["contactEmail", "ssmNumber"]) {
   if (!settings[field]) warnings.push(`site.json: ${field} is still empty and must be confirmed before public launch`);
 }
 
+const { chatgptPixel, chatgptPixelDate } = settings.analytics;
+if (chatgptPixel && !/^[\w-]{1,128}$/.test(chatgptPixel)) failures.push("site.json: chatgptPixel must be the Pixel ID only, without spaces or code");
+if (chatgptPixel && !/^20\d\d-\d\d-\d\d$/.test(chatgptPixelDate)) failures.push("site.json: chatgptPixel needs chatgptPixelDate (YYYY-MM-DD), the last updated date on the legal pages");
+
 for (const warning of warnings) console.warn(`WARN ${warning}`);
 if (failures.length) {
   for (const failure of failures) console.error(`FAIL ${failure}`);

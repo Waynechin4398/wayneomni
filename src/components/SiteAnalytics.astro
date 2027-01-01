@@ -1,5 +1,6 @@
 ---
-// GA4 tag + first-touch source, shared by BaseLayout and LandingLayout. Goes inside <head>.
+// GA4 tag, first-touch source and ChatGPT Ads pixel, shared by BaseLayout and LandingLayout. Goes inside <head>.
+import { pixelId } from "../data/chatgpt-pixel";
 ---
 <!-- Google tag (gtag.js) -->
 <script is:inline>
@@ -58,3 +59,19 @@
     }, true);
   })();
 </script>
+{pixelId && (
+  <script is:inline>
+    // ChatGPT Ads pixel: runs in a hidden page of its own, see src/pages/chatgpt-pixel.astro. Production only. To test
+    // somewhere else, add ?chatgpt_pixel_test=1 to the address.
+    (function(){
+      if (!/^(www\.)?wayneomni\.com$/.test(location.hostname) && !/[?&]chatgpt_pixel_test=1(&|$)/.test(location.search)) return;
+      window.chatgptPixel = []; // calls wait here until the hidden page is ready
+      var frame = document.createElement('iframe');
+      frame.src = '/chatgpt-pixel/' + location.search; // the ad click ID arrives in the landing page's address
+      frame.title = 'ChatGPT Ads pixel';
+      frame.hidden = true;
+      // After load, so it cannot slow the page. Outside <body>, so it stays when ClientRouter swaps the page.
+      window.addEventListener('load', function(){ document.documentElement.append(frame); }, { once: true });
+    })();
+  </script>
+)}

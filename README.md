@@ -71,6 +71,14 @@ Hosted login uses GitHub OAuth through the Cloudflare Pages Functions in `functi
 
 Analytics identifiers, SSM number, business address and final contact destinations are intentionally blank in `src/data/site.json`. Confirm the real values, complete legal review and configure consent before enabling non-essential analytics or advertising tags.
 
+## ChatGPT Ads pixel
+
+Off until `analytics.chatgptPixel` in `src/data/site.json` holds the Pixel ID from Ads Manager. `chatgptPixelDate` is the go-live day (YYYY-MM-DD). The ID turns on the script and the pixel text on `/cookies/`, `/privacy/` and the three `/pdpa/` pages in the same deploy.
+
+- The pixel runs in a hidden page, `/chatgpt-pixel/`, and not in the layouts. OpenAI's script reads the forms on its own page and sends hashed names, emails and phone numbers. That is on by default outside Japan, so keep it away from forms.
+- `trackSavedLead()` sends one `lead_created` when `/api/lead` returns an id. Call it in any new form that saves a lead.
+- Only `wayneomni.com` and `www.wayneomni.com` send anything. To test a build that has an ID on another host, add `?chatgpt_pixel_test=1` to the address. That sends real events to OpenAI.
+
 ## AI-assisted content
 
 The reviewable content process is documented in `.agents/content/`. It separates research, strategy, drafting, SEO and fact review, with a required human approval before merge and deployment.
