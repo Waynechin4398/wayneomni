@@ -1,0 +1,11 @@
+{
+  "currency": "MYR",
+  "minimumFee": 500,
+  "percentFrom": 3500,
+  "percent": 15,
+  "maximumFee": 5000,
+  "customAbove": 100000,
+  "setupFeePerPlatform": 100,
+  "platforms": ["Meta (Facebook & Instagram)", "Google", "TikTok", "LinkedIn", "ChatGPT Ads"],
+  "examples": [2000, 3500, 10000, 20000, 34000, 100000]
+}

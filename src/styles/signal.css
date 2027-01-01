@@ -145,6 +145,11 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
   .menu-toggle { min-height: 50px; min-width: 76px; padding: 0 1.1rem; background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
   .menu-toggle:hover { background: var(--lime); }
 }
+/* Six links, the CTA and the Menu button do not fit beside the logo here. The Menu button repeats the links, so it goes. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (max-width: 1040px) {
+  body:not(.menu-open) .menu-toggle { display: none; }
+  body:not(.menu-open) .desktop-nav { margin-right: 0; }
+}
 @media (prefers-reduced-motion: reduce) {
   .site-header { background: rgba(242,241,236,.96); }
   .site-header.scrolled .brand { opacity: 1; transform: none; pointer-events: auto; }

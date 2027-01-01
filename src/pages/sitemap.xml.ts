@@ -13,6 +13,7 @@ const staticPaths = [
   "/contact/",
   "/hardware-store-ads/",
   "/insights/",
+  "/pricing/",
   "/services/",
   ...(siteData.showWork ? ["/work/"] : []),
 ];

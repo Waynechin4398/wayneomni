@@ -39,6 +39,10 @@ The content schemas live in `src/content.config.ts`. Case-study metrics require 
 
 After changing a heading, run `node scripts/hardware-store-check.mjs` on a fresh build. It reports characters missing from the heading font; `scripts/build-landing-fonts.sh` rebuilds it.
 
+## Pricing page
+
+`/pricing/` shows the paid ads service fees. Every amount on the page, its meta description and its structured data comes from `src/data/pricing.json`. Change prices there only. Landing pages, websites and SEO Management are quoted separately and have no public prices.
+
 ## Quality checks
 
 ```sh

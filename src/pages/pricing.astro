@@ -1,0 +1,196 @@
+---
+// Paid ads service fees. Every amount on this page, including the meta description and the structured
+// data, comes from src/data/pricing.json. Change prices there, not here.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/pricing.css";
+import SectionIntro from "../components/SectionIntro.astro";
+import FaqBlock from "../components/FaqBlock.astro";
+import CtaBand from "../components/CtaBand.astro";
+import pricing from "../data/pricing.json";
+
+const { minimumFee, percentFrom, percent, maximumFee, customAbove, setupFeePerPlatform, platforms } = pricing;
+const rm = (amount: number) => `RM${amount.toLocaleString("en-US")}`;
+const serviceFee = (spend: number) =>
+  spend < percentFrom ? minimumFee : Math.min((spend * percent) / 100, maximumFee);
+const feeRule = (spend: number) => {
+  if (spend < percentFrom) return "Minimum";
+  return (spend * percent) / 100 > maximumFee ? "Maximum" : `${percent}% of ad spend`;
+};
+// The first whole ringgit of ad spend where the percentage reaches the maximum fee.
+const maximumFrom = Math.ceil((maximumFee * 100) / percent);
+const examples = pricing.examples.map((spend) => ({ spend, fee: serviceFee(spend), rule: feeRule(spend) }));
+const contactUrl = "/contact/?service=paid-media#audit";
+
+const title = "Paid Ads Pricing & Service Fees";
+const description = `My service fee for paid ads: ${rm(minimumFee)} a month for ad spend below ${rm(percentFrom)}, then ${percent}% of your total ad spend, up to ${rm(maximumFee)} a month. See worked examples.`;
+
+const tiers = [
+  {
+    spend: `Below ${rm(percentFrom)}`,
+    price: rm(minimumFee),
+    unit: "a month",
+    rule: "Minimum service fee",
+    copy: `For any ad spend below ${rm(percentFrom)} a month, on one platform or several.`,
+  },
+  {
+    spend: `${rm(percentFrom)} to ${rm(customAbove)}`,
+    price: `${percent}%`,
+    unit: "of total ad spend",
+    rule: `Maximum ${rm(maximumFee)} a month`,
+    copy: `You reach the maximum at about ${rm(maximumFrom)} in ad spend. From there up to ${rm(customAbove)}, the service fee stays at ${rm(maximumFee)}.`,
+    featured: true,
+  },
+  {
+    spend: `Above ${rm(customAbove)}`,
+    price: "Customised",
+    unit: "plan",
+    rule: "Service fee quoted for you",
+    copy: "Tell me your platforms, your ad spend and what you want to achieve. I’ll put together a plan for you.",
+    custom: true,
+  },
+];
+
+const split = [{ name: "Google", spend: 6000 }, { name: "Meta", spend: 4000 }];
+const splitTotal = split.reduce((total, item) => total + item.spend, 0);
+const faqs = [
+  {
+    question: "Is my ad spend included in the service fee?",
+    answer: "No. Ad spend is separate. If you have your own ad account, the platform bills you directly. If you don’t, I pay the platform and show you its invoices, and my invoice covers the service fee and that month’s ad budget.",
+  },
+  {
+    question: `Is the ${percent}% charged per platform or on the total?`,
+    answer: `On the total. I add up your monthly ad spend on all platforms and work out one service fee. For example, ${split.map((item) => `${rm(item.spend)} on ${item.name}`).join(" and ")} is ${rm(splitTotal)} in total, so the service fee is ${rm(serviceFee(splitTotal))}.`,
+  },
+  {
+    question: "Is the account setup fee monthly?",
+    answer: `No. It is a one-time fee of ${rm(setupFeePerPlatform)} for each platform, charged on top of the service fee. Facebook and Instagram are both on Meta, so they count as one platform.`,
+  },
+  {
+    question: "What is the maximum service fee?",
+    answer: `${rm(maximumFee)} a month, for ad spend up to ${rm(customAbove)} a month. Above ${rm(customAbove)}, I put together a customised plan.`,
+  },
+  {
+    question: "Do these fees cover landing pages, websites or SEO?",
+    answer: "No. These fees are for paid ads only. I quote landing pages, websites and SEO Management separately.",
+  },
+];
+
+const siteUrl = Astro.site?.toString();
+const monthly = { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, unitText: "MONTH" };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Paid Ads Management",
+  serviceType: "Paid Ads Management",
+  description,
+  url: Astro.site ? new URL("/pricing/", Astro.site).toString() : undefined,
+  provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
+  offers: [
+    {
+      "@type": "Offer",
+      name: `Service fee: monthly ad spend below ${rm(percentFrom)}`,
+      priceSpecification: { ...monthly, price: minimumFee },
+    },
+    {
+      "@type": "Offer",
+      name: `Service fee: monthly ad spend from ${rm(percentFrom)} to ${rm(customAbove)}`,
+      description: `${percent}% of total monthly ad spend across all platforms, maximum ${rm(maximumFee)} a month.`,
+      priceSpecification: { ...monthly, minPrice: serviceFee(percentFrom), maxPrice: maximumFee },
+    },
+    {
+      "@type": "Offer",
+      name: `Service fee: monthly ad spend above ${rm(customAbove)}`,
+      description: "Customised plan.",
+    },
+    {
+      "@type": "Offer",
+      name: "Account setup",
+      description: "One-time fee for each platform.",
+      priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, price: setupFeePerPlatform, unitText: "platform" },
+    },
+  ],
+};
+---
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <section class="page-hero fees-hero" data-page-hero>
+    <span class="eyebrow">Pricing · Paid ads</span>
+    <h1>One service fee for all your ads.</h1>
+    <p>{rm(minimumFee)} a month for ad spend below {rm(percentFrom)}. From {rm(percentFrom)}, {percent}% of your total ad spend, up to {rm(maximumFee)} a month. Your ad spend is separate.</p>
+  </section>
+
+  <section class="section fees-tiers" id="service-fee" aria-label="Monthly service fee">
+    <SectionIntro number="01" eyebrow="Service fee" title="Start with your monthly ad spend." copy="Add up what you spend on all platforms together. That total decides your service fee for the month." />
+    <div class="fees-grid">
+      {tiers.map((tier, index) => (
+        <article class:list={["plan-card", { "is-featured": tier.featured }]} data-reveal="fade-up" data-reveal-delay={index * 70}>
+          <span class="fees-label">Monthly ad spend</span>
+          <h3>{tier.spend}</h3>
+          <p class:list={["plan-price", { "is-word": tier.custom }]}>{tier.price} <small>{tier.unit}</small></p>
+          <p class="fees-rule">{tier.rule}</p>
+          <p class="fees-copy">{tier.copy}</p>
+          {tier.custom && (
+            <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="customised_plan" data-ga-location="pricing_tier">Contact me <span aria-hidden="true">↗</span></a>
+          )}
+        </article>
+      ))}
+    </div>
+    <p class="fees-setup-line"><strong>Plus a one-time account setup fee of {rm(setupFeePerPlatform)} per platform.</strong> <a href="#platforms">See platforms and setup</a></p>
+  </section>
+
+  <section class="section fees-examples" id="examples" aria-label="Worked examples">
+    <SectionIntro number="02" eyebrow="Worked examples" title="The service fee in numbers." copy="Each line is the service fee for one month. Your ad spend and the one-time account setup fee are not included." />
+    <table class="fees-table">
+      <caption class="sr-only">Monthly service fee by monthly ad spend</caption>
+      <thead>
+        <tr><th scope="col">Monthly ad spend</th><th scope="col">How it is set</th><th scope="col">Service fee</th></tr>
+      </thead>
+      <tbody>
+        {examples.map((example) => (
+          <tr><th scope="row">{rm(example.spend)}</th><td>{example.rule}</td><td>{rm(example.fee)}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="fees-calculator">
+      <p>Not sure how much to spend on ads yet?</p>
+      <a class="button ghost" href="/calculator/" data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="pricing_examples">Estimate your ad budget <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section dark-section" id="platforms" aria-label="Platforms and account setup">
+    <SectionIntro light number="03" eyebrow="Platforms & setup" title="Use one platform or several." copy="Split your ad spend across any of these platforms. I charge one service fee on the total, not one for each platform." />
+    <ul class="fees-platforms" aria-label="Ad platforms">
+      {platforms.map((platform) => <li>{platform}</li>)}
+    </ul>
+    <p class="fees-platform-note">Facebook and Instagram are both on Meta, so they count as one platform.</p>
+    <div class="fees-extras">
+      <article class="fees-setup" data-reveal="fade-up">
+        <span class="fees-label">Account setup · One-time</span>
+        <h3>{rm(setupFeePerPlatform)} <small>per platform</small></h3>
+        <p>Charged once for each platform, on top of the monthly service fee. Two platforms, such as Meta and Google, come to {rm(setupFeePerPlatform * 2)}.</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay={70}>
+        <span class="fees-label">Ad spend</span>
+        <h3>Separate from the service fee</h3>
+        <p>If you have your own ad account, the platform bills you directly.</p>
+        <p>If you don’t, I pay the platform and show you its invoices. My invoice then covers the service fee and that month’s ad budget.</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay={140}>
+        <span class="fees-label">Other services</span>
+        <h3>Quoted separately</h3>
+        <p>These fees are for paid ads only. I quote <a href="/services/landing-pages/">landing pages</a>, <a href="/services/website-development/">websites</a> and <a href="/services/seo-management/">SEO Management</a> separately.</p>
+      </article>
+    </div>
+  </section>
+
+  <FaqBlock faqs={faqs} eyebrow="Pricing questions" title="Before you ask." headingId="pricing-faq-heading" />
+
+  <CtaBand
+    eyebrow="Talk to me"
+    title="Tell me your monthly ad spend."
+    copy="Let me know which platforms you want to use and what you want to achieve. I reply personally."
+    contactHref={contactUrl}
+    contactLocation="pricing_final"
+  />
+</BaseLayout>
