@@ -99,7 +99,7 @@ const CADENCE = {
         cycleBadge: "Illustration: sample daily workflow",
         slotTimes: ["01:00", "05:30", "09:00", "14:00", "17:30"],
         faqQ: "Who works 24 hours? Will someone reply at 3 am?",
-        faqA: "My AI system checks your ad accounts every day, organises the numbers and prepares ad updates. I review live changes and reply to your messages myself during working hours.",
+        faqA: "My AI system runs 24 hours, checking your ad accounts every day, organising the numbers and preparing ad updates. I review live changes and reply to your messages myself during working hours.",
       }
     : {
         metaTitle: "AI Marketing Team Checking Your Ads Every Day, Run by Wayne",
@@ -124,7 +124,7 @@ const CADENCE = {
         cycleBadge: "示意画面：日常运作流程",
         slotTimes: ["01:00", "05:30", "09:00", "14:00", "17:30"],
         faqQ: "24 小时团队是指真人在凌晨 3 点也会回复吗？",
-        faqA: "不是。我开发的 AI 系统每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人在工作时间亲自处理。",
+        faqA: "不是。24 小时运作的是我开发的 AI 系统，每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人在工作时间亲自处理。",
       }
     : {
         metaTitle: "用一个员工的价格，请每天运作的 AI 营销团队",
@@ -179,7 +179,7 @@ export interface PageCopy {
   };
   cycle: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     intro: string;
     badge: string;
     legendAi: string;
@@ -188,7 +188,7 @@ export interface PageCopy {
   };
   compare: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     leftTitle: string;
     leftPoints: string[];
     rightTitle: string;
@@ -198,7 +198,7 @@ export interface PageCopy {
   };
   pricing: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     intro: string;
     tiers: Array<{
       kicker: string;
@@ -227,13 +227,13 @@ export interface PageCopy {
   };
   founder: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     portraitAlt: string;
     paragraphs: string[];
   };
   enquire: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     bullets: string[];
     whatsappCta: string;
     formTitle: string;
@@ -267,7 +267,7 @@ export interface PageCopy {
   };
   faq: {
     eyebrow: string;
-    heading: string;
+    headingParts: string[];
     items: Array<{ question: string; answer: string }>;
   };
   footer: {
@@ -329,7 +329,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     cycle: {
       eyebrow: "Inside the system",
-      heading: CADENCE.en.cycleHeading,
+      headingParts: SHOW_24H ? ["A day’s work,", "hour by hour."] : ["How each day’s", "work runs."],
       intro: "Here is how the AI team and I split the daily work.",
       badge: CADENCE.en.cycleBadge,
       legendAi: "AI system",
@@ -374,7 +374,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     compare: {
       eyebrow: "Why a system beats one hire",
-      heading: "One salary budget. Built like a full team.",
+      headingParts: ["One salary budget.", "Built like a full team."],
       leftTitle: "Hiring one in-house marketer",
       leftPoints: [
         "One person splits time across setup, copy, images, video edits and spreadsheets",
@@ -392,7 +392,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     pricing: {
       eyebrow: "Transparent fees",
-      heading: "Every cost on the table. Nothing hidden.",
+      headingParts: ["Every cost on the table.", "Nothing hidden."],
       intro: `One service fee covers your total monthly ad spend. Pay yearly upfront to save ${annualSaving}% on the service fee.`,
       tiers: [
         {
@@ -456,7 +456,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     founder: {
       eyebrow: "Who runs your ads",
-      heading: "Built by Wayne. Run personally.",
+      headingParts: ["Built by Wayne.", "Run personally."],
       portraitAlt: "Wayne, founder of Wayne Omni",
       paragraphs: [
         "I have 6 years of hands-on experience running paid ad campaigns. I built this AI marketing system so business owners get daily account checks, organised data and fresh ad tests without managing an in-house hire.",
@@ -465,7 +465,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     enquire: {
       eyebrow: "Get started",
-      heading: "Tell me what you sell. I’ll reply personally.",
+      headingParts: ["Tell me what you sell.", "I’ll reply personally."],
       bullets: [
         "I read your enquiry myself and reply on WhatsApp",
         "We pick the right ad platforms for your product and budget",
@@ -503,7 +503,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     faq: {
       eyebrow: "Common questions",
-      heading: "Straight answers before you enquire.",
+      headingParts: ["Straight answers", "before you enquire."],
       items: [
         {
           question: CADENCE.en.faqQ,
@@ -585,7 +585,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     cycle: {
       eyebrow: "系统怎么运作",
-      heading: CADENCE.zh.cycleHeading,
+      headingParts: SHOW_24H ? ["一天的工作，", "分工清清楚楚。"] : ["每天的工作，", "分工清清楚楚。"],
       intro: "以下是 AI 团队和我每天的配合流程。",
       badge: CADENCE.zh.cycleBadge,
       legendAi: "AI 团队",
@@ -630,7 +630,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     compare: {
       eyebrow: "同样一笔预算",
-      heading: "请一名员工，还是启用整套团队？",
+      headingParts: ["请一名员工，", "还是启用整套团队？"],
       leftTitle: "自己请一名全职营销员工",
       leftPoints: [
         "一个人同时应付投放、写文案、做图、剪片和整理报表",
@@ -648,7 +648,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     pricing: {
       eyebrow: "收费透明",
-      heading: "所有费用写清楚，没有隐藏收费。",
+      headingParts: ["所有费用写清楚，", "没有隐藏收费。"],
       intro: `你在各个平台的每月广告费合起来算一份服务费。全年一次付清服务费，直接省 ${annualSaving}%。`,
       tiers: [
         {
@@ -712,7 +712,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     founder: {
       eyebrow: "谁来负责你的广告",
-      heading: "Wayne 亲自开发，亲自对接。",
+      headingParts: ["Wayne 亲自开发，", "亲自对接。"],
       portraitAlt: "Wayne，Wayne Omni 创办人",
       paragraphs: [
         "我有 6 年一线广告投放经验。我开发这套 AI 营销系统，是希望老板不用自己盯全职员工，也能每天拿到清楚的账户检查、数据整理和广告测试方案。",
@@ -721,7 +721,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     enquire: {
       eyebrow: "开始聊聊",
-      heading: "告诉我你卖什么，我亲自回复你。",
+      headingParts: ["告诉我你卖什么，", "我亲自回复你。"],
       bullets: [
         "每份资料我都亲自看，直接用 WhatsApp 联络你",
         "一起看你的产品和预算适合投哪些广告平台",
@@ -759,7 +759,7 @@ export const COPY: Record<Lang, PageCopy> = {
     },
     faq: {
       eyebrow: "常见问题",
-      heading: "询问之前，先把话说清楚。",
+      headingParts: ["询问之前，", "先把话说清楚。"],
       items: [
         {
           question: CADENCE.zh.faqQ,

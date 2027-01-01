@@ -315,11 +315,11 @@ html[lang="zh-Hans"] .dial-label { font-family: var(--zh-sans); font-size: 13px;
 
 @media (prefers-reduced-motion: no-preference) {
   .dial-sweep {
-    transform-origin: 210px 190px;
+    transform-origin: 230px 195px;
     animation: dial-orbit 18s linear infinite;
   }
   .dial-pupil {
-    transform-origin: 210px 190px;
+    transform-origin: 230px 195px;
     animation: eye-scan 8s ease-in-out infinite;
   }
 }
@@ -897,6 +897,9 @@ html.has-sticky-bar .sticky-bar.is-hidden {
   .picker-stat strong { font-size: 22px; }
   .picker-stat:last-child { grid-column: auto; }
   .scope-grid { grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+  .scope-box { display: flex; flex-direction: column; padding: 22px 20px; gap: 14px; }
+  .tick-list { flex: 1; align-content: space-between; }
+  .separate-list { flex: 1; align-content: space-between; }
 }
 
 @media (min-width: 800px) {
@@ -907,8 +910,15 @@ html.has-sticky-bar .sticky-bar.is-hidden {
   .topbar { padding: 16px var(--pad); }
   .topbar .wordmark { width: 180px; }
   .hero { padding: 48px var(--pad) 64px; }
-  .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .tier { padding: 24px 22px; }
+  .tiers { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 16px; row-gap: 0; }
+  .tier {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    padding: 24px 22px;
+  }
+  .tier-annual { align-self: stretch; display: flex; align-items: center; }
+  .tier-note { align-self: start; }
   .cycle-console { padding: 28px; }
   .portrait-frame { max-width: 300px; }
   .founder-grid { grid-template-columns: 0.72fr 1.28fr; gap: 52px; }
@@ -935,8 +945,12 @@ html.has-sticky-bar .sticky-bar.is-hidden {
   :root { --pad: 14px; }
   .topbar .wordmark { width: 130px; }
   .lang-switch { padding: 0 12px; font-size: 13px; }
-  .hero h1 { font-size: 25px; }
-  html[lang="zh-Hans"] .hero h1 { font-size: 24px; }
+  .hero h1 { font-size: 22.5px; }
+  html[lang="zh-Hans"] .hero h1 { font-size: 23px; }
+  .sec-head h2, .founder-copy h2, .enquire-copy h2 { font-size: 21.5px; }
+  html[lang="zh-Hans"] .sec-head h2,
+  html[lang="zh-Hans"] .founder-copy h2,
+  html[lang="zh-Hans"] .enquire-copy h2 { font-size: 22.5px; }
   .btn { padding: 5px 6px 5px 15px; font-size: 14.5px; }
   .sticky-bar .btn { font-size: 13px; padding-left: 11px; }
   .picker-labels label { padding: 0 10px; font-size: 13px; }
