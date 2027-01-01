@@ -44,7 +44,12 @@ const serviceSchema = {
     },
   ],
 };
-const isAdService = ["google-ads", "meta-ads", "tiktok-ads", "paid-media"].includes(service.id);
+const isAdService = ["google-ads", "meta-ads", "tiktok-ads", "chatgpt-ads", "paid-media"].includes(service.id);
+const showCalculator = isAdService && service.id !== "chatgpt-ads";
+const around = (faq: { answer: string; link?: { words: string; href: string } }) => {
+  const at = faq.link ? faq.answer.lastIndexOf(faq.link.words) : -1;
+  return faq.link && at >= 0 ? { before: faq.answer.slice(0, at), link: faq.link, after: faq.answer.slice(at + faq.link.words.length) } : null;
+};
 const siblingPages = parentService
   ? allServices.filter((item) => item.data.parent === parentService.id && item.id !== service.id).sort((a, b) => a.data.order - b.data.order)
   : [];
@@ -182,14 +187,17 @@ const groupLabel = SERVICE_GROUP_ZH[service.data.group] ?? service.data.group;
       <h2 id="faq-heading">值得提早问清楚的问题。</h2>
     </div>
     <div class="faq-list">
-      {service.data.faqs.map((faq: { question: string; answer: string }, index: number) => (
-        <details>
-          <summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<i aria-hidden="true">+</i></summary>
-          <div class="faq-answer"><p>{faq.answer}</p></div>
-        </details>
-      ))}
+      {service.data.faqs.map((faq: { question: string; answer: string; link?: { words: string; href: string } }, index: number) => {
+        const linked = around(faq);
+        return (
+          <details>
+            <summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<i aria-hidden="true">+</i></summary>
+            <div class="faq-answer"><p>{linked ? <>{linked.before}<a href={linked.link.href}>{linked.link.words}</a>{linked.after}</> : faq.answer}</p></div>
+          </details>
+        );
+      })}
     </div>
   </section>
 
-  <CtaBand lang="zh" eyebrow="从卡点入手" title={service.data.ctaTitle} copy={service.data.ctaCopy} serviceId={service.id} showCalculator={isAdService} />
+  <CtaBand lang="zh" eyebrow="从卡点入手" title={service.data.ctaTitle} copy={service.data.ctaCopy} serviceId={service.id} showCalculator={showCalculator} />
 </BaseLayout>

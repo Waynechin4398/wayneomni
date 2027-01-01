@@ -13,7 +13,7 @@ solutions:
   - title: Fix measurement before scale
     description: I map the conversion path, tracking gaps and lead handoffs before using larger budgets to amplify an unclear system.
   - title: Give each channel a role
-    description: Meta, Google, TikTok and LinkedIn are selected for the demand, audience and buying journey they can realistically serve—not because every brand needs every platform.
+    description: Meta, Google, TikTok, LinkedIn and ChatGPT Ads are selected for the demand, audience and buying journey they can realistically serve—not because every brand needs every platform.
   - title: Build a creative learning loop
     description: Hooks, offers, formats and proof are organised into controlled tests so each campaign produces usable insight for the next one.
   - title: Optimise beyond the ad account
@@ -63,17 +63,17 @@ related:
   - propertylab-webinar-acquisition
 agent:
   name: "Ads Agent"
-  summary: "The Ads Agent watches your Meta, Google, TikTok and LinkedIn accounts every day, so testing and optimisation do not wait for a monthly report."
+  summary: "The Ads Agent watches your Meta, Google, TikTok, LinkedIn and ChatGPT Ads accounts every day, so testing and optimisation do not wait for a monthly report."
   daily:
     - "Reads spend, cost per lead and creative performance across every active campaign"
     - "Flags creative fatigue and wasted spend as soon as the data is clear"
     - "Drafts new hooks, copy and creative variants for the next round of tests"
     - "Proposes budget shifts toward the combinations that are earning it"
   approval: "Budget changes, new campaigns and every ad are reviewed by Wayne before they go live. Spend limits are agreed with you first."
-seoTitle: Paid Ads Management (Google, Meta, TikTok)
-seoDescription: Paid advertising across Google, Meta and TikTok, with tracking, landing pages and lead follow-up treated as one system.
+seoTitle: Paid Ads Management (Google, Meta, TikTok, ChatGPT)
+seoDescription: Paid advertising across Google, Meta, TikTok and ChatGPT Ads, with tracking, landing pages and lead follow-up treated as one system.
 order: 3
 draft: false
 ---
 
-Acquisition across Meta, Google, TikTok and LinkedIn with the page, tracking and follow-up treated as part of the campaign.
+Acquisition across Meta, Google, TikTok, LinkedIn and ChatGPT Ads with the page, tracking and follow-up treated as part of the campaign.

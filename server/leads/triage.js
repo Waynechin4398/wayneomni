@@ -9,6 +9,7 @@ export const SERVICES = [
   "Google Ads",
   "Meta Ads",
   "TikTok Ads",
+  "ChatGPT Ads",
   "Paid Media",
   "Landing Pages",
   "Website Development",

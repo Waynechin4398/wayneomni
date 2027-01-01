@@ -7,7 +7,7 @@ import CtaBand from "../../../components/CtaBand.astro";
 import ServiceFinder from "../../../components/ServiceFinder.astro";
 import ServiceRows from "../../../components/ServiceRows.astro";
 
-const order = ["google-ads", "meta-ads", "tiktok-ads", "paid-media", "seo-management", "landing-pages", "website-development"];
+const order = ["google-ads", "meta-ads", "tiktok-ads", "chatgpt-ads", "paid-media", "seo-management", "landing-pages", "website-development"];
 const services = (await getCollection("servicesZh", ({ data }) => !data.draft))
   .filter((entry) => order.includes(entry.id))
   .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
