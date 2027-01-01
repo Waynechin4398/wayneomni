@@ -79,7 +79,7 @@ You get the direct line of a senior specialist with more consistent daily covera
 3. **How will you track enquiries**, including calls and WhatsApp clicks, before increasing budget?
 4. **What do you check every week?** Expect search terms, negative keywords, locations and budget pacing.
 5. **What does the monthly report show?** Ask for spend, enquiries, cost per enquiry and what changed.
-6. **Is the fee fixed or a percentage of spend?** If a percentage, what happens when you double the budget?
+6. **Is the fee fixed or a percentage of spend?** If a percentage, is there a maximum, and what happens when you double the budget?
 7. **What is the minimum contract, and what happens if I stop?**
 8. **Can you show me a past account or result**, even anonymised?
 

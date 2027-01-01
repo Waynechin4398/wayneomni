@@ -1,0 +1,12 @@
+---
+// Where the ad budget can go, shown in the coloured part of every plan card on /pricing/.
+// The names come from src/data/pricing.json, which the "Platforms & setup" section also uses.
+import pricing from "../data/pricing.json";
+---
+<div class="fees-card-spread">
+  <p>Spend your ad budget across</p>
+  <ul aria-label="Ad platforms">
+    {pricing.platforms.map((platform) => <li>{platform}</li>)}
+  </ul>
+  <p>You pay one service fee on the total.</p>
+</div>

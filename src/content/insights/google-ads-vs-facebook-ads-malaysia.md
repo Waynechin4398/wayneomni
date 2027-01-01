@@ -116,6 +116,6 @@ Give each platform four to eight weeks with tracking in place. The first two wee
 
 ### Do you manage both Google Ads and Meta Ads?
 
-Yes. Wayne Omni manages [Google Ads](/services/google-ads/) and [Meta Ads](/services/meta-ads/), custom-scoped to your market and goals, with AI agents doing the daily checks and Wayne approving every change.
+Yes. Wayne Omni manages [Google Ads](/services/google-ads/) and [Meta Ads](/services/meta-ads/), planned around your market and goals, with AI agents doing the daily checks and Wayne approving every change.
 
 **Not sure which one fits your business?** [WhatsApp me for a free account check](https://wa.me/601123394398?text=Hi%20Wayne%2C%20should%20I%20use%20Google%20Ads%20or%20Facebook%20Ads%3F) and I'll tell you which platform I would start with, and why.

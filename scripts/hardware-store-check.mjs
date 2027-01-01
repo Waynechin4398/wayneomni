@@ -20,7 +20,7 @@ assert.ok((await readFile("dist/sitemap.xml", "utf8")).includes("/hardware-store
 assert.ok(!text.includes("待补"), "no placeholder cases");
 assert.ok(!text.includes("获客成本"), "50% is about the cost per enquiry");
 const table = decode(body.match(/<div class="cmp"[\s\S]*?<\/section>/)[0]);
-assert.ok(table.includes("每个月服务费RM7,000不到它的一半") && !table.includes("广告费"), "price row compares service fees only");
+assert.ok(table.includes("每个月服务费RM7,000RM500 起") && !table.includes("广告费"), "price row compares service fees only");
 assert.ok(!/计算器|含广告费|RM35|RM1,050|可以保证/.test(html), "retired copy stays out of the page, its metadata and its schema");
 assert.equal(text.includes("24 小时"), settings.monitoring24h, "24-hour copy follows the monitoring24h switch");
 assert.ok(text.includes("付钱不会改变 AI 的回答"));

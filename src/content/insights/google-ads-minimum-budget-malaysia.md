@@ -119,7 +119,7 @@ Google bills your payment method either automatically after costs build up or fr
 
 ### Should the management fee come out of my ad budget?
 
-No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. Wayne Omni's [Google Ads management](/services/google-ads/) is quoted separately in writing based on scope. If you have your own account, Google bills you directly for the ads; if you don't, Wayne Omni pays Google and shows you the invoices.
+No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. Wayne Omni's [Google Ads management](/services/google-ads/) has a separate [service fee](/pricing/) based on your total monthly ad spend. If you have your own account, Google bills you directly for the ads; if you don't, Wayne Omni pays Google and shows you the invoices.
 
 ### How long should I test before deciding if Google Ads works?
 

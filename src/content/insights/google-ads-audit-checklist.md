@@ -153,7 +153,7 @@ It's a useful list of suggestions, but many recommendations increase spend or br
 
 ### Can Wayne Omni audit or manage my Google Ads?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is custom-scoped around your campaigns, locations and tracking setup. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is planned around your campaigns, locations and tracking setup. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

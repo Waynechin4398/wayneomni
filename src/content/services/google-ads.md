@@ -40,8 +40,8 @@ deliverables:
   - Landing-page recommendations per campaign
   - Weekly optimisation notes and monthly report
 faqs:
-  - question: How is Google Ads management scoped and quoted?
-    answer: Management is quoted as a custom monthly engagement after reviewing your account, number of campaigns, target languages and locations, and whether tracking or landing pages need to be fixed first. If you have your own Google Ads account, Google bills you directly. If you don't, I pay Google and show you Google's invoices. Either way, you get the exact scope and fee in writing before anything starts.
+  - question: How much does Google Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. The amounts are on the Pricing page. Landing pages are quoted separately. If you have your own Google Ads account, Google bills you directly. If you don't, I pay Google and show you Google's invoices. Either way, you get the exact scope and fee in writing before anything starts.
   - question: How do AI agents improve account management?
     answer: AI agents handle the repetitive daily monitoring, such as reading search terms, checking budget pacing and tracking health, flagging irrelevant queries and preparing report drafts. Wayne reviews and approves every change before it goes live, so you get senior judgement with daily coverage.
   - question: How much ad budget do I need for Google Ads?

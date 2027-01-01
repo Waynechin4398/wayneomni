@@ -1,7 +1,3 @@
-# Pricing page retired: quote-based enquiries route to /contact/.
-/pricing /contact/ 301
-/pricing/* /contact/ 301
-
 # Standalone services folded into core services and AI-agent workflows.
 /services/social-media /ai-agents/ 301
 /services/social-media/ /ai-agents/ 301

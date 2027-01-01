@@ -128,6 +128,7 @@
 .service-lead-offer span { font-family: var(--mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--lime); }
 .service-lead-offer h2 { font: 800 clamp(1.5rem, 2.6vw, 2.3rem)/1.1 var(--display); letter-spacing: -.03em; margin: .6rem 0; }
 .service-lead-offer p { margin: 0; line-height: 1.6; color: #c9c8c1; max-width: 640px; }
+.service-lead-offer p a { color: var(--paper); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 2px; text-underline-offset: .18em; }
 .service-lead-offer .button.primary { background: var(--lime); color: var(--ink); border-color: var(--lime); }
 .service-lead-offer .button.primary > span { background: var(--ink); color: var(--lime); }
 
