@@ -2,18 +2,24 @@
 // Interactive B2C & B2B Ad Budget & Lead Calculator (Paid Media Ad Spend only).
 // Pre-renders the default B2C breakdown and working WhatsApp/Contact links for graceful no-JS fallback.
 import site from "../data/site.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 
 const whatsappBase = site.whatsappUrl.split("?")[0];
-const defaultWaMessage =
-  "Hi Wayne, I used the B2C Ad Budget Calculator on wayneomni.com (Budget RM 3,000/mo → est. 60 leads & 12 deals; assumptions: CPC RM 2.50, CVR 5.0%, Close 20%). I know these are reference estimates only — can we consult and check real market numbers for my industry?";
+const defaultWaMessage = isZh
+  ? "你好 Wayne，我在 wayneomni.com 用了 B2C 广告预算计算器（每月广告预算 RM 3,000 → 预估 60 条询盘、12 单成交；假设条件：CPC RM 2.50、转化率 5.0%、成交率 20%）。我知道这些只是参考估算，方便聊聊并帮我看看我这个行业的真实市场数据吗？"
+  : "Hi Wayne, I used the B2C Ad Budget Calculator on wayneomni.com (Budget RM 3,000/mo → est. 60 leads & 12 deals; assumptions: CPC RM 2.50, CVR 5.0%, Close 20%). I know these are reference estimates only — can we consult and check real market numbers for my industry?";
 const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessage)}`;
 ---
-<section class="calc-section" aria-label="Interactive B2C and B2B Ad Budget Calculator">
-  <div class="calc-grid" data-lead-calculator data-whatsapp-base={whatsappBase}>
+<section class="calc-section" aria-label={isZh ? "互动式 B2C 与 B2B 广告预算计算器" : "Interactive B2C and B2B Ad Budget Calculator"}>
+  <div class="calc-grid" data-lead-calculator data-lang={lang} data-whatsapp-base={whatsappBase}>
     <!-- LEFT: Interactive Inputs -->
     <div class="calc-card">
-      <p class="calc-step-label">1. Who do you sell to?</p>
-      <div class="calc-seg-row" role="tablist" aria-label="Business model">
+      <p class="calc-step-label">{isZh ? "1. 你的客户是谁？" : "1. Who do you sell to?"}</p>
+      <div class="calc-seg-row" role="tablist" aria-label={isZh ? "商业模式" : "Business model"}>
         <button
           type="button"
           class="calc-seg-btn"
@@ -23,7 +29,7 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           data-seg="b2c"
         >
           <span>B2C</span>
-          <span class="calc-seg-sub">Direct consumer enquiries</span>
+          <span class="calc-seg-sub">{isZh ? "直接面向个人消费者询盘" : "Direct consumer enquiries"}</span>
         </button>
         <button
           type="button"
@@ -34,12 +40,12 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           data-seg="b2b"
         >
           <span>B2B</span>
-          <span class="calc-seg-sub">Qualified pipeline &amp; decision-makers</span>
+          <span class="calc-seg-sub">{isZh ? "企业客户与决策人有效询盘" : "Qualified pipeline & decision-makers"}</span>
         </button>
       </div>
 
-      <p class="calc-step-label">2. What do you want to calculate from?</p>
-      <div class="calc-mode-grid" role="tablist" aria-label="Calculation mode">
+      <p class="calc-step-label">{isZh ? "2. 你想从哪项开始算？" : "2. What do you want to calculate from?"}</p>
+      <div class="calc-mode-grid" role="tablist" aria-label={isZh ? "计算模式" : "Calculation mode"}>
         <button
           type="button"
           class="calc-mode-btn"
@@ -48,8 +54,8 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           aria-selected="true"
           data-mode="budget"
         >
-          <span class="calc-mode-kicker">Mode A</span>
-          <span class="calc-mode-title">Monthly Ad Budget</span>
+          <span class="calc-mode-kicker">{isZh ? "模式 A" : "Mode A"}</span>
+          <span class="calc-mode-title">{isZh ? "每月广告预算" : "Monthly Ad Budget"}</span>
         </button>
         <button
           type="button"
@@ -59,8 +65,8 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           aria-selected="false"
           data-mode="leads"
         >
-          <span class="calc-mode-kicker">Mode B</span>
-          <span class="calc-mode-title" id="mode-leads-title">Target Leads</span>
+          <span class="calc-mode-kicker">{isZh ? "模式 B" : "Mode B"}</span>
+          <span class="calc-mode-title" id="mode-leads-title">{isZh ? "目标询盘数" : "Target Leads"}</span>
         </button>
         <button
           type="button"
@@ -70,16 +76,16 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           aria-selected="false"
           data-mode="deals"
         >
-          <span class="calc-mode-kicker">Mode C</span>
-          <span class="calc-mode-title">Target Closed Deals</span>
+          <span class="calc-mode-kicker">{isZh ? "模式 C" : "Mode C"}</span>
+          <span class="calc-mode-title">{isZh ? "目标成交单数" : "Target Closed Deals"}</span>
         </button>
       </div>
 
       <!-- Primary Input -->
       <div class="calc-primary-box">
         <div class="calc-field-head">
-          <label for="primary-input" id="primary-label">Monthly ad spend (media budget)</label>
-          <span class="calc-hint-pill" id="primary-default">Suggested: RM 3,000</span>
+          <label for="primary-input" id="primary-label">{isZh ? "每月广告花费（纯媒体预算）" : "Monthly ad spend (media budget)"}</label>
+          <span class="calc-hint-pill" id="primary-default">{isZh ? "参考值：RM 3,000" : "Suggested: RM 3,000"}</span>
         </div>
         <div class="calc-input-wrap">
           <span class="calc-prefix" id="primary-prefix" aria-hidden="true">RM</span>
@@ -92,7 +98,7 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
             inputmode="decimal"
             aria-describedby="primary-default"
           />
-          <span class="calc-suffix" id="primary-suffix" aria-hidden="true">/ mo</span>
+          <span class="calc-suffix" id="primary-suffix" aria-hidden="true">{isZh ? "/ 月" : "/ mo"}</span>
         </div>
         <div class="calc-range-wrap">
           <input
@@ -103,56 +109,56 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
             max="30000"
             step="250"
             value="3000"
-            aria-label="Adjust primary goal value"
+            aria-label={isZh ? "拖动调整目标数值" : "Adjust primary goal value"}
           />
         </div>
       </div>
 
       <!-- Editable Funnel Assumptions -->
       <div class="calc-assump-head">
-        <p class="calc-step-label">3. Funnel assumptions (prefilled, editable)</p>
-        <button type="button" class="calc-reset-btn" id="reset-btn">Reset suggested values</button>
+        <p class="calc-step-label">{isZh ? "3. 漏斗假设参数（已预填，可自行修改）" : "3. Funnel assumptions (prefilled, editable)"}</p>
+        <button type="button" class="calc-reset-btn" id="reset-btn">{isZh ? "恢复参考值" : "Reset suggested values"}</button>
       </div>
 
       <div class="calc-fields-grid">
         <div class="calc-mini-field">
-          <label for="input-cpc">Average CPC</label>
-          <span class="calc-mini-help">Est. cost per ad click (Google / Meta)</span>
+          <label for="input-cpc">{isZh ? "平均单次点击成本 (CPC)" : "Average CPC"}</label>
+          <span class="calc-mini-help">{isZh ? "预估每次广告点击费用（Google / Meta）" : "Est. cost per ad click (Google / Meta)"}</span>
           <div class="calc-mini-input">
             <span class="calc-prefix" aria-hidden="true">RM</span>
             <input type="number" id="input-cpc" min="0.1" max="200" step="0.1" value="2.5" inputmode="decimal" />
           </div>
-          <div class="calc-default-note" id="def-cpc">Suggested MY B2C: RM 2.50</div>
+          <div class="calc-default-note" id="def-cpc">{isZh ? "马来西亚 B2C 参考：RM 2.50" : "Suggested MY B2C: RM 2.50"}</div>
         </div>
 
         <div class="calc-mini-field">
-          <label for="input-cvr">Landing Page / Form CVR</label>
-          <span class="calc-mini-help">% of clicks that become an enquiry</span>
+          <label for="input-cvr">{isZh ? "落地页 / 表单转化率 (CVR)" : "Landing Page / Form CVR"}</label>
+          <span class="calc-mini-help">{isZh ? "点击后留下询问的百分比" : "% of clicks that become an enquiry"}</span>
           <div class="calc-mini-input">
             <input type="number" id="input-cvr" min="0.2" max="80" step="0.5" value="5.0" inputmode="decimal" />
             <span class="calc-suffix" aria-hidden="true">%</span>
           </div>
-          <div class="calc-default-note" id="def-cvr">Suggested MY B2C: 5.0%</div>
+          <div class="calc-default-note" id="def-cvr">{isZh ? "马来西亚 B2C 参考：5.0%" : "Suggested MY B2C: 5.0%"}</div>
         </div>
 
         <div class="calc-mini-field" id="field-qual" hidden>
-          <label for="input-qual">Lead Qualification Rate (B2B)</label>
-          <span class="calc-mini-help">% of enquiries matching ICP &amp; decision-maker</span>
+          <label for="input-qual">{isZh ? "有效询盘率（B2B）" : "Lead Qualification Rate (B2B)"}</label>
+          <span class="calc-mini-help">{isZh ? "符合目标客户与决策人条件的询问占比" : "% of enquiries matching ICP & decision-maker"}</span>
           <div class="calc-mini-input">
             <input type="number" id="input-qual" min="5" max="100" step="5" value="60" inputmode="decimal" />
             <span class="calc-suffix" aria-hidden="true">%</span>
           </div>
-          <div class="calc-default-note">Suggested MY B2B: 60%</div>
+          <div class="calc-default-note">{isZh ? "马来西亚 B2B 参考：60%" : "Suggested MY B2B: 60%"}</div>
         </div>
 
         <div class="calc-mini-field">
-          <label for="input-close" id="label-close">Lead-to-Deal Close Rate</label>
-          <span class="calc-mini-help" id="help-close">% of leads your sales team closes</span>
+          <label for="input-close" id="label-close">{isZh ? "询盘到成交率" : "Lead-to-Deal Close Rate"}</label>
+          <span class="calc-mini-help" id="help-close">{isZh ? "销售团队最终成交的百分比" : "% of leads your sales team closes"}</span>
           <div class="calc-mini-input">
             <input type="number" id="input-close" min="1" max="100" step="1" value="20" inputmode="decimal" />
             <span class="calc-suffix" aria-hidden="true">%</span>
           </div>
-          <div class="calc-default-note" id="def-close">Suggested MY B2C: 20%</div>
+          <div class="calc-default-note" id="def-close">{isZh ? "马来西亚 B2C 参考：20%" : "Suggested MY B2C: 20%"}</div>
         </div>
       </div>
 
@@ -160,9 +166,9 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
       <div class="calc-optional-row">
         <div class="calc-optional-copy">
           <label for="input-dealval">
-            Average deal value <span>(optional — for est. revenue &amp; ROAS)</span>
+            {isZh ? "平均客单价" : "Average deal value"} <span>{isZh ? "（选填——用来估算营收与 ROAS）" : "(optional — for est. revenue & ROAS)"}</span>
           </label>
-          <small>Leave blank or set to 0 to focus only on budget, leads &amp; closed deals</small>
+          <small>{isZh ? "留空或填 0 则只看广告预算、询盘数和成交单数" : "Leave blank or set to 0 to focus only on budget, leads & closed deals"}</small>
         </div>
         <div class="calc-mini-input">
           <span class="calc-prefix" aria-hidden="true">RM</span>
@@ -172,18 +178,22 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
             min="0"
             step="100"
             value="800"
-            placeholder="Optional"
+            placeholder={isZh ? "选填" : "Optional"}
             inputmode="decimal"
           />
         </div>
       </div>
 
       <p class="calc-guard-note" id="calc-guard-note" role="status" hidden>
-        Enter positive numbers above to update your funnel estimate. Minimum safe bounds are applied while a field is empty or zero.
+        {isZh
+          ? "请在上方输入大于 0 的数字来更新估算。栏位为空或 0 时会自动套用最低安全值。"
+          : "Enter positive numbers above to update your funnel estimate. Minimum safe bounds are applied while a field is empty or zero."}
       </p>
       <noscript>
         <p class="calc-guard-note">
-          JavaScript is disabled, so the default Malaysia B2C example (RM 3,000 monthly ad spend) is shown. Enable JavaScript to adjust inputs live, or WhatsApp me directly for market-researched numbers.
+          {isZh
+            ? "当前未开启 JavaScript，页面显示的是马来西亚 B2C 默认参考示例（每月 RM 3,000 广告费）。开启 JavaScript 即可实时调整数字，或直接 WhatsApp 我做行业调研。"
+            : "JavaScript is disabled, so the default Malaysia B2C example (RM 3,000 monthly ad spend) is shown. Enable JavaScript to adjust inputs live, or WhatsApp me directly for market-researched numbers."}
         </p>
       </noscript>
     </div>
@@ -191,55 +201,59 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
     <!-- RIGHT: Dark Ink Results Panel -->
     <div class="calc-result-card" aria-live="polite" aria-atomic="false">
       <div class="calc-result-top">
-        <span class="calc-dark-pill" id="res-badge">B2C · FROM AD BUDGET</span>
-        <span class="calc-ref-tag">AD SPEND ONLY · REFERENCE</span>
+        <span class="calc-dark-pill" id="res-badge">{isZh ? "B2C · 按广告预算推算" : "B2C · FROM AD BUDGET"}</span>
+        <span class="calc-ref-tag">{isZh ? "仅含广告费 · 仅供参考" : "AD SPEND ONLY · REFERENCE"}</span>
       </div>
 
       <div class="calc-hero-metric">
-        <div class="calc-hero-metric-label" id="hero-out-label">Estimated Monthly Leads &amp; Closed Deals</div>
-        <div class="calc-hero-metric-val" id="hero-out-val">60 leads · 12 deals</div>
+        <div class="calc-hero-metric-label" id="hero-out-label">{isZh ? "预估每月询盘与成交单数" : "Estimated Monthly Leads & Closed Deals"}</div>
+        <div class="calc-hero-metric-val" id="hero-out-val">{isZh ? "60 条询盘 · 12 单成交" : "60 leads · 12 deals"}</div>
         <p class="calc-hero-metric-sub" id="hero-out-sub">
-          Indicative range (±25%): <strong>45 – 75 leads</strong> &amp; <strong>9 – 15 deals</strong> on <strong>RM 3,000</strong>/mo ad spend.
+          {isZh ? (
+            <>参考浮动区间（±25%）：<strong>45 – 75 条询盘</strong>与 <strong>9 – 15 单成交</strong>（每月广告费 <strong>RM 3,000</strong>）。</>
+          ) : (
+            <>Indicative range (±25%): <strong>45 – 75 leads</strong> &amp; <strong>9 – 15 deals</strong> on <strong>RM 3,000</strong>/mo ad spend.</>
+          )}
         </p>
       </div>
 
       <div class="calc-funnel">
         <div class="calc-funnel-step" id="step-budget">
           <div>
-            <span class="calc-step-name">Monthly Ad Budget (Media Spend)</span>
-            <span class="calc-step-rate">Spent on Google / Meta / TikTok ads</span>
+            <span class="calc-step-name">{isZh ? "每月广告预算（媒体花费）" : "Monthly Ad Budget (Media Spend)"}</span>
+            <span class="calc-step-rate">{isZh ? "投放在 Google / Meta / TikTok 广告" : "Spent on Google / Meta / TikTok ads"}</span>
           </div>
           <div class="calc-step-num" id="out-budget">RM 3,000</div>
         </div>
 
         <div class="calc-funnel-step">
           <div>
-            <span class="calc-step-name">Estimated Ad Clicks</span>
-            <span class="calc-step-rate" id="rate-cpc">At RM 2.50 avg CPC</span>
+            <span class="calc-step-name">{isZh ? "预估广告点击数" : "Estimated Ad Clicks"}</span>
+            <span class="calc-step-rate" id="rate-cpc">{isZh ? "按平均 CPC RM 2.50 估算" : "At RM 2.50 avg CPC"}</span>
           </div>
           <div class="calc-step-num" id="out-clicks">1,200</div>
         </div>
 
         <div class="calc-funnel-step" id="step-enquiries">
           <div>
-            <span class="calc-step-name" id="name-enquiries">Estimated Leads / Enquiries</span>
-            <span class="calc-step-rate" id="rate-cvr">At 5.0% landing page CVR</span>
+            <span class="calc-step-name" id="name-enquiries">{isZh ? "预估询盘 / 询问数" : "Estimated Leads / Enquiries"}</span>
+            <span class="calc-step-rate" id="rate-cvr">{isZh ? "按 5.0% 落地页转化率估算" : "At 5.0% landing page CVR"}</span>
           </div>
           <div class="calc-step-num" id="out-enquiries">60</div>
         </div>
 
         <div class="calc-funnel-step" id="step-qual" hidden>
           <div>
-            <span class="calc-step-name">Qualified B2B Leads (SQL)</span>
-            <span class="calc-step-rate" id="rate-qual">At 60% ICP qualification rate</span>
+            <span class="calc-step-name">{isZh ? "B2B 有效询盘 (SQL)" : "Qualified B2B Leads (SQL)"}</span>
+            <span class="calc-step-rate" id="rate-qual">{isZh ? "按 60% 有效询盘率估算" : "At 60% ICP qualification rate"}</span>
           </div>
           <div class="calc-step-num" id="out-qual">24</div>
         </div>
 
         <div class="calc-funnel-step is-highlight">
           <div>
-            <span class="calc-step-name">Estimated Closed Deals</span>
-            <span class="calc-step-rate" id="rate-close">At 20% lead-to-deal close rate</span>
+            <span class="calc-step-name">{isZh ? "预估成交单数" : "Estimated Closed Deals"}</span>
+            <span class="calc-step-rate" id="rate-close">{isZh ? "按 20% 询盘到成交率估算" : "At 20% lead-to-deal close rate"}</span>
           </div>
           <div class="calc-step-num" id="out-deals">12</div>
         </div>
@@ -247,27 +261,29 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
 
       <div class="calc-units">
         <div class="calc-unit-box">
-          <div class="calc-unit-label" id="lbl-cpl">Est. Cost / Lead (CPL)</div>
+          <div class="calc-unit-label" id="lbl-cpl">{isZh ? "预估单条询盘成本 (CPL)" : "Est. Cost / Lead (CPL)"}</div>
           <div class="calc-unit-val" id="out-cpl">RM 50</div>
         </div>
         <div class="calc-unit-box">
-          <div class="calc-unit-label">Est. Cost / Closed Deal</div>
+          <div class="calc-unit-label">{isZh ? "预估单笔成交成本" : "Est. Cost / Closed Deal"}</div>
           <div class="calc-unit-val" id="out-cpa">RM 250</div>
         </div>
         <div class="calc-unit-box" id="box-rev">
-          <div class="calc-unit-label">Est. Monthly Revenue</div>
+          <div class="calc-unit-label">{isZh ? "预估每月营收" : "Est. Monthly Revenue"}</div>
           <div class="calc-unit-val" id="out-rev">RM 9,600</div>
         </div>
         <div class="calc-unit-box" id="box-roas">
-          <div class="calc-unit-label">Est. Ad Spend ROAS</div>
+          <div class="calc-unit-label">{isZh ? "预估广告回报率 (ROAS)" : "Est. Ad Spend ROAS"}</div>
           <div class="calc-unit-val" id="out-roas">3.2x</div>
         </div>
       </div>
 
       <!-- Mandatory Honest Disclaimer -->
       <div class="calc-disclaimer" role="note">
-        <strong>For reference only — not a forecast or guarantee</strong>
-        Prefilled figures are general Malaysia starting assumptions for paid media ad spend only (excluding agency or management fees). Real CPC, conversion rate and cost per lead depend heavily on industry, service area, competition, offer and landing page, and require industry market research to estimate reliably.
+        <strong>{isZh ? "仅供参考——并非预测或业绩保证" : "For reference only — not a forecast or guarantee"}</strong>
+        {isZh
+          ? "预填数字仅为马来西亚市场纯广告费的通用起步假设（不含代运营或管理服务费）。真实点击成本、转化率和单条询盘成本受行业、地区、竞争度、卖点与落地页影响很大，需要按你的行业做市场调研才能靠谱估算。"
+          : "Prefilled figures are general Malaysia starting assumptions for paid media ad spend only (excluding agency or management fees). Real CPC, conversion rate and cost per lead depend heavily on industry, service area, competition, offer and landing page, and require industry market research to estimate reliably."}
       </div>
 
       <!-- Dynamic WhatsApp Consultation CTA -->
@@ -285,29 +301,29 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45c6.55 0 11.89-5.34 11.89-11.9A11.82 11.82 0 0 0 12.05 0Zm0 21.79a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 5.45 0 9.88 4.43 9.88 9.88 0 5.45-4.43 9.89-9.89 9.89Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.25-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.69.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35Z" />
           </svg>
-          <span>WhatsApp Wayne for market research &amp; consult</span>
+          <span>{isZh ? "WhatsApp 联系 Wayne 做行业调研与咨询" : "WhatsApp Wayne for market research & consult"}</span>
         </span>
         <span class="calc-wa-arrow" aria-hidden="true">↗</span>
       </a>
 
       <div class="calc-wa-preview">
         <div class="calc-wa-preview-head">
-          <span>Auto-prefilled WhatsApp message preview</span>
-          <button type="button" class="calc-copy-btn" id="calc-copy-btn">Copy</button>
+          <span>{isZh ? "自动生成的 WhatsApp 讯息预览" : "Auto-prefilled WhatsApp message preview"}</span>
+          <button type="button" class="calc-copy-btn" id="calc-copy-btn">{isZh ? "复制" : "Copy"}</button>
         </div>
         <div id="wa-msg-text">{defaultWaMessage}</div>
       </div>
 
       <p class="calc-alt-link">
-        Prefer a detailed written brief?
+        {isZh ? "想填写更详细的需求？" : "Prefer a detailed written brief?"}
         <a
           id="calc-contact-link"
-          href="/contact/?service=paid-media&audience=B2C#audit"
+          href={isZh ? "/zh/contact/?service=paid-media&audience=B2C#audit" : "/contact/?service=paid-media&audience=B2C#audit"}
           data-ga-event="contact_cta"
           data-ga-method="calculator_contact"
           data-ga-location="calculator_result"
         >
-          Send via Contact form <span aria-hidden="true">↗</span>
+          {isZh ? "改用联系表单发送" : "Send via Contact form"} <span aria-hidden="true">↗</span>
         </a>
       </p>
     </div>
@@ -359,6 +375,7 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
     if (!root || root.dataset.calcReady === "true") return;
     root.dataset.calcReady = "true";
 
+    const isZh = root.dataset.lang === "zh";
     const whatsappBase = root.dataset.whatsappBase || "https://wa.me/601123394398";
 
     const params = new URLSearchParams(window.location.search);
@@ -449,18 +466,22 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
         btn.setAttribute("aria-selected", String(btn.dataset.mode === mode));
       });
 
-      modeLeadsTitle.textContent = isB2B ? "Target Qualified Leads" : "Target Leads";
+      modeLeadsTitle.textContent = isZh
+        ? (isB2B ? "目标有效询盘" : "目标询盘数")
+        : (isB2B ? "Target Qualified Leads" : "Target Leads");
       fieldQual.hidden = !isB2B;
       stepQual.hidden = !isB2B;
-      labelClose.textContent = isB2B ? "Qualified-to-Deal Close Rate" : "Lead-to-Deal Close Rate";
-      helpClose.textContent = isB2B
-        ? "% of qualified leads that close into deals"
-        : "% of leads your sales team closes";
+      labelClose.textContent = isZh
+        ? (isB2B ? "有效询盘成交率" : "询盘到成交率")
+        : (isB2B ? "Qualified-to-Deal Close Rate" : "Lead-to-Deal Close Rate");
+      helpClose.textContent = isZh
+        ? (isB2B ? "有效询盘最终成交的百分比" : "销售团队最终成交的百分比")
+        : (isB2B ? "% of qualified leads that close into deals" : "% of leads your sales team closes");
 
-      const tag = isB2B ? "MY B2B" : "MY B2C";
-      defCpc.textContent = `Suggested ${tag}: ${fmtRM2(d.cpc)}`;
-      defCvr.textContent = `Suggested ${tag}: ${d.cvr.toFixed(1)}%`;
-      defClose.textContent = `Suggested ${tag}: ${d.close}%`;
+      const tag = isZh ? (isB2B ? "马来西亚 B2B" : "马来西亚 B2C") : (isB2B ? "MY B2B" : "MY B2C");
+      defCpc.textContent = isZh ? `${tag} 参考：${fmtRM2(d.cpc)}` : `Suggested ${tag}: ${fmtRM2(d.cpc)}`;
+      defCvr.textContent = isZh ? `${tag} 参考：${d.cvr.toFixed(1)}%` : `Suggested ${tag}: ${d.cvr.toFixed(1)}%`;
+      defClose.textContent = isZh ? `${tag} 参考：${d.close}%` : `Suggested ${tag}: ${d.close}%`;
 
       const sl = SLIDERS[seg][mode];
       primarySlider.min = String(sl.min);
@@ -468,27 +489,33 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
       primarySlider.step = String(sl.step);
 
       if (mode === "budget") {
-        primaryLabel.textContent = "Monthly ad spend (media budget)";
-        primaryDefault.textContent = `Suggested: ${fmtRM(d.budget)}`;
+        primaryLabel.textContent = isZh ? "每月广告花费（纯媒体预算）" : "Monthly ad spend (media budget)";
+        primaryDefault.textContent = isZh ? `参考值：${fmtRM(d.budget)}` : `Suggested: ${fmtRM(d.budget)}`;
         primaryPrefix.textContent = "RM";
         primaryPrefix.hidden = false;
-        primarySuffix.textContent = "/ mo";
+        primarySuffix.textContent = isZh ? "/ 月" : "/ mo";
         primaryInput.step = "100";
         primaryInput.value = String(s.budget);
         primarySlider.value = String(Math.min(sl.max, Math.max(sl.min, s.budget || sl.min)));
       } else if (mode === "leads") {
-        primaryLabel.textContent = isB2B ? "Target qualified B2B leads per month" : "Target leads per month";
-        primaryDefault.textContent = `Suggested: ${d.leads} ${isB2B ? "SQLs" : "leads"}`;
+        primaryLabel.textContent = isZh
+          ? (isB2B ? "每月目标 B2B 有效询盘数" : "每月目标询盘数")
+          : (isB2B ? "Target qualified B2B leads per month" : "Target leads per month");
+        primaryDefault.textContent = isZh
+          ? `参考值：${d.leads} ${isB2B ? "条 SQL" : "条询盘"}`
+          : `Suggested: ${d.leads} ${isB2B ? "SQLs" : "leads"}`;
         primaryPrefix.hidden = true;
-        primarySuffix.textContent = isB2B ? "SQLs / mo" : "leads / mo";
+        primarySuffix.textContent = isZh
+          ? (isB2B ? "条 SQL / 月" : "条询盘 / 月")
+          : (isB2B ? "SQLs / mo" : "leads / mo");
         primaryInput.step = "1";
         primaryInput.value = String(s.leads);
         primarySlider.value = String(Math.min(sl.max, Math.max(sl.min, s.leads || sl.min)));
       } else {
-        primaryLabel.textContent = "Target closed deals per month";
-        primaryDefault.textContent = `Suggested: ${d.deals} deals`;
+        primaryLabel.textContent = isZh ? "每月目标成交单数" : "Target closed deals per month";
+        primaryDefault.textContent = isZh ? `参考值：${d.deals} 单` : `Suggested: ${d.deals} deals`;
         primaryPrefix.hidden = true;
-        primarySuffix.textContent = "deals / mo";
+        primarySuffix.textContent = isZh ? "单 / 月" : "deals / mo";
         primaryInput.step = "1";
         primaryInput.value = String(s.deals);
         primarySlider.value = String(Math.min(sl.max, Math.max(sl.min, s.deals || sl.min)));
@@ -561,40 +588,57 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
       const cpa = deals > 0 ? budget / deals : 0;
 
       const segUpper = isB2B ? "B2B" : "B2C";
-      const modeLabel =
-        mode === "budget" ? "FROM AD BUDGET" : mode === "leads" ? "FROM TARGET LEADS" : "FROM CLOSED DEALS";
+      const modeLabel = isZh
+        ? (mode === "budget" ? "按广告预算推算" : mode === "leads" ? "按目标询盘推算" : "按目标成交推算")
+        : (mode === "budget" ? "FROM AD BUDGET" : mode === "leads" ? "FROM TARGET LEADS" : "FROM CLOSED DEALS");
       resBadge.textContent = `${segUpper} · ${modeLabel}`;
 
-      const leadUnit = isB2B ? "qualified leads" : "leads";
+      const leadUnit = isZh
+        ? (isB2B ? "条有效询盘" : "条询盘")
+        : (isB2B ? "qualified leads" : "leads");
 
       if (mode === "budget") {
-        heroOutLabel.textContent = isB2B
-          ? "Estimated Qualified Leads & Closed Deals"
-          : "Estimated Monthly Leads & Closed Deals";
-        heroOutVal.textContent = `${fmtDec(qualified)} ${isB2B ? "SQLs" : "leads"} · ${fmtDec(deals)} deals`;
-        heroOutSub.innerHTML = `Indicative range (±25%): <strong>${fmtDec(qualified * 0.75)} – ${fmtDec(qualified * 1.25)} ${leadUnit}</strong> &amp; <strong>${fmtDec(deals * 0.75)} – ${fmtDec(deals * 1.25)} deals</strong> on <strong>${fmtRM(budget)}</strong>/mo ad spend.`;
+        heroOutLabel.textContent = isZh
+          ? (isB2B ? "预估每月有效询盘与成交单数" : "预估每月询盘与成交单数")
+          : (isB2B ? "Estimated Qualified Leads & Closed Deals" : "Estimated Monthly Leads & Closed Deals");
+        heroOutVal.textContent = isZh
+          ? `${fmtDec(qualified)} ${isB2B ? "条 SQL" : "条询盘"} · ${fmtDec(deals)} 单成交`
+          : `${fmtDec(qualified)} ${isB2B ? "SQLs" : "leads"} · ${fmtDec(deals)} deals`;
+        heroOutSub.innerHTML = isZh
+          ? `参考浮动区间（±25%）：<strong>${fmtDec(qualified * 0.75)} – ${fmtDec(qualified * 1.25)} ${leadUnit}</strong>与 <strong>${fmtDec(deals * 0.75)} – ${fmtDec(deals * 1.25)} 单成交</strong>（每月广告费 <strong>${fmtRM(budget)}</strong>）。`
+          : `Indicative range (±25%): <strong>${fmtDec(qualified * 0.75)} – ${fmtDec(qualified * 1.25)} ${leadUnit}</strong> &amp; <strong>${fmtDec(deals * 0.75)} – ${fmtDec(deals * 1.25)} deals</strong> on <strong>${fmtRM(budget)}</strong>/mo ad spend.`;
       } else if (mode === "leads") {
-        heroOutLabel.textContent = "Estimated Monthly Ad Budget Needed";
-        heroOutVal.textContent = `${fmtRM(budget)} / mo`;
-        heroOutSub.innerHTML = `Indicative range (±25%): <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}/mo</strong> media spend to generate ~<strong>${fmtDec(qualified)} ${leadUnit}</strong> and ~<strong>${fmtDec(deals)} closed deals</strong>.`;
+        heroOutLabel.textContent = isZh ? "预估每月所需广告预算" : "Estimated Monthly Ad Budget Needed";
+        heroOutVal.textContent = isZh ? `${fmtRM(budget)} / 月` : `${fmtRM(budget)} / mo`;
+        heroOutSub.innerHTML = isZh
+          ? `参考浮动区间（±25%）：每月需约 <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}</strong> 广告费，以带来约 <strong>${fmtDec(qualified)} ${leadUnit}</strong>与 <strong>${fmtDec(deals)} 单成交</strong>。`
+          : `Indicative range (±25%): <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}/mo</strong> media spend to generate ~<strong>${fmtDec(qualified)} ${leadUnit}</strong> and ~<strong>${fmtDec(deals)} closed deals</strong>.`;
       } else {
-        heroOutLabel.textContent = "Estimated Monthly Ad Budget Needed";
-        heroOutVal.textContent = `${fmtRM(budget)} / mo`;
-        heroOutSub.innerHTML = `Indicative range (±25%): <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}/mo</strong> media spend (~<strong>${fmtDec(qualified)} ${leadUnit}</strong> needed for <strong>${fmtDec(deals)} closed deals</strong>).`;
+        heroOutLabel.textContent = isZh ? "预估每月所需广告预算" : "Estimated Monthly Ad Budget Needed";
+        heroOutVal.textContent = isZh ? `${fmtRM(budget)} / 月` : `${fmtRM(budget)} / mo`;
+        heroOutSub.innerHTML = isZh
+          ? `参考浮动区间（±25%）：每月需约 <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}</strong> 广告费（达成 <strong>${fmtDec(deals)} 单成交</strong>约需 <strong>${fmtDec(qualified)} ${leadUnit}</strong>）。`
+          : `Indicative range (±25%): <strong>${fmtRM(budget * 0.75)} – ${fmtRM(budget * 1.25)}/mo</strong> media spend (~<strong>${fmtDec(qualified)} ${leadUnit}</strong> needed for <strong>${fmtDec(deals)} closed deals</strong>).`;
       }
 
       outBudget.textContent = fmtRM(budget);
       outClicks.textContent = fmtInt(clicks);
-      rateCpc.textContent = `At ${fmtRM2(cpc)} avg CPC`;
-      nameEnquiries.textContent = isB2B ? "Raw Enquiries" : "Estimated Leads / Enquiries";
+      rateCpc.textContent = isZh ? `按平均 CPC ${fmtRM2(cpc)} 估算` : `At ${fmtRM2(cpc)} avg CPC`;
+      nameEnquiries.textContent = isZh
+        ? (isB2B ? "原始询问数" : "预估询盘 / 询问数")
+        : (isB2B ? "Raw Enquiries" : "Estimated Leads / Enquiries");
       outEnquiries.textContent = fmtDec(enquiries);
-      rateCvr.textContent = `At ${cvr.toFixed(1)}% landing page CVR`;
+      rateCvr.textContent = isZh ? `按 ${cvr.toFixed(1)}% 落地页转化率估算` : `At ${cvr.toFixed(1)}% landing page CVR`;
       outQual.textContent = fmtDec(qualified);
-      rateQual.textContent = `At ${Math.round(qual)}% ICP qualification rate`;
+      rateQual.textContent = isZh ? `按 ${Math.round(qual)}% 有效询盘率估算` : `At ${Math.round(qual)}% ICP qualification rate`;
       outDeals.textContent = fmtDec(deals);
-      rateClose.textContent = `At ${Math.round(close)}% ${isB2B ? "SQL-to-deal" : "lead-to-deal"} close rate`;
+      rateClose.textContent = isZh
+        ? `按 ${Math.round(close)}% ${isB2B ? "有效询盘成交率" : "询盘到成交率"}估算`
+        : `At ${Math.round(close)}% ${isB2B ? "SQL-to-deal" : "lead-to-deal"} close rate`;
 
-      lblCpl.textContent = isB2B ? "Est. Cost / Qualified Lead" : "Est. Cost / Lead (CPL)";
+      lblCpl.textContent = isZh
+        ? (isB2B ? "预估单条有效询盘成本" : "预估单条询盘成本 (CPL)")
+        : (isB2B ? "Est. Cost / Qualified Lead" : "Est. Cost / Lead (CPL)");
       outCpl.textContent = fmtRM(cpl);
       outCpa.textContent = fmtRM(cpa);
 
@@ -608,21 +652,33 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
         outRoas.textContent = `${roas.toFixed(1)}x`;
       }
 
-      const goalText =
-        mode === "budget"
-          ? `Budget ${fmtRM(budget)}/mo → est. ${fmtDec(qualified)} ${leadUnit} & ${fmtDec(deals)} deals`
-          : mode === "leads"
-            ? `Target ${fmtDec(qualified)} ${leadUnit}/mo → est. budget ${fmtRM(budget)}/mo & ${fmtDec(deals)} deals`
-            : `Target ${fmtDec(deals)} closed deals/mo → est. ${fmtDec(qualified)} ${leadUnit} & budget ${fmtRM(budget)}/mo`;
+      if (isZh) {
+        const goalText =
+          mode === "budget"
+            ? `每月广告预算 ${fmtRM(budget)} → 预估 ${fmtDec(qualified)} ${leadUnit}、${fmtDec(deals)} 单成交`
+            : mode === "leads"
+              ? `目标每月 ${fmtDec(qualified)} ${leadUnit} → 预估广告预算 ${fmtRM(budget)}/月、${fmtDec(deals)} 单成交`
+              : `目标每月 ${fmtDec(deals)} 单成交 → 预估需 ${fmtDec(qualified)} ${leadUnit}、广告预算 ${fmtRM(budget)}/月`;
+        const assumpText = isB2B
+          ? `CPC ${fmtRM2(cpc)}、转化率 ${cvr.toFixed(1)}%、有效率 ${Math.round(qual)}%、成交率 ${Math.round(close)}%`
+          : `CPC ${fmtRM2(cpc)}、转化率 ${cvr.toFixed(1)}%、成交率 ${Math.round(close)}%`;
+        latestWaMessage = `你好 Wayne，我在 wayneomni.com 用了 ${segUpper} 广告预算计算器（${goalText}；假设条件：${assumpText}）。我知道这些只是参考估算，方便聊聊并帮我看看我这个行业的真实市场数据吗？`;
+      } else {
+        const goalText =
+          mode === "budget"
+            ? `Budget ${fmtRM(budget)}/mo → est. ${fmtDec(qualified)} ${leadUnit} & ${fmtDec(deals)} deals`
+            : mode === "leads"
+              ? `Target ${fmtDec(qualified)} ${leadUnit}/mo → est. budget ${fmtRM(budget)}/mo & ${fmtDec(deals)} deals`
+              : `Target ${fmtDec(deals)} closed deals/mo → est. ${fmtDec(qualified)} ${leadUnit} & budget ${fmtRM(budget)}/mo`;
+        const assumpText = isB2B
+          ? `CPC ${fmtRM2(cpc)}, CVR ${cvr.toFixed(1)}%, Qual ${Math.round(qual)}%, Close ${Math.round(close)}%`
+          : `CPC ${fmtRM2(cpc)}, CVR ${cvr.toFixed(1)}%, Close ${Math.round(close)}%`;
+        latestWaMessage = `Hi Wayne, I used the ${segUpper} Ad Budget Calculator on wayneomni.com (${goalText}; assumptions: ${assumpText}). I know these are reference estimates only — can we consult and check real market numbers for my industry?`;
+      }
 
-      const assumpText = isB2B
-        ? `CPC ${fmtRM2(cpc)}, CVR ${cvr.toFixed(1)}%, Qual ${Math.round(qual)}%, Close ${Math.round(close)}%`
-        : `CPC ${fmtRM2(cpc)}, CVR ${cvr.toFixed(1)}%, Close ${Math.round(close)}%`;
-
-      latestWaMessage = `Hi Wayne, I used the ${segUpper} Ad Budget Calculator on wayneomni.com (${goalText}; assumptions: ${assumpText}). I know these are reference estimates only — can we consult and check real market numbers for my industry?`;
       waMsgText.textContent = latestWaMessage;
       waLink.href = `${whatsappBase}?text=${encodeURIComponent(latestWaMessage)}`;
-      contactLink.href = `/contact/?service=paid-media&audience=${segUpper}#audit`;
+      contactLink.href = `${isZh ? "/zh/contact/" : "/contact/"}?service=paid-media&audience=${segUpper}#audit`;
     };
 
     const parseNumeric = (raw: string): number => {
@@ -706,9 +762,9 @@ const defaultWaHref = `${whatsappBase}?text=${encodeURIComponent(defaultWaMessag
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(latestWaMessage).catch(() => {});
       }
-      copyBtn.textContent = "Copied";
+      copyBtn.textContent = isZh ? "已复制" : "Copied";
       window.setTimeout(() => {
-        copyBtn.textContent = "Copy";
+        copyBtn.textContent = isZh ? "复制" : "Copy";
       }, 1800);
     });
 

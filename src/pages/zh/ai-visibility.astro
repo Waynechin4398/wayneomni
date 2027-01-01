@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pages from "../../data/pages.zh.json";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import site from "../../data/site.json";
+
+const work = [
+  { title: "找出买家真正会问的问题", copy: "梳理客户在挑供应商之前，会在 Google 搜索和问 AI 助手的所有关键问题，涵盖英文、中文和马来文。" },
+  { title: "检查 AI 现在推荐谁", copy: "记录针对这些问题，ChatGPT、Gemini、Perplexity 和 Google AI Overviews 目前提到了哪些同行，以及它们引用了哪些来源。" },
+  { title: "把网站技术基础修扎实", copy: "确保搜索引擎和 AI 爬虫顺畅读懂你的网站：清晰结构、快速加载、Schema 结构化数据与完整的 Google 商家档案。" },
+  { title: "发布直接给答案的内容", copy: "撰写专门页面、FAQ 和对比指南，用真实事实、具体说明和清晰结构把问题答透，让 AI 助手愿意直接引用你。" },
+  { title: "建立站外的品牌提及", copy: "AI 生成答案很依赖行业目录、客户评价、媒体报道和社区讨论。我们会帮你补齐品牌该出现的外部阵地。" },
+  { title: "定期追踪并迭代更新", copy: "搜索代理按固定节奏复查排名和 AI 回答内容，一旦市场和答案有变动，马上更新页面补位。" },
+];
+
+const faqs = [
+  { question: "SEO、AEO 和 GEO 有什么区别？", answer: "SEO（搜索引擎优化）让你的网页在 Google 搜索结果排到前面；AEO（答案引擎优化）把内容结构化，让它直接出现在精选摘要或 Google AI Overviews 里；GEO（生成式引擎优化）则提升 ChatGPT、Gemini、Perplexity 等 AI 助手在回答买家提问时提到或推荐你品牌的几率。" },
+  { question: "为什么 AI 搜索对我的生意很重要？", answer: "越来越多买家在打开任何网站之前，会先问 AI 助手「推荐哪几家公司」。如果 AI 不认识你，或者只介绍了你的竞争对手，你在客户开始比较之前就已经被排除在外了。" },
+  { question: "你们能保证 ChatGPT 一定推荐我的公司吗？", answer: "不能，也没有人能诚实保证这一点。AI 的回答会随着问法、用词和时间而变化。能做到的是让你的品牌更容易被搜索引擎和 AI 模型找到、看懂并信任，然后持续追踪曝光频率并不断优化。" },
+  { question: "GEO 会取代 SEO 吗？", answer: "不会。扎实的 SEO 依然是地基，因为 AI 助手高度依赖已经排在前面且结构清晰的网页。AEO 和 GEO 是建在 SEO 基础之上的加分项。" },
+  { question: "大概多久能看到效果？", answer: "技术修复和 Google 商家档案优化通常几周内就能看到变化；关键词排名和 AI 品牌提及则需要持续发布高质量内容，一般几个月逐步起效，具体取决于行业竞争度。" },
+  { question: "开工前你需要我提供什么？", answer: "你的网站网址、核心业务与服务区域，以及你在意的竞争对手。如果能提供 Search Console 和 Google 商家档案权限会更有帮助，但第一次检查并不强制要求。" },
+];
+---
+<BaseLayout lang="zh" title={pages.aiVisibility.title} description={pages.aiVisibility.description}>
+  <PageHero eyebrow="搜索代理 · SEO · AEO · GEO" title="成为 AI 直接推荐的答案。" intro="你的下一位客户，可能在看到搜索结果之前就已经先问了 ChatGPT 或 Google AI Overview。AI 搜索可见度帮你把 Google 和 AI 助手变成自然流量询盘来源：让客户找得到你、看懂你、并被 AI 推荐。它与我们的 SEO 管理和付费广告相辅相成。" />
+
+  <section class="section plain-section" aria-labelledby="terms-title">
+    <SectionIntro number="01" eyebrow="搜索的三个层级" title="排上去、答出来、被推荐。" copy="搜索早就不再只是十条蓝色链接。这三层环环相扣，但很多代理至今只做第一层。" />
+    <h2 id="terms-title" class="sr-only">SEO、AEO 与 GEO 说明</h2>
+    <div class="visibility-terms">
+      <article data-reveal="fade-up">
+        <span>第 01 层</span>
+        <strong>SEO</strong>
+        <h3>搜索引擎优化</h3>
+        <p>当客户在 Google 搜你卖的产品或服务时，让你的网站排在前面。这依然是一切的根基。</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay="60">
+        <span>第 02 层</span>
+        <strong>AEO</strong>
+        <h3>答案引擎优化</h3>
+        <p>把内容整理成清晰直接的问答结构，争取成为精选摘要、语音搜索和 Google AI Overviews 的直接答案。</p>
+      </article>
+      <article class="is-accent" data-reveal="fade-up" data-reveal-delay="120">
+        <span>第 03 层</span>
+        <strong>GEO</strong>
+        <h3>生成式引擎优化</h3>
+        <p>让 ChatGPT、Gemini 和 Perplexity 等 AI 助手认识你的品牌、准确描述你的服务，并在买家求推荐时提到你。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="visibility-work-title">
+    <SectionIntro number="02" eyebrow="搜索代理的工作" title="六件事，持续循环执行。" copy="搜索代理负责日常监测和内容起草；每一篇公开发布的页面和关于你生意的事实陈述，都会先经过 Wayne 审核。" />
+    <h2 id="visibility-work-title" class="sr-only">工作内容包括</h2>
+    <ul class="check-list">
+      {work.map((item) => (
+        <li data-reveal="fade-up"><h3>{item.title}</h3><p>{item.copy}</p></li>
+      ))}
+    </ul>
+    <div class="agent-team-foot">
+      <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="ai_visibility">预约 AI 搜索可见度检查 <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/zh/services/seo-management/">查看完整 SEO 管理服务 <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/zh/ai-agents/">认识整支 AI 代理团队 <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/zh/insights/ai-search-visibility-check-malaysia/">先做 30 分钟免费自查 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <FaqBlock lang="zh" faqs={faqs} eyebrow="SEO、AEO 与 GEO 常见问题" title="关于 AI 搜索的直白回答。" />
+
+  <CtaBand lang="zh" eyebrow="AI 搜索可见度检查" title="AI 现在怎么介绍你的公司？" copy="把你的网站和主打业务发给我。我帮你查一下你在 Google 和 AI 回答里的表现，并告诉你最该先改哪几项。" />
+</BaseLayout>

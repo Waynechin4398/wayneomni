@@ -233,9 +233,11 @@
     const nav = document.querySelector<HTMLElement>("#mobile-nav");
     if (!toggle || !nav) return;
     const preview = nav.querySelector<HTMLElement>("[data-menu-preview]");
+    const openLabel = toggle.dataset.labelOpen ?? "Menu";
+    const closeLabel = toggle.dataset.labelClose ?? "Close";
     const close = (restoreFocus = false) => {
       toggle.setAttribute("aria-expanded", "false");
-      toggle.textContent = "Menu";
+      toggle.textContent = openLabel;
       nav.classList.remove("open");
       nav.setAttribute("aria-hidden", "true");
       nav.inert = true;
@@ -244,7 +246,7 @@
     };
     const open = () => {
       toggle.setAttribute("aria-expanded", "true");
-      toggle.textContent = "Close";
+      toggle.textContent = closeLabel;
       nav.classList.add("open");
       nav.setAttribute("aria-hidden", "false");
       nav.inert = false;
@@ -286,10 +288,11 @@
   };
 
   const syncActiveNav = () => {
-    const path = window.location.pathname;
-    document.querySelectorAll<HTMLAnchorElement>(".site-header a[href]").forEach((link) => {
-      const target = new URL(link.href).pathname;
-      const current = target !== "/" && (path === target || path.startsWith(`${target}/`));
+    const normalize = (p: string) => (p.endsWith("/") ? p : `${p}/`);
+    const path = normalize(window.location.pathname);
+    document.querySelectorAll<HTMLAnchorElement>(".site-header a[href]:not(.lang-switch)").forEach((link) => {
+      const target = normalize(new URL(link.href).pathname);
+      const current = target !== "/" && target !== "/zh/" && (path === target || path.startsWith(target));
       if (current) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
     });

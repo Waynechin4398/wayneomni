@@ -1,0 +1,294 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import pages from "../../../data/pages.zh.json";
+import PageHero from "../../../components/PageHero.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+
+const insights = (await getCollection("insightsZh", ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf());
+
+const categorySlug = (category: string) =>
+  encodeURIComponent(category.trim().toLowerCase());
+
+const categoryCounts = insights.reduce((counts, insight) => {
+  counts.set(insight.data.category, (counts.get(insight.data.category) ?? 0) + 1);
+  return counts;
+}, new Map<string, number>());
+
+const categories = [...categoryCounts.entries()]
+  .sort(([categoryA, countA], [categoryB, countB]) => countB - countA || categoryA.localeCompare(categoryB, "zh-Hans"))
+  .map(([label, count]) => ({ label, count, slug: categorySlug(label) }));
+
+const dateFormatter = new Intl.DateTimeFormat("zh-CN", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+<BaseLayout lang="zh" title={pages.insights.title} description={pages.insights.description}>
+  <PageHero
+    eyebrow="实战笔记"
+    title="写给老板的营销实战指南。"
+    intro="挑一个你正在关心的话题，或者浏览最新的获客、转化与广告投放实用文章。"
+  />
+
+  <section class="insights-browser" aria-labelledby="insights-browser-title" data-insights-browser data-lang="zh">
+    <header class="insights-browser-head">
+      <div>
+        <span class="eyebrow">文章索引</span>
+        <h2 id="insights-browser-title">从你现在要做的决定开始看。</h2>
+      </div>
+      <p>每一篇文章都为了帮你诊断真实的营销问题——不堆术语，不灌水。</p>
+    </header>
+
+    <div class="insight-filter-shell">
+      <div class="insight-filter-meta">
+        <strong>按分类筛选</strong>
+        <span aria-live="polite" data-filter-status>{insights.length} 篇文章 · 全部主题</span>
+      </div>
+      <div class="insight-filters" role="group" aria-label="按分类筛选文章">
+        <button type="button" aria-pressed="true" data-insight-filter="all">
+          <span>全部主题</span><b>{String(insights.length).padStart(2, "0")}</b>
+        </button>
+        {categories.map((category) => (
+          <button type="button" aria-pressed="false" data-insight-filter={category.slug}>
+            <span>{category.label}</span><b>{String(category.count).padStart(2, "0")}</b>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="insight-grid" id="insight-grid" data-insight-grid data-visible-count={insights.length}>
+      {insights.map((insight, index) => (
+        <a
+          class:list={["insight-card", { "is-lead": index === 0 }]}
+          href={`/zh/insights/${insight.id}/`}
+          data-insight-card
+          data-category={categorySlug(insight.data.category)}
+        >
+          <div class="insight-card-top">
+            <span>{insight.data.category}</span>
+            <b>{String(index + 1).padStart(2, "0")}</b>
+          </div>
+          <div class="insight-card-copy">
+            <time datetime={insight.data.publishDate.toISOString()}>{dateFormatter.format(insight.data.publishDate)}</time>
+            <h2>{insight.data.title}</h2>
+            <p>{insight.data.excerpt}</p>
+          </div>
+          <span class="insight-card-link">阅读全文 <b aria-hidden="true">↗</b></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand lang="zh" />
+</BaseLayout>
+
+<script>
+  const initializeInsightFiltersZh = () => {
+    const browser = document.querySelector<HTMLElement>("[data-insights-browser]");
+    if (!browser || browser.dataset.filterReady === "true") return;
+    browser.dataset.filterReady = "true";
+    const buttons = [...browser.querySelectorAll<HTMLButtonElement>("[data-insight-filter]")];
+    const cards = [...browser.querySelectorAll<HTMLElement>("[data-insight-card]")];
+    const grid = browser.querySelector<HTMLElement>("[data-insight-grid]");
+    const bar = browser.querySelector<HTMLElement>(".insight-filter-shell");
+    const status = browser.querySelector<HTMLElement>("[data-filter-status]");
+    const validFilters = new Set(buttons.map((button) => button.dataset.insightFilter));
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const applyFilter = async (requestedFilter: string, updateHistory = false) => {
+      const filter = validFilters.has(requestedFilter) ? requestedFilter : "all";
+      const visibleCards = cards.filter((card) => filter === "all" || card.dataset.category === filter);
+      const activeButton = buttons.find((button) => button.dataset.insightFilter === filter);
+      const activeLabel = activeButton?.querySelector("span")?.textContent?.trim() ?? "全部主题";
+
+      const outgoing = cards.filter((card) => !card.hidden && !visibleCards.includes(card));
+      if (updateHistory && !reduced.matches) await Promise.allSettled(outgoing.map((card) => card.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }], { duration: 150 }).finished));
+      const first = new Map(cards.filter((card) => !card.hidden).map((card) => [card, card.getBoundingClientRect()]));
+      const scrolledIntoList = updateHistory && grid && bar && grid.getBoundingClientRect().top < bar.getBoundingClientRect().bottom - 1;
+      cards.forEach((card) => {
+        const visible = visibleCards.includes(card);
+        card.toggleAttribute("hidden", !visible);
+        card.classList.remove("is-lead");
+      });
+      visibleCards[0]?.classList.add("is-lead");
+      if (scrolledIntoList) {
+        first.clear();
+        grid.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+      if (updateHistory && !reduced.matches) visibleCards.forEach((card, index) => {
+        const before = first.get(card);
+        const after = card.getBoundingClientRect();
+        const dx = before ? before.left - after.left : 0;
+        const dy = before ? before.top - after.top : 18;
+        card.animate([{ opacity: before ? 1 : 0, transform: `translate(${dx}px,${dy}px)` }, { opacity: 1, transform: "none" }], { duration: 420, delay: index * 40, easing: "cubic-bezier(.22,1,.36,1)" });
+      });
+
+      buttons.forEach((button) => {
+        const selected = button.dataset.insightFilter === filter;
+        button.setAttribute("aria-pressed", String(selected));
+        button.classList.toggle("active", selected);
+      });
+
+      if (grid) grid.dataset.visibleCount = String(visibleCards.length);
+      if (status) status.textContent = `${visibleCards.length} 篇文章 · ${activeLabel}`;
+
+      if (updateHistory) {
+        const url = new URL(window.location.href);
+        if (filter === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", filter);
+        window.history.pushState({ insightCategory: filter }, "", url);
+
+        const analyticsWindow = window as Window & {
+          gtag?: (command: "event", eventName: string, parameters: Record<string, string | number>) => void;
+        };
+        analyticsWindow.gtag?.("event", "insights_filter", {
+          insight_category: filter,
+          visible_articles: visibleCards.length,
+        });
+      }
+    };
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => void applyFilter(button.dataset.insightFilter ?? "all", true));
+    });
+
+    window.addEventListener("popstate", () => {
+      void applyFilter(new URL(window.location.href).searchParams.get("category") ?? "all");
+    });
+
+    void applyFilter(new URL(window.location.href).searchParams.get("category") ?? "all");
+  };
+  document.addEventListener("astro:page-load", initializeInsightFiltersZh);
+  if (document.readyState !== "loading") initializeInsightFiltersZh();
+</script>
+
+<style>
+  .insights-browser { background: var(--paper); }
+  .insights-browser-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, .7fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: end;
+    padding: clamp(4rem, 8vw, 7rem) var(--pad);
+    border-bottom: 2px solid var(--ink);
+  }
+  .insights-browser-head h2 {
+    max-width: 14ch;
+    margin: 1.2rem 0 0;
+    font: 800 clamp(2.4rem, 4.8vw, 4.8rem)/1.1 var(--display);
+    letter-spacing: -.02em;
+  }
+  .insights-browser-head > p { max-width: 47ch; margin: 0; color: var(--muted); }
+
+  .insight-filter-shell {
+    z-index: 20;
+    top: 88px;
+    padding: 1rem var(--pad);
+    background: rgba(242, 241, 236, .94);
+    border-bottom: 2px solid var(--ink);
+    backdrop-filter: blur(16px);
+  }
+  .insight-filter-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: .75rem;
+    font: 500 .74rem/1 var(--mono);
+    letter-spacing: .08em;
+  }
+  .insight-filter-meta strong { color: var(--ink); }
+  .insight-filter-meta span { color: var(--muted); }
+  .insight-filters {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .insight-filters button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 40px;
+    padding: 0 .95rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--pill);
+    background: var(--white);
+    color: var(--ink);
+    font: 600 .86rem/1 var(--body);
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease;
+  }
+  .insight-filters button b { font: 500 .72rem/1 var(--mono); opacity: .75; }
+  .insight-filters button:hover,
+  .insight-filters button:focus-visible,
+  .insight-filters button.active {
+    background: var(--ink);
+    color: var(--lime);
+  }
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--pad) clamp(4rem, 7vw, 6rem);
+  }
+  .insight-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    padding: 1.6rem;
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .insight-card:hover, .insight-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 6px 6px 0 var(--lime), 6px 6px 0 2px var(--ink);
+  }
+  .insight-card.is-lead {
+    grid-column: span 2;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .insight-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    font: 500 .74rem/1 var(--mono);
+  }
+  .insight-card-top span {
+    padding: .36rem .72rem;
+    border: 1.5px solid currentColor;
+    border-radius: var(--pill);
+  }
+  .insight-card-top b { opacity: .72; }
+  .insight-card-copy time { display: block; font: 500 .76rem/1 var(--mono); color: var(--muted); margin-bottom: .75rem; }
+  .insight-card-copy h2 { margin: 0 0 .7rem; font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.25; }
+  .insight-card.is-lead .insight-card-copy h2 { font-size: clamp(1.65rem, 2.7vw, 2.35rem); }
+  .insight-card-copy p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.6; }
+  .insight-card-link { display: inline-flex; align-items: center; gap: .45rem; font: 600 .92rem/1 var(--body); }
+  .insight-card.is-lead .insight-card-link { color: var(--lime); }
+
+  @media (min-width: 901px) {
+    .insight-filter-shell { position: sticky; }
+  }
+  @media (max-width: 1020px) {
+    .insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .insight-card.is-lead { grid-column: span 2; }
+  }
+  @media (max-width: 760px) {
+    .insights-browser-head { grid-template-columns: 1fr; gap: 1.5rem; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .insight-card.is-lead { grid-column: auto; }
+  }
+</style>

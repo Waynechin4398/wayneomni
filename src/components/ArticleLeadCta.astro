@@ -1,14 +1,22 @@
 ---
 // Shown at the end of every insight: turns article readers toward a custom lead plan or consultation.
 import site from "../data/site.json";
+import siteZh from "../data/site.zh.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 ---
 <aside class="article-lead-cta" aria-labelledby="article-lead-cta-title">
-  <span>Wayne Omni · Paid Ads &amp; SEO</span>
-  <h2 id="article-lead-cta-title">Want enquiries without guessing which channel works?</h2>
-  <p>Tell me your goals, market and target customers. I’ll review your current setup across Paid Ads, SEO Management and landing pages, then recommend a custom plan scoped around what brings real enquiries.</p>
+  <span>{isZh ? "Wayne Omni · 付费广告与 SEO 管理" : "Wayne Omni · Paid Ads & SEO"}</span>
+  <h2 id="article-lead-cta-title">{isZh ? "想稳定拿询盘，不想再靠猜哪个渠道有效？" : "Want enquiries without guessing which channel works?"}</h2>
+  <p>{isZh
+    ? "告诉我你的业务目标、市场和理想客户。我会先帮你检查现有的付费广告、SEO 管理和落地页，再给出一份围绕真实询盘定制的方案。"
+    : "Tell me your goals, market and target customers. I’ll review your current setup across Paid Ads, SEO Management and landing pages, then recommend a custom plan scoped around what brings real enquiries."}</p>
   <div class="button-row">
-    <a class="button primary" href="/contact/" data-ga-event="contact_cta" data-ga-method="lead_plan" data-ga-location="article_end">Request a custom plan <span aria-hidden="true">↗</span></a>
-    <a class="button ghost" href="/calculator/" data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="article_end">Try the Ad Budget Calculator <span aria-hidden="true">↗</span></a>
-    <a class="button ghost" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="article_end">WhatsApp Wayne <span aria-hidden="true">↗</span></a>
+    <a class="button primary" href={isZh ? "/zh/contact/" : "/contact/"} data-ga-event="contact_cta" data-ga-method="lead_plan" data-ga-location="article_end">{isZh ? "定制获客方案" : "Request a custom plan"} <span aria-hidden="true">↗</span></a>
+    <a class="button ghost" href={isZh ? "/zh/calculator/" : "/calculator/"} data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="article_end">{isZh ? "试试广告预算计算器" : "Try the Ad Budget Calculator"} <span aria-hidden="true">↗</span></a>
+    <a class="button ghost" href={isZh ? siteZh.whatsappUrl : site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="article_end">{isZh ? "WhatsApp 联系 Wayne" : "WhatsApp Wayne"} <span aria-hidden="true">↗</span></a>
   </div>
 </aside>

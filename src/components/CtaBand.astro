@@ -1,8 +1,11 @@
 ---
 import site from "../data/site.json";
+import siteZh from "../data/site.zh.json";
 import GrowthCheck from "./GrowthCheck.astro";
+import type { Locale } from "../data/i18n";
 
 interface Props {
+  lang?: Locale;
   eyebrow?: string;
   title?: string;
   copy?: string;
@@ -14,17 +17,23 @@ interface Props {
   contactHref?: string;
 }
 
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 const {
-  eyebrow = "Get my lead plan",
-  title = "How many leads do you need?",
-  copy = "Tell me your goals and target customers. I’ll review your market and send a custom-scoped plan.",
+  eyebrow = isZh ? "定制获客方案" : "Get my lead plan",
+  title = isZh ? "你每个月需要多少条询盘？" : "How many leads do you need?",
+  copy = isZh
+    ? "告诉我你的业务目标和理想客户，我会先看你的市场，再给你一份量身定制的方案。"
+    : "Tell me your goals and target customers. I’ll review your market and send a custom-scoped plan.",
   serviceId,
   growthCheck = false,
   showCalculator = false,
   contactLocation,
-  contactHref = "/contact/",
+  contactHref = isZh ? "/zh/contact/" : "/contact/",
 } = Astro.props;
 const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
+const whatsappHref = isZh ? siteZh.whatsappUrl : site.whatsappUrl;
+const calcHref = isZh ? "/zh/calculator/" : "/calculator/";
 ---
 <section class:list={["cta-band", { "has-growth-check": growthCheck }]} id={growthCheck ? "growth-check" : undefined}>
   <div class="cta-copy">
@@ -42,39 +51,39 @@ const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
         data-ga-method="calendly"
         data-ga-location={ctaLocation}
       >
-        Schedule a 30-minute call <span>↗</span>
+        {isZh ? "预约 30 分钟通话" : "Schedule a 30-minute call"} <span>↗</span>
       </a>
       <a
         class="button cta-secondary"
-        href={site.whatsappUrl}
+        href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         data-ga-event="contact_whatsapp"
         data-ga-method="whatsapp"
         data-ga-location={ctaLocation}
       >
-        Message on WhatsApp <span>↗</span>
+        {isZh ? "WhatsApp 联系我" : "Message on WhatsApp"} <span>↗</span>
       </a>
       {showCalculator && (
         <a
           class="button ghost"
-          href="/calculator/"
+          href={calcHref}
           data-ga-event="calculator_cta"
           data-ga-method="calculator"
           data-ga-location={ctaLocation}
         >
-          Estimate your ad budget <span>↗</span>
+          {isZh ? "估算你的广告预算" : "Estimate your ad budget"} <span>↗</span>
         </a>
       )}
     </div>
   ) : contactLocation ? (
     <div class="cta-actions">
-      <a class="button light-button" href={contactHref} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location={contactLocation}>Contact me <span>↗</span></a>
-      <a class="button cta-secondary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={contactLocation}>Message on WhatsApp <span>↗</span></a>
+      <a class="button light-button" href={contactHref} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location={contactLocation}>{isZh ? "联系我" : "Contact me"} <span>↗</span></a>
+      <a class="button cta-secondary" href={whatsappHref} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={contactLocation}>{isZh ? "WhatsApp 联系我" : "Message on WhatsApp"} <span>↗</span></a>
     </div>
   ) : (
-    <a class="button light-button" href="/contact">Get my lead plan <span>↗</span></a>
+    <a class="button light-button" href={contactHref}>{isZh ? "定制获客方案" : "Get my lead plan"} <span>↗</span></a>
   )}
   </div>
-  {growthCheck && <GrowthCheck location="growth_check_cta" />}
+  {growthCheck && <GrowthCheck lang={lang} location="growth_check_cta" />}
 </section>

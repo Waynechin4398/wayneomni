@@ -150,10 +150,72 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
   .menu-toggle { min-height: 50px; min-width: 76px; padding: 0 1.1rem; background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
   .menu-toggle:hover { background: var(--lime); }
 }
-/* Six links, the CTA and the Menu button do not fit beside the logo here. The Menu button repeats the links, so it goes. */
-@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (max-width: 1040px) {
+/* Six links, the language switch, the CTA and the Menu button do not fit beside the logo below 1160px. The Menu button repeats the links, so it goes. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (max-width: 1160px) {
   body:not(.menu-open) .menu-toggle { display: none; }
   body:not(.menu-open) .desktop-nav { margin-right: 0; }
+}
+@media (min-width: 901px) and (max-width: 1140px) {
+  .desktop-nav { padding-left: 1rem; gap: .7rem; font-size: .84rem; }
+  .brand-wordmark { width: clamp(148px, 14vw, 190px); }
+  .nav-cta { padding: 0 .85rem; }
+}
+.header-mobile-actions { display: none; align-items: center; gap: .45rem; position: relative; z-index: 90; }
+.desktop-nav > .lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 .62rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--pill);
+  font: 500 .76rem/1 var(--mono);
+  letter-spacing: .04em;
+  background: var(--paper);
+  color: var(--ink);
+  transition: background .2s ease, color .2s ease;
+}
+.desktop-nav > .lang-switch::after { display: none; }
+.desktop-nav > .lang-switch:hover, .desktop-nav > .lang-switch:focus-visible { background: var(--ink); color: var(--lime); }
+@media (max-width: 900px) {
+  .header-mobile-actions { display: inline-flex; }
+  .header-mobile-actions .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .lang-switch-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 .78rem;
+    border: 2px solid var(--ink);
+    border-radius: var(--pill);
+    background: var(--white);
+    color: var(--ink);
+    font: 600 .76rem/1 var(--mono);
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .lang-switch-mobile:hover, .lang-switch-mobile:focus-visible { background: var(--lime); }
+}
+@media (max-width: 400px) {
+  .brand-wordmark { width: 136px; }
+  .lang-switch-mobile { padding: 0 .62rem; font-size: .72rem; }
+  .menu-toggle { min-width: 60px; padding: .5rem .65rem; }
+}
+.footer-lang { display: inline-flex; align-items: center; gap: .5rem; }
+.footer-lang a { color: inherit; text-decoration: none; }
+.footer-lang a[aria-current="page"] { color: var(--lime); font-weight: 600; }
+.footer-lang a:hover, .footer-lang a:focus-visible { color: var(--lime); text-decoration: underline; text-underline-offset: .2em; }
+html[lang="zh-Hans"] :is(.section-intro h2, .principles h2, .large-section-title, .service-section-heading h2, .service-index-intro h2, .brief-intro h2, .contact-copy h2, .about-grid h2, .detail-grid h2, .story-row h2, .page-hero h1) {
+  line-height: 1.15;
+}
+html[lang="zh-Hans"] .signal-hero-display {
+  font-size: clamp(2.6rem, 8.8vw, 8.6rem);
+  line-height: 1.06;
+  letter-spacing: -.01em;
+}
+html[lang="zh-Hans"] .value-word {
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  line-height: 1.05;
 }
 /* Reduced motion: the header stays put instead of sliding away and back, so it keeps its ground and its logo. */
 @media (prefers-reduced-motion: reduce) {

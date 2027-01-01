@@ -1,0 +1,58 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import site from "../../data/site.json";
+import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
+---
+<LegalPage
+  lang="zh"
+  title="隐私政策"
+  description="简要说明 wayneomni.com 如何处理你的个人资料，并附完整 PDPA 通知链接。"
+  updated={updatedOn("2027-01-02", "zh-CN")}
+>
+  <p>这一页简要说明本网站如何处理你的个人资料。完整内容请看 <a href="/pdpa/zh/">PDPA 个人资料保护通知</a>，我们也提供<a href="/pdpa/" hreflang="en" lang="en">英文版</a>与<a href="/pdpa/ms/" hreflang="ms" lang="ms">马来文版</a>。</p>
+  <p>Wayne Omni 是 {site.legalName}（SSM {site.ssmNumber}）对外使用的名称，由这家商号负责你的资料。文中的「我」是指经营这家商号的 Wayne。</p>
+  <p class="legal-notice"><strong>简单来说：</strong>我用你留下的资料来回复你。你的询问会存在 Cloudflare，也会用电邮发给我，并由 AI 模型写一份摘要给我。其中一部分处理在马来西亚以外进行。你随时可以要求查看、更正或删除你的资料。</p>
+
+  <h2>我收集什么</h2>
+  <ul>
+    <li><strong>联系页面表单（英文和中文）：</strong>你的名字、电邮地址和留言，以及你选填的其他信息。</li>
+    <li><strong>五金店表单（中文页）：</strong>你的称呼、WhatsApp 号码和店的地区，以及你选填的最想多卖的产品。</li>
+    <li><strong>AI 营销团队页面表单（英文和中文）：</strong>你的称呼、WhatsApp 号码和你的生意卖什么，以及你选填的每月大概广告预算。</li>
+    <li><strong>送出任何表单时自动附上：</strong>日期与时间、你勾选同意的记录、你从哪一页送出表单、你最初怎样来到本网站、所在国家、浏览器类型，以及转换成代码（hash）的 IP 地址。</li>
+    <li><strong>WhatsApp、电邮、电话和 Calendly：</strong>你在这些渠道发给我或告诉我的内容。</li>
+    <li><strong>你浏览网站时：</strong>你看过哪些页面、点了哪些按钮和链接，以及设备和地区的大概信息。具体存放在浏览器里的项目见<a href="/zh/cookies/">Cookie 政策</a>。</li>
+  </ul>
+
+  <h2>我为什么使用这些资料</h2>
+  <p>我用这些资料来回复你、安排通话或见面、准备建议书、在合作期间执行工作并保存业务记录。我也会用它们来{pixelId && "了解哪些广告带来询问、"}拦截垃圾讯息、改进网站以及履行法律责任。送出表单不会让你订阅任何宣传邮件。</p>
+
+  <h2>AI 如何使用你的资料</h2>
+  <p>你送出表单后，由 Cloudflare 运行的 AI 模型会帮我写一份简短摘要、建议优先级，并起草一份回复草稿。如果你填的是五金店表单或 AI 营销团队页面表单，你的 WhatsApp 号码不会传给 AI。怎样回复由我自己决定，AI 写的内容在我看过之前不会发给你。</p>
+
+  <h2>谁会收到这些资料</h2>
+  <ul>
+    <li><strong>Cloudflare：</strong>托管网站、存放询问记录、运行 AI 模型、转发寄到我邮箱的电邮，以及统计网页浏览。</li>
+    <li><strong>Resend：</strong>把你的询问用电邮发给我；如果你用的是联系页面表单，它也会寄一份副本给你。</li>
+    <li><strong>Google：</strong>提供 Google Analytics 和我接收询问的邮箱。Google 在其页面说明了<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">它如何使用合作网站的数据</a>。你在表单里填的内容不会传给 Google Analytics。</li>
+    {pixelId && <li><strong>OpenAI：</strong>提供 ChatGPT Ads 追踪像素，让我知道 ChatGPT 上的哪些广告带来询问。它会收到网页地址、你的 IP 地址、浏览器和设备信息、其 cookie 编号、你有没有送出表单、有没有约成通话，以及有没有点击 WhatsApp、Calendly、电话或电邮链接。你在表单里填的内容不会传给 OpenAI。OpenAI 也会按照<a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">它自己的隐私政策</a>使用这些资料来运营和改进服务。</li>}
+    <li><strong>WhatsApp（Meta）和 Calendly：</strong>只有在你选择使用它们时，才会收到你的资料。</li>
+    <li><strong>专业顾问或政府机构：</strong>在为上述用途有需要或法律要求时，可能会收到。</li>
+  </ul>
+  <p>上述服务商在马来西亚以外也运行系统。<a href="/pdpa/zh/">PDPA 通知</a>详细说明了这意味着什么，以及如果你不同意可以怎么做。</p>
+
+  <h2>资料保留多久</h2>
+  <p>表单询问资料最多保留 24 个月。你随时可以要求我提前删除。</p>
+
+  <h2>你的选择和权利</h2>
+  <p>你可以要求我展示、更正或删除你的资料，停止使用它们，或停止向你发送营销信息。<a href="/pdpa/zh/">PDPA 通知</a>列明了你的全部权利、我必须在多久内答复，以及如何向个人资料保护专员投诉。</p>
+
+  <h2>联络我</h2>
+  <ul>
+    <li><strong>联络人：</strong>Wayne，Wayne Omni 创办人</li>
+    <li><strong>电话和 WhatsApp：</strong><a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+    <li><strong>电邮：</strong><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+  </ul>
+
+  <h2>政策更新</h2>
+  <p>当上述做法有变动时，我会更新这一页和顶部的日期。</p>
+</LegalPage>

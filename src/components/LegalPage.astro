@@ -2,15 +2,17 @@
 // Shared shell for /privacy/, /cookies/ and /terms/. The PDPA notice has its own shell with a language switch:
 // src/components/PdpaNotice.astro. Keep the facts on these pages in line with that notice.
 import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Locale } from "../data/i18n";
 
-interface Props { title: string; description: string; updated: string }
-const { title, description, updated } = Astro.props;
+interface Props { title: string; description: string; updated: string; lang?: Locale }
+const { title, description, updated, lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 ---
-<BaseLayout title={title} description={description} noindex>
+<BaseLayout title={title} description={description} lang={lang} noindex>
   <article class="legal legal-page">
-    <span class="eyebrow">Legal</span>
+    <span class="eyebrow">{isZh ? "法律条款" : "Legal"}</span>
     <h1>{title}</h1>
-    <p>Last updated: {updated}</p>
+    <p>{isZh ? `最后更新：${updated}` : `Last updated: ${updated}`}</p>
     <slot />
   </article>
 </BaseLayout>

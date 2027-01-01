@@ -1,9 +1,14 @@
 ---
 // FAQ list with FAQPage structured data, written answer-first for search and AI assistants.
 /** `link` turns words that already appear in the answer into a link, so the structured data keeps the same text. */
+import { HTML_LANG, type Locale } from "../data/i18n";
+
 interface Faq { question: string; answer: string; link?: { words: string; href: string } }
-interface Props { faqs: Faq[]; eyebrow?: string; title?: string; headingId?: string }
-const { faqs, eyebrow = "Questions worth asking", title = "Straight answers.", headingId = "faq-heading" } = Astro.props;
+interface Props { faqs: Faq[]; lang?: Locale; eyebrow?: string; title?: string; headingId?: string }
+const { lang = "en", faqs, eyebrow, title, headingId = "faq-heading" } = Astro.props;
+const isZh = lang === "zh";
+const resolvedEyebrow = eyebrow ?? (isZh ? "常见问题" : "Questions worth asking");
+const resolvedTitle = title ?? (isZh ? "直白回答。" : "Straight answers.");
 const around = ({ answer, link }: Faq) => {
   const at = link ? answer.lastIndexOf(link.words) : -1;
   return link && at >= 0 ? { before: answer.slice(0, at), link, after: answer.slice(at + link.words.length) } : null;
@@ -11,6 +16,7 @@ const around = ({ answer, link }: Faq) => {
 const schema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  inLanguage: HTML_LANG[lang],
   mainEntity: faqs.map((faq) => ({
     "@type": "Question",
     name: faq.question,
@@ -20,8 +26,8 @@ const schema = {
 ---
 <section class="service-faq" id="faq" aria-labelledby={headingId}>
   <div class="service-section-heading">
-    <span class="eyebrow">{eyebrow}</span>
-    <h2 id={headingId}>{title}</h2>
+    <span class="eyebrow">{resolvedEyebrow}</span>
+    <h2 id={headingId}>{resolvedTitle}</h2>
   </div>
   <div class="faq-list">
     {faqs.map((faq, index) => {

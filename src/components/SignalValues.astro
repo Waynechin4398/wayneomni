@@ -1,23 +1,33 @@
 ---
 // AIM. COUNT. MOVE. — the working principles as giant scroll-driven words
-// (Bike Bear's "Bigger / Bolder / Better" device, carrying Wayne Omni's existing principles).
-const values = [
-  { word: "Aim.", title: "You set the lead target", copy: "How many leads a month, from which customers, in which area. Everything else is built backwards from that number." },
-  { word: "Count.", title: "Agents measure every campaign", copy: "Spend, leads and lead quality are read every day, so the true cost of one enquiry is always known." },
-  { word: "Move.", title: "Money goes where leads come from", copy: "Budget shifts to the campaigns with the cheapest real leads. Wayne approves every move." },
-];
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const values = isZh
+  ? [
+      { word: "定目标。", title: "你定下询盘目标", copy: "每个月要多少条询问、找什么客户、做哪个区域。整套方案都从这个目标倒推出来。" },
+      { word: "算清楚。", title: "AI 代理每天核算每个广告系列", copy: "花费、询盘数和询盘质量每天读取，拿到一条真实询问的成本永远清清楚楚。" },
+      { word: "挪预算。", title: "钱流向真正带来询盘的地方", copy: "预算向单条真实询盘成本最低的广告系列倾斜，每一次调整都由 Wayne 亲自批准。" },
+    ]
+  : [
+      { word: "Aim.", title: "You set the lead target", copy: "How many leads a month, from which customers, in which area. Everything else is built backwards from that number." },
+      { word: "Count.", title: "Agents measure every campaign", copy: "Spend, leads and lead quality are read every day, so the true cost of one enquiry is always known." },
+      { word: "Move.", title: "Money goes where leads come from", copy: "Budget shifts to the campaigns with the cheapest real leads. Wayne approves every move." },
+    ];
 ---
 <section class="values-section" aria-labelledby="values-title" data-values>
   <div class="values-head">
-    <span class="eyebrow light">How it works</span>
-    <h2 id="values-title" data-no-stagger>Clear before clever. Evidence before ego.</h2>
+    <span class="eyebrow light">{isZh ? "运作原则" : "How it works"}</span>
+    <h2 id="values-title" data-no-stagger>{isZh ? "先把账算清，再谈创意。" : "Clear before clever. Evidence before ego."}</h2>
   </div>
   <ol class="values-list">
     {values.map((value, index) => (
       <li class="value-row">
         <span class="value-word" data-value-word data-direction={index % 2 === 0 ? "1" : "-1"} aria-hidden="true">{value.word}</span>
         <div class="value-copy" data-reveal="fade-up">
-          <b>{String(index + 1).padStart(2, "0")} — {value.word.replace(".", "")}</b>
+          <b>{String(index + 1).padStart(2, "0")} — {value.word.replace(/[。.]$/, "")}</b>
           <h3>{value.title}</h3>
           <p>{value.copy}</p>
         </div>
@@ -42,7 +52,7 @@ const values = [
       words.forEach((word) => {
         const rect = word.getBoundingClientRect();
         if (rect.bottom < -200 || rect.top > vh + 200) return;
-        const progress = (rect.top + rect.height / 2 - vh / 2) / vh; // -0.5 .. 0.5 around centre
+        const progress = (rect.top + rect.height / 2 - vh / 2) / vh;
         const direction = Number(word.dataset.direction ?? 1);
         word.style.setProperty("--shift", `${(progress * 18 * direction).toFixed(2)}vw`);
       });

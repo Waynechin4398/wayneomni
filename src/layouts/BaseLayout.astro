@@ -17,21 +17,34 @@ import InteractionLayer from "../components/InteractionLayer.astro";
 import { ClientRouter } from "astro:transitions";
 import SiteAnalytics from "../components/SiteAnalytics.astro";
 import site from "../data/site.json";
+import siteZh from "../data/site.zh.json";
+import { getHreflangLinks, HTML_LANG, OG_LOCALE, type Locale } from "../data/i18n";
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  lang?: Locale;
+  htmlLang?: string;
 }
 
 const {
-  title = `${site.brand} — ${site.descriptor}`,
-  description = "Wayne Omni is a lead generation and digital growth partner. Paid Ads, SEO Management and landing pages run daily by AI agents and approved by Wayne.",
+  lang = "en",
+  htmlLang,
+  title,
+  description,
   noindex = false,
 } = Astro.props;
+const isZh = lang === "zh";
+const resolvedHtmlLang = htmlLang ?? HTML_LANG[lang];
+const resolvedTitle = title ?? (isZh ? `${siteZh.brand} — ${siteZh.descriptor}` : `${site.brand} — ${site.descriptor}`);
+const resolvedDescription = description ?? (isZh
+  ? "Wayne Omni 是你的精准获客与数字增长伙伴。付费广告、SEO 管理与转化落地页由 AI 代理每天巡检，Wayne 亲自审核把关。"
+  : "Wayne Omni is a lead generation and digital growth partner. Paid Ads, SEO Management and landing pages run daily by AI agents and approved by Wayne.");
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const alternates = getHreflangLinks(Astro.url.pathname, Astro.site);
 const socialImage = Astro.site ? new URL("/og.png", Astro.site) : "/og.png";
-const pageTitle = title.startsWith(site.brand) ? title : `${title} — ${site.brand}`;
+const pageTitle = resolvedTitle.startsWith(site.brand) ? resolvedTitle : `${resolvedTitle} — ${site.brand}`;
 const siteUrl = Astro.site?.toString();
 const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
 const structuredData = {
@@ -45,8 +58,10 @@ const structuredData = {
       url: siteUrl,
       logo: Astro.site ? new URL("/images/icon-512.png", Astro.site).toString() : "/images/icon-512.png",
       image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
-      description: "Wayne Omni is a lead generation and digital growth company. We combine Google Ads, Meta Ads, TikTok Ads, SEO Management and landing pages, with AI agents monitoring cost per lead and search visibility daily and Wayne approving every change.",
-      slogan: site.tagline,
+      description: isZh
+        ? siteZh.schemaDescription
+        : "Wayne Omni is a lead generation and digital growth company. We combine Google Ads, Meta Ads, TikTok Ads, SEO Management and landing pages, with AI agents monitoring cost per lead and search visibility daily and Wayne approving every change.",
+      slogan: isZh ? siteZh.tagline : site.tagline,
       email: site.contactEmail,
       telephone: site.phoneE164,
       sameAs: site.sameAs,
@@ -57,21 +72,24 @@ const structuredData = {
         email: site.contactEmail,
         availableLanguage: ["English", "Chinese", "Malay"],
       },
-      knowsAbout: ["Lead generation", "B2B lead generation", "B2C lead generation", "Cost per lead optimisation", "Google Ads management", "Meta Ads management", "TikTok Ads management", "LinkedIn lead generation", "SEO management", "AI marketing agents", "Landing pages", "Conversion tracking", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)"],
+      knowsAbout: isZh
+        ? siteZh.knowsAbout
+        : ["Lead generation", "B2B lead generation", "B2C lead generation", "Cost per lead optimisation", "Google Ads management", "Meta Ads management", "TikTok Ads management", "LinkedIn lead generation", "SEO management", "AI marketing agents", "Landing pages", "Conversion tracking", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)"],
     },
     {
       "@type": "WebSite",
-      "@id": siteUrl ? `${siteUrl}#website` : "#website",
-      url: siteUrl,
+      "@id": siteUrl ? `${siteUrl}#website${isZh ? "-zh" : ""}` : `#website${isZh ? "-zh" : ""}`,
+      url: isZh && siteUrl ? new URL("/zh/", siteUrl).toString() : siteUrl,
       name: site.brand,
-      inLanguage: "en",
+      inLanguage: resolvedHtmlLang,
       publisher: { "@id": orgId },
     },
   ],
 };
+const whatsappHref = isZh ? siteZh.whatsappUrl : site.whatsappUrl;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={resolvedHtmlLang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
@@ -80,17 +98,19 @@ const structuredData = {
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <title>{pageTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={resolvedDescription} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
     <meta property="og:title" content={pageTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={resolvedDescription} />
     {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={socialImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={resolvedDescription} />
     <meta name="twitter:image" content={socialImage} />
     <meta name="theme-color" content="#d4ff3a" />
     <meta name="google-site-verification" content="hYYLKQxIv8oE0I-0RH7PoVSzFSuKoiRZzP90wQBS7u8" />
@@ -99,20 +119,20 @@ const structuredData = {
     <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
+    <a class="skip-link" href="#main-content">{isZh ? "跳到正文" : "Skip to content"}</a>
     <MotionSystem />
     <SmoothCursor />
-    <Header />
+    <Header lang={lang} />
     <main id="main-content"><slot /></main>
-    <Footer />
+    <Footer lang={lang} />
     <StaggeredText />
-    <InteractionLayer />
+    <InteractionLayer lang={lang} />
     <a
       class="whatsapp-float"
-      href={site.whatsappUrl}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Message Wayne on WhatsApp (opens in a new tab)"
+      aria-label={isZh ? "在 WhatsApp 联系 Wayne（新窗口打开）" : "Message Wayne on WhatsApp (opens in a new tab)"}
       data-ga-event="contact_whatsapp"
       data-ga-method="whatsapp"
       data-ga-location="floating_button"

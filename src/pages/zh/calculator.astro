@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/calculator.css";
+import LeadCalculator from "../../components/LeadCalculator.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import pages from "../../data/pages.zh.json";
+
+const siteUrl = Astro.site?.toString();
+const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
+const pageUrl = Astro.site ? new URL("/zh/calculator/", Astro.site).toString() : undefined;
+
+const webAppSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "B2C 与 B2B 广告预算与询盘计算器",
+  url: pageUrl,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Any",
+  isAccessibleForFree: true,
+  inLanguage: "zh-Hans",
+  description: pages.calculator.description,
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "MYR",
+  },
+  provider: { "@id": orgId },
+};
+
+const faqs = [
+  {
+    question: "计算器估算的预算里包含 Wayne Omni 的服务费吗？",
+    answer:
+      "不包含。计算器里所有的 RM 数字都只代表投放在 Google Ads、Meta Ads 或 TikTok Ads 等平台的纯广告费。我的服务费和一次性账户设定费另外计算，全部公开在收费页面。",
+    link: { words: "收费页面", href: "/zh/pricing/" },
+  },
+  {
+    question: "为什么 B2B 计算器多了一个「有效询盘率」？",
+    answer:
+      "跑 B2B 广告时，原始询问里往往会混进学生、求职者、体量太小或不在服务区域的咨询，不符合你的理想客户条件（ICP）。把原始询问和真正有效的 B2B 询盘（SQL）分开算，才能看到更接近现实的单条有效询盘成本和成交成本。",
+  },
+  {
+    question: "里面预填的马来西亚参考值，代表我这个行业一定能做到吗？",
+    answer:
+      "不是——它们只是用来展示「广告费、点击数、询盘、成交」之间怎么换算的参考假设。真实的单次点击成本（CPC）、落地页转化率和单条询盘成本会因行业、城市、卖点和竞争激烈程度差异很大，不能当作预测或承诺。",
+  },
+  {
+    question: "在投入广告预算之前，Wayne Omni 怎么帮我做行业调研？",
+    answer:
+      "在建议预算之前，我会先查你目标区域的真实搜索需求和点击单价，看同行的广告和落地页，检视你的卖点定位，并确认询盘怎么追踪和跟进。之后再按你的市场给你一份切合实际的建议。",
+  },
+  {
+    question: "刚开始投付费广告，每个月该准备多少预算？",
+    answer:
+      "起步预算取决于你行业的点击单价，以及每个月需要多少点击才能累积出足够让广告系统学习的转化数据。如果点击很贵、预算一周只能买到零星几个点击，系统优化会很慢，表现也容易忽高忽低。",
+  },
+  {
+    question: "为什么计算器会显示一个 ±25% 的浮动区间？",
+    answer:
+      "付费广告竞价会受季节淡旺季、同行加价、素材疲劳度、落地页清晰度和销售回复速度影响。用 ±25% 的区间提前规划，能帮你在开跑前先算好现金流和销售承接能力；开跑后再靠每天追踪和优化把表现逐步拉稳。",
+  },
+];
+
+const researchFactors = [
+  {
+    number: "01",
+    title: "搜索需求与点击单价差异",
+    copy: "高客单价行业（如牙科、装修、专科医疗或工业 B2B）的商业关键词点击费用，往往比一般消费服务高出好几倍。",
+  },
+  {
+    number: "02",
+    title: "巴生谷与二线城市竞争度",
+    copy: "即使卖的是同一种服务，在吉隆坡、八打灵再也或槟城等竞争密集区域投广告，竞价通常比其他城镇高得多。",
+  },
+  {
+    number: "03",
+    title: "落地页阻力与卖点清晰度",
+    copy: "手机加载速度、本地实证、清楚的下一步指引和顺畅的 WhatsApp/表单入口，往往能让同一批广告流量带来 2 到 3 倍的转化差距。",
+  },
+  {
+    number: "04",
+    title: "销售回复速度与筛选效率",
+    copy: "几分钟内回复新询盘，而不是隔好几个小时才回，以及尽早筛出 B2B 决策人，对最终成交率的影响不亚于广告后台的任何操作。",
+  },
+];
+---
+<BaseLayout lang="zh" title={pages.calculator.title} description={pages.calculator.description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(webAppSchema)} />
+
+  <section class="page-hero calc-hero" data-page-hero>
+    <span class="eyebrow">免费工具 · B2C 与 B2B 广告预算计算器</span>
+    <h1>花钱投广告前，先把账算清楚。</h1>
+    <p>从你的每月广告预算、目标询盘数或目标成交单数出发，调整预填的马来西亚市场参考假设，马上看到点击、询问和成交之间怎么换算——算完直接 WhatsApp 我，拿一份针对你行业的真实市场调研。</p>
+  </section>
+
+  <LeadCalculator lang="zh" />
+
+  <section class="section calc-formulas" id="formulas" aria-labelledby="formulas-heading">
+    <div class="section-intro">
+      <div>
+        <span class="section-number">02</span>
+        <span class="eyebrow">公式全透明</span>
+      </div>
+      <div>
+        <h2 id="formulas-heading">背后的算法长什么样。</h2>
+        <p>没有任何黑箱系数。这一页的每一个数字都按透明的付费广告漏斗公式算出，让你清楚看见每个估算背后的假设。</p>
+      </div>
+    </div>
+
+    <div class="calc-formula-grid">
+      <article class="calc-formula-card">
+        <span>B2C · 三步漏斗</span>
+        <h3>直接面向个人消费者询盘</h3>
+        <p>适合本地诊所、家居服务、教育培训与消费品业务——客户留下询问后直接进入预约或销售跟进。</p>
+        <div class="calc-formula-code">
+          点击数 = 广告预算 ÷ 平均 CPC<br />
+          询盘数 = 点击数 × 落地页转化率<br />
+          成交单数 = 询盘数 × 成交率<br />
+          单条询盘成本 (CPL) = 广告预算 ÷ 询盘数
+        </div>
+      </article>
+
+      <article class="calc-formula-card is-accent">
+        <span>B2B · 四步漏斗</span>
+        <h3>有效商机与决策人筛选 (SQL)</h3>
+        <p>额外加入「有效询盘率」，让 B2B 团队按真正对口的企业决策人对话来编预算，而不只看总表单数。</p>
+        <div class="calc-formula-code">
+          点击数 = 广告预算 ÷ 平均 CPC<br />
+          原始询问 = 点击数 × 转化率<br />
+          有效询盘 (SQL) = 原始询问 × 有效率<br />
+          成交单数 = SQL × 成交率
+        </div>
+      </article>
+
+      <article class="calc-formula-card">
+        <span>模式 B 与 C · 目标倒推</span>
+        <h3>从你要的结果反推预算</h3>
+        <p>当你输入每月想拿到的询盘数或成交单数时，计算器会从结果倒推回来，估算所需的媒体广告费。</p>
+        <div class="calc-formula-code">
+          所需 SQL = 目标成交 ÷ 成交率<br />
+          所需原始询问 = SQL ÷ 有效率<br />
+          所需点击数 = 原始询问 ÷ 转化率<br />
+          预估预算 = 点击数 × 平均 CPC
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section dark-section" id="market-research" aria-labelledby="research-heading">
+    <div class="section-intro light">
+      <div>
+        <span class="section-number">03</span>
+        <span class="eyebrow light">马来西亚市场实况</span>
+      </div>
+      <div>
+        <h2 id="research-heading">为什么靠谱的数字需要做市场调研。</h2>
+        <p>计算器能帮你看清漏斗逻辑，但两家公司同样花 RM 3,000 投广告，结果可能天差地远。以下是我给广告预算建议前，必查的四个关键变量。</p>
+      </div>
+    </div>
+
+    <div class="calc-research-grid">
+      {researchFactors.map((factor) => (
+        <article class="calc-research-card">
+          <span>{factor.number}</span>
+          <h3>{factor.title}</h3>
+          <p>{factor.copy}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <FaqBlock
+    lang="zh"
+    faqs={faqs}
+    eyebrow="开始前值得先问"
+    title="花钱前先搞清楚这几件事。"
+    headingId="calculator-faq-heading"
+  />
+
+  <CtaBand
+    lang="zh"
+    eyebrow="行业市场调研"
+    title="想看你这个行业的真实数据？"
+    copy="告诉我你的业务、目标客户和服务地区。我会先查本地搜索需求、点击单价和漏斗重点，再给你一份量身建议的广告方案。"
+  />
+</BaseLayout>

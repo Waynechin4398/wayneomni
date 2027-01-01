@@ -1,7 +1,9 @@
 ---
-// One price on /pricing/, for both plans: a price row and a saving box under it. The Monthly / Annual switch
-// shows one plan and hides the other; both share the same space, so nothing moves and no gap is left.
+// One price on /pricing/ and /zh/pricing/, for both plans: a price row and a saving box under it.
+import type { Locale } from "../data/i18n";
+
 interface Props {
+  lang?: Locale;
   monthly: string;
   annual: string;
   /** What follows the price on screen, and how a screen reader should say it. */
@@ -13,19 +15,36 @@ interface Props {
   annualNote: string;
   monthlyNote: string;
   monthlyLead?: string;
+  annualSavesText?: string;
 }
-const { monthly, annual, unit, spokenUnit = unit, saving, savingLead = "Save", annualNote, monthlyNote, monthlyLead } = Astro.props;
-const annualSaves = `Annual ${savingLead.replace(/^Save/, "saves")} ${saving}`;
+const {
+  lang = "en",
+  monthly,
+  annual,
+  unit,
+  spokenUnit = unit,
+  saving,
+  savingLead,
+  annualNote,
+  monthlyNote,
+  monthlyLead,
+  annualSavesText,
+} = Astro.props;
+const isZh = lang === "zh";
+const resolvedSavingLead = savingLead ?? (isZh ? "省" : "Save");
+const annualSaves = annualSavesText ?? (isZh
+  ? `选年付${resolvedSavingLead}${saving}`
+  : `Annual ${resolvedSavingLead.replace(/^Save/, "saves")} ${saving}`);
 ---
 <div class="fees-row fees-price">
   <div class="fees-swap">
-    <p class="fees-now when-annual"><span class="sr-only">Annual plan price: </span>{annual}<span class="sr-only"> {spokenUnit}. </span><span class="fees-aside"><s><span class="sr-only">Monthly plan price: </span>{monthly}</s> <small aria-hidden="true">{unit}</small></span></p>
-    <p class="fees-now when-monthly"><span class="sr-only">Monthly plan price: </span>{monthly}<span class="sr-only"> {spokenUnit}</span><span class="fees-aside"><small aria-hidden="true">{unit}</small></span></p>
+    <p class="fees-now when-annual"><span class="sr-only">{isZh ? "年付方案价格：" : "Annual plan price: "}</span>{annual}<span class="sr-only"> {spokenUnit}</span><span class="fees-aside"><s><span class="sr-only">{isZh ? "月付方案价格：" : "Monthly plan price: "}</span>{monthly}</s> <small aria-hidden="true">{unit}</small></span></p>
+    <p class="fees-now when-monthly"><span class="sr-only">{isZh ? "月付方案价格：" : "Monthly plan price: "}</span>{monthly}<span class="sr-only"> {spokenUnit}</span><span class="fees-aside"><small aria-hidden="true">{unit}</small></span></p>
   </div>
 </div>
 <div class="fees-row fees-box">
   <div class="fees-swap">
-    <p class="fees-save when-annual"><strong><small>{savingLead}</small> {saving}</strong> <span>{annualNote}</span></p>
+    <p class="fees-save when-annual"><strong><small>{resolvedSavingLead}</small> {saving}</strong> <span>{annualNote}</span></p>
     <p class="fees-save is-quiet when-monthly"><strong>{monthlyLead && <small>{monthlyLead}</small>} {monthlyNote}</strong> <span>{annualSaves}</span></p>
   </div>
 </div>

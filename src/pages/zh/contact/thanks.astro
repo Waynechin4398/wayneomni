@@ -1,0 +1,12 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import site from "../../../data/site.json";
+---
+<BaseLayout lang="zh" title="已收到你的需求" description="谢谢你把项目需求发给 Wayne Omni。" noindex>
+  <PageHero dark eyebrow="已收到需求" title="谢谢你，我已经收到了。" intro="每一份需求都是我自己看的，我会在一个工作日内亲自回复你。也请留意你的电邮信箱，系统会寄一份备份给你留底。" />
+  <div class="button-row not-found-actions">
+    <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer">预约 30 分钟线上通话 <span aria-hidden="true">↗</span></a>
+    <a class="button ghost" href="/zh/services/">浏览所有服务</a>
+  </div>
+</BaseLayout>

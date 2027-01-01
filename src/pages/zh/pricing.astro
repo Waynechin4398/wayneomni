@@ -1,0 +1,309 @@
+---
+// Paid ads service fees (Chinese). Every amount on this page, including the meta description and the structured
+// data, comes from src/data/pricing.json as the single source of truth. Change prices there, not here.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/pricing.css";
+import SectionIntro from "../../components/SectionIntro.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import PlanPrice from "../../components/PlanPrice.astro";
+import PlanServices from "../../components/PlanServices.astro";
+import PlanPlatforms from "../../components/PlanPlatforms.astro";
+import pricing from "../../data/pricing.json";
+
+const { minimumFee, percentFrom, percent, maximumFee, annualSaving, customAbove, setupFeePerPlatform, platforms } = pricing;
+const rm = (amount: number) => `RM${amount.toLocaleString("en-US")}`;
+const serviceFee = (spend: number) =>
+  spend < percentFrom ? minimumFee : Math.min((spend * percent) / 100, maximumFee);
+const feeRule = (spend: number) => {
+  if (spend < percentFrom) return "最低服务费";
+  return (spend * percent) / 100 > maximumFee ? "封顶服务费" : `广告费的 ${percent}%`;
+};
+const lessSaving = (amount: number) => (amount * (100 - annualSaving)) / 100;
+const annualFee = (spend: number) => lessSaving(serviceFee(spend));
+const yearTotal = (spend: number) => annualFee(spend) * 12;
+const yearSaving = (spend: number) => (serviceFee(spend) - annualFee(spend)) * 12;
+const examples = pricing.examples.map((spend) => ({ spend, fee: serviceFee(spend), rule: feeRule(spend), annual: annualFee(spend), year: yearTotal(spend), saving: yearSaving(spend) }));
+const picks = pricing.picker.amounts.map((spend) => ({
+  spend,
+  label: `${rm(spend)}${serviceFee(spend) === maximumFee ? "+" : ""}`,
+  isStart: spend === pricing.picker.start,
+}));
+const off = `省 ${annualSaving}%`;
+const { from: raisedFrom, to: raisedTo } = pricing.raisedBudgetExample;
+const raisedMonthly = serviceFee(raisedTo) - serviceFee(raisedFrom);
+const raisedAnnual = lessSaving(raisedMonthly);
+const contactUrl = "/zh/contact/?service=paid-media#audit";
+
+const title = "付费广告收费与服务费";
+const description = `付费广告服务费：每月广告费低于 ${rm(percentFrom)} 收 ${rm(minimumFee)}/月，之后按 ${percent}% 计算，每月最高封顶 ${rm(maximumFee)}。一次付清全年服务费可省 ${annualSaving}%。`;
+
+const split = [{ name: "Google", spend: 6000 }, { name: "Meta", spend: 4000 }];
+const splitTotal = split.reduce((total, item) => total + item.spend, 0);
+const faqs = [
+  {
+    question: "服务费里包含广告费吗？",
+    answer: "不包含。广告费是另外算的。如果你有自己的广告账户，平台直接向你扣款；如果没有，由我付给平台并给你看平台账单，再向你开出当月广告费的账单。月付方案会连同服务费一起开在同一张账单；年付方案的服务费则已经在年初一次付清。",
+  },
+  {
+    question: "预算不多也可以投广告吗？",
+    answer: `可以。每月广告费低于 ${rm(percentFrom)} 时，服务费是每月 ${rm(minimumFee)}；选年付方案则是每月 ${rm(lessSaving(minimumFee))}。小预算拿到的点击和询问较少，需要多一点时间测试出跑得好的广告，通常集中投在一个平台和一个主打卖点会比分散投放更划算。部分平台也设有最低每日预算，开工前我会先帮你核对哪个平台最合适。你也可以先用广告预算计算器试算一下。`,
+    link: { words: "广告预算计算器", href: "/zh/calculator/" },
+  },
+  {
+    question: `${percent}% 是按每个平台分开算，还是按总广告费算？`,
+    answer: `按总广告费算。我会把你在所有平台的每月广告费加总，只收一份服务费。例如 ${split.map((item) => `${item.name} 投 ${rm(item.spend)}`).join("、")}，合计 ${rm(splitTotal)}，月付方案的服务费就是每月 ${rm(serviceFee(splitTotal))}。`,
+  },
+  {
+    question: "选年付方案能省多少？",
+    answer: `一次付清全年服务费可省 ${annualSaving}%。例如每月广告费 ${rm(splitTotal)}，年付全年服务费只要 ${rm(yearTotal(splitTotal))}，而不是 ${rm(serviceFee(splitTotal) * 12)}。年付只涵盖服务费，你不需要一次预付全年的广告费。此优惠不适用于账户设定费或定制方案。`,
+  },
+  {
+    question: "如果我在年中调高广告预算怎么办？",
+    answer: `我会按你新的总广告费重算服务费，只补收差额。年付客户补收的差额同样享有 ${annualSaving}% 折扣。例如每月广告费从 ${rm(raisedFrom)} 调高到 ${rm(raisedTo)}，年付方案每月只需多补 ${rm(raisedAnnual)}（月付方案为每月多 ${rm(raisedMonthly)}）。`,
+  },
+  {
+    question: "账户设定费是每个月都要收吗？",
+    answer: `不是。这是每个平台一次性的设定费 ${rm(setupFeePerPlatform)}，在服务费之外收取，不适用年付折扣。Facebook 和 Instagram 同属 Meta，只算一个平台。`,
+  },
+  {
+    question: "服务费最高是多少？",
+    answer: `每月广告费在 ${rm(customAbove)} 以内，月付服务费封顶 ${rm(maximumFee)}/月，年付方案封顶 ${rm(lessSaving(maximumFee))}/月。超过 ${rm(customAbove)} 则为你另行定制方案。`,
+  },
+  {
+    question: "服务费具体包含哪些工作？",
+    answer: "包含付费广告的全程代运营，包括制作广告图片和剪辑广告视频。视频拍摄需要另外报价，转化落地页、企业网站和 SEO 管理也是分开报价。无论广告预算高低，你拿到的服务标准完全一致。",
+  },
+];
+
+const siteUrl = Astro.site?.toString();
+const perMonth = { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, unitText: "MONTH" };
+const perYear = { ...perMonth, unitText: "YEAR" };
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "付费广告管理",
+  serviceType: "Paid Ads Management",
+  inLanguage: "zh-Hans",
+  description,
+  url: Astro.site ? new URL("/zh/pricing/", Astro.site).toString() : undefined,
+  provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
+  offers: [
+    {
+      "@type": "Offer",
+      name: `月付方案：每月广告费低于 ${rm(percentFrom)}`,
+      priceSpecification: { ...perMonth, price: minimumFee },
+    },
+    {
+      "@type": "Offer",
+      name: `月付方案：每月广告费 ${rm(percentFrom)} 至 ${rm(customAbove)}`,
+      description: `按所有平台每月总广告费的 ${percent}% 收取，每月最高封顶 ${rm(maximumFee)}。`,
+      priceSpecification: { ...perMonth, minPrice: serviceFee(percentFrom), maxPrice: maximumFee },
+    },
+    {
+      "@type": "Offer",
+      name: `年付方案：每月广告费低于 ${rm(percentFrom)}`,
+      description: `折合每月 ${rm(lessSaving(minimumFee))}，一次付清全年，比月付省 ${annualSaving}%。`,
+      priceSpecification: { ...perYear, price: lessSaving(minimumFee) * 12 },
+    },
+    {
+      "@type": "Offer",
+      name: `年付方案：每月广告费 ${rm(percentFrom)} 至 ${rm(customAbove)}`,
+      description: `按所有平台每月总广告费的 ${lessSaving(percent)}% 收取，每月最高封顶 ${rm(lessSaving(maximumFee))}，一次付清全年，比月付省 ${annualSaving}%。`,
+      priceSpecification: { ...perYear, minPrice: yearTotal(percentFrom), maxPrice: yearTotal(customAbove) },
+    },
+    {
+      "@type": "Offer",
+      name: `定制方案：每月广告费超过 ${rm(customAbove)}`,
+    },
+    {
+      "@type": "Offer",
+      name: "账户设定费",
+      description: "每个平台一次性收取。",
+      priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: pricing.currency, price: setupFeePerPlatform, unitText: "platform" },
+    },
+  ],
+};
+---
+<BaseLayout lang="zh" title={title} description={description}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+
+  <section class="page-hero fees-hero" data-page-hero>
+    <span class="eyebrow">收费透明 · 付费广告</span>
+    <h1>所有平台广告，只收一份服务费。</h1>
+    <p>服务费按你每月的总广告费计算，广告费本身另计。</p>
+  </section>
+
+  <section class="section fees-plans" id="service-fee" aria-labelledby="fees-plans-title" data-hides-float>
+    <div class="fees-plans-head">
+      <h2 id="fees-plans-title">选年付，服务费立省 {annualSaving}%。</h2>
+      <fieldset class="fees-switch">
+        <legend class="sr-only">切换显示价格</legend>
+        <label><input type="radio" name="fees-plan" value="monthly" /><span>月付</span></label>
+        <label><input type="radio" name="fees-plan" value="annual" checked /><span>年付 <b>省 {annualSaving}%</b></span></label>
+      </fieldset>
+    </div>
+
+    <div class="fees-grid">
+      <article class="fees-card is-dark">
+        <div class="fees-row fees-range">
+          <p class="fees-label">每月广告费</p>
+          <h3>低于 {rm(percentFrom)}</h3>
+          <b class="fees-off when-annual">{off}</b>
+        </div>
+        <PlanPrice
+          lang="zh"
+          monthly={rm(minimumFee)}
+          annual={rm(lessSaving(minimumFee))}
+          unit="/月"
+          spokenUnit="每月"
+          saving={`每年 ${rm((minimumFee - lessSaving(minimumFee)) * 12)}`}
+          annualNote={`全年一次付清 ${rm(lessSaving(minimumFee) * 12)}`}
+          monthlyNote="按月付款"
+        />
+        <a class="button cta-secondary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_minimum">联系我 <span aria-hidden="true">↗</span></a>
+        <PlanPlatforms lang="zh" />
+      </article>
+
+      <article class="fees-card is-lime">
+        <div class="fees-row fees-range">
+          <p class="fees-label">每月广告费</p>
+          <h3>{rm(percentFrom)} 至 {rm(customAbove)}</h3>
+          <b class="fees-off when-annual">{off}</b>
+        </div>
+        <PlanPrice
+          lang="zh"
+          monthly={`${percent}%`}
+          annual={`${lessSaving(percent)}%`}
+          unit="广告费"
+          saving={`每年 ${rm(yearSaving(customAbove))}`}
+          savingLead="最高省"
+          annualNote={`每月封顶 ${rm(lessSaving(maximumFee))}`}
+          monthlyNote={`每月 ${rm(maximumFee)}`}
+          monthlyLead="封顶"
+          annualSavesText={`选年付最高省每年 ${rm(yearSaving(customAbove))}`}
+        />
+        <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_percentage">联系我 <span aria-hidden="true">↗</span></a>
+        <PlanPlatforms lang="zh" />
+      </article>
+
+      <article class="fees-card is-plain">
+        <div class="fees-row fees-range">
+          <p class="fees-label">每月广告费</p>
+          <h3>超过 {rm(customAbove)}</h3>
+        </div>
+        <div class="fees-row fees-price"><p class="fees-now"><span class="fees-word">定制方案</span> <small>专属报价</small></p></div>
+        <div class="fees-row fees-box"><p class="fees-save is-quiet"><strong>按需报价</strong> <span>不适用 {annualSaving}% 年付折扣</span></p></div>
+        <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_customised">联系我 <span aria-hidden="true">↗</span></a>
+        <PlanPlatforms lang="zh" />
+      </article>
+    </div>
+
+    <div class="fees-picker" role="radiogroup" aria-labelledby="fees-picker-title">
+      <div class="fees-picker-title">
+        <h3 id="fees-picker-title">点选你的每月广告费，直接看服务费</h3>
+        <p class="fees-swap"><span class="when-annual">按广告费的 {lessSaving(percent)}% 计算</span><span class="when-monthly">按广告费的 {percent}% 计算</span></p>
+      </div>
+      {picks.map((pick, index) => (
+        <>
+          <input type="radio" name="fees-spend" id={`fees-spend-${pick.spend}`} value={pick.spend} checked={pick.isStart} aria-describedby={`fees-spoken-${pick.spend}`} style={`--col:${(index % 2) * 2 + 1};--row:${Math.floor(index / 2) + 2}`} />
+          <label for={`fees-spend-${pick.spend}`} style={`--col:${(index % 2) * 2 + 1};--row:${Math.floor(index / 2) + 2}`}>{pick.label}</label>
+          <div class="fees-amount">
+            <PlanPrice
+              lang="zh"
+              monthly={rm(serviceFee(pick.spend))}
+              annual={rm(annualFee(pick.spend))}
+              unit="/月"
+              spokenUnit="每月"
+              saving={`每年 ${rm(yearSaving(pick.spend))}`}
+              annualNote={`全年一次付清 ${rm(yearTotal(pick.spend))}`}
+              monthlyNote="按月付款"
+            />
+          </div>
+          <span id={`fees-spoken-${pick.spend}`} hidden>年付方案每月 {rm(annualFee(pick.spend))}，月付方案每月 {rm(serviceFee(pick.spend))}。年付每年省 {rm(yearSaving(pick.spend))}。</span>
+        </>
+      ))}
+    </div>
+
+    <PlanServices lang="zh" />
+  </section>
+
+  <section class="section fees-examples" id="examples" aria-label="收费试算例子" data-hides-float>
+    <SectionIntro number="01" eyebrow="收费试算" title="服务费一目了然。" copy="以下列出不同广告费在月付和年付方案下的每月服务费，以及年付全年省下的金额。广告费本身与一次性账户设定费另计。" />
+    <table class="fees-table" role="table">
+      <caption class="sr-only">不同每月广告费对应的月付服务费、年付服务费与全年节省金额</caption>
+      <thead role="rowgroup">
+        <tr role="row"><th role="columnheader" scope="col">每月广告费</th><th role="columnheader" scope="col">月付方案（每月）</th><th role="columnheader" scope="col">年付方案（折合每月）</th><th role="columnheader" scope="col">全年节省</th></tr>
+      </thead>
+      <tbody role="rowgroup">
+        {examples.map((example) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">{rm(example.spend)}</th>
+            <td role="cell">{rm(example.fee)} <small>{example.rule}</small></td>
+            <td role="cell">{rm(example.annual)} <small>{rm(example.year)} <span>/年，一次付清</span></small></td>
+            <td role="cell"><strong>省 {rm(example.saving)}</strong> /年</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="fees-calculator">
+      <p>还不确定每个月该投多少广告费？</p>
+      <a class="button ghost" href="/zh/calculator/" data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="pricing_examples">先估算你的广告预算 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <section class="section dark-section" id="platforms" aria-label="投放平台与账户设定" data-hides-float>
+    <SectionIntro light number="02" eyebrow="平台与设定" title="投一个平台，或同时投几个。" copy="你的广告费可以自由分配在以下任何平台。我只按每月总广告费收一份服务费，不按平台重复收费。" />
+    <ul class="fees-platforms" aria-label="广告平台">
+      {platforms.map((platform) => <li>{platform}</li>)}
+    </ul>
+    <p class="fees-platform-note">Meta Ads 包含 Facebook 和 Instagram，合算一个平台。</p>
+    <div class="fees-extras">
+      <article class="fees-setup" data-reveal="fade-up">
+        <span class="fees-label">账户设定费 · 一次性</span>
+        <h3>{rm(setupFeePerPlatform)} <small>每个平台</small></h3>
+        <p>每个平台只在开跑时收一次，在服务费之外另计。例如同时开 Meta Ads 和 Google Ads 两个平台，一次性设定费为 {rm(setupFeePerPlatform * 2)}。</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay={70}>
+        <span class="fees-label">广告费</span>
+        <h3>与服务费分开计算</h3>
+        <p>如果你有自己的广告账户，平台直接向你扣款。</p>
+        <p>如果没有，由我付给平台并给你看平台账单，再向你开出当月广告费账单。月付方案会连同服务费一起开；年付方案的服务费则已经在年初一次付清。</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay={140}>
+        <span class="fees-label">其他服务</span>
+        <h3>按项目分开报价</h3>
+        <p>以上收费仅适用于付费广告代运营。视频拍摄、<a href="/zh/services/landing-pages/">转化落地页</a>、<a href="/zh/services/website-development/">企业网站</a>与 <a href="/zh/services/seo-management/">SEO 管理</a>会按需求另外报价。</p>
+      </article>
+    </div>
+  </section>
+
+  <FaqBlock lang="zh" faqs={faqs} eyebrow="收费常见问题" title="开始前你想问的，这里都有答案。" headingId="pricing-faq-heading" />
+
+  <CtaBand
+    lang="zh"
+    eyebrow="直接找我聊"
+    title="告诉我你每月的广告预算。"
+    copy="说说你想投哪些平台、想达成什么目标，我会亲自回复你。"
+    contactHref={contactUrl}
+    contactLocation="pricing_final"
+  />
+</BaseLayout>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const float = document.querySelector(".whatsapp-float");
+    const blocks = document.querySelectorAll("[data-hides-float]");
+    if (!float || !blocks.length) return;
+    const showing = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => (entry.isIntersecting ? showing.add(entry.target) : showing.delete(entry.target)));
+      float.classList.toggle("is-aside", showing.size > 0);
+    }, { rootMargin: "-70% 0px 0px 0px" });
+    blocks.forEach((block) => observer.observe(block));
+    document.addEventListener("astro:before-swap", () => {
+      observer.disconnect();
+      float.classList.remove("is-aside");
+    }, { once: true });
+  });
+</script>

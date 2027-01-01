@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pages from "../../data/pages.zh.json";
+import SectionIntro from "../../components/SectionIntro.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import HeroCharacter from "../../components/HeroCharacter.astro";
+import SignalValues from "../../components/SignalValues.astro";
+import AgentTeam from "../../components/AgentTeam.astro";
+import AgentLoop from "../../components/AgentLoop.astro";
+import CompareTable from "../../components/CompareTable.astro";
+import Guardrails from "../../components/Guardrails.astro";
+import LeadLedger from "../../components/LeadLedger.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import siteZh from "../../data/site.zh.json";
+
+const steps = [
+  {
+    title: "告诉我你的目标",
+    copy: "分享你的客户是谁、服务哪个区域、想做到怎样的业务增长。我会先看你现有的网站或广告账户，再建议怎么做。",
+  },
+  {
+    title: "搭配对的获客组合",
+    copy: "不管你需要付费广告、SEO 管理、高转化落地页，还是三者结合，每个渠道从第一天起都接上准确的真实询盘追踪。",
+  },
+  {
+    title: "每天核算并放大",
+    copy: "我的 AI 代理每天检查单条询盘成本、搜索可见度和追踪数据，提出下一步建议，再由 Wayne 亲自审核批准。",
+  },
+];
+
+const engagementOptions = [
+  {
+    id: "paid-ads",
+    tag: "付费广告",
+    name: "付费广告管理",
+    leadLabel: "Google · Meta · TikTok",
+    mode: "公开服务费 · 有无广告账户皆可",
+    bestFor: "承接当下有需求的买家，并持续拓展新客群。配备干净追踪、高匹配落地页，以及每天的搜索词与素材检查。",
+    href: "/zh/services/paid-media/",
+    ctaLabel: "了解付费广告管理",
+    featured: false,
+  },
+  {
+    id: "custom-lead-plan",
+    tag: "完整系统",
+    name: "定制获客方案",
+    leadLabel: "广告 + SEO + 落地页",
+    mode: "按你的市场与目标量身规划",
+    bestFor: "适合想把广告渠道、转化页面和数据汇报打通的 B2C 与 B2B 团队——先看你的现况再给书面报价。",
+    href: "/zh/contact/?service=unsure#audit",
+    ctaLabel: "申请定制方案",
+    featured: true,
+  },
+  {
+    id: "seo-management",
+    tag: "自然搜索",
+    name: "SEO 管理",
+    leadLabel: "Google 搜索 · 地图 · AI 搜索",
+    mode: "技术优化 · 内容 · AEO 与 GEO",
+    bestFor: "通过技术 SEO、核心业务页与 AI 搜索可见度，在英文、中文和马来文市场持续累积自然流量询盘。",
+    href: "/zh/services/seo-management/",
+    ctaLabel: "了解 SEO 管理",
+    featured: false,
+  },
+];
+
+const faqs = [
+  { question: "Wayne Omni 具体帮你做什么？", answer: "Wayne Omni 是你的精准获客与数字增长伙伴。我负责付费广告（Google、Meta、TikTok）、SEO 管理、AI 搜索可见度（AEO 与 GEO）以及转化落地页——由 AI 代理每天监测核算，Wayne 亲自把关。" },
+  { question: "合作范围和费用怎么算？", answer: "付费广告的服务费完全公开，按你每月的总广告费计算，可以直接看收费页面。SEO 管理、落地页和企业网站则在我看过你的市场、目标和现有网站后报价。开工前你会拿到白纸黑字的范围和费用。" },
+  { question: "AI 代理具体怎么帮上忙？", answer: "它们负责每天把账算清楚：每天读取花费、询盘、搜索词和询盘质量，提早发现烧冤枉钱或技术漏洞，并提出具体优化建议。每一项改动上线前，都必须经过 Wayne 审核批准。" },
+  { question: "你们保证一定带来多少单，或者保证排到 Google 第一吗？", answer: "不保证。广告竞价、搜索排名和最终成交受竞争度、产品卖点和销售跟进速度影响。我能白纸黑字承诺的是：准确的转化追踪、每天扎实巡检、透明汇报和老实建议。" },
+  { question: "我可以只做其中一项服务吗？比如只投 Google Ads 或只做 SEO 管理？", answer: "可以。你可以从单一渠道开始——Google Ads、Meta Ads、TikTok Ads、SEO 管理或落地页——也可以把它们整合成一套完整获客系统。如果你有自己的广告账户，账户继续归你名下；如果没有，由我付给平台并给你看平台账单。你的网站和数据始终归你自己所有。" },
+];
+---
+<BaseLayout lang="zh" title={pages.home.title} description={pages.home.description}>
+  <section class="signal-hero" aria-labelledby="hero-title">
+    <span class="eyebrow">精准获客 · 付费广告与 SEO 管理</span>
+    <h1 id="hero-title" class="signal-hero-title" data-no-stagger>
+      <span class="sr-only">每条询盘，清清楚楚。精准获客、付费广告与 SEO 管理。</span>
+      <span class="signal-hero-display" aria-hidden="true">
+        <span class="line">每条询盘，</span>
+        <span class="line"><span class="hero-word">清</span><HeroCharacter />楚楚。</span>
+      </span>
+    </h1>
+    <div class="signal-hero-bottom">
+      <div>
+        <p>{siteZh.heroIntro}</p>
+        <div class="button-row">
+          <a class="button primary" href="#growth-check">定制我的获客方案 <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href="/zh/services/">浏览所有服务 <span aria-hidden="true">↗</span></a>
+        </div>
+        <ul class="hero-proofline" aria-label="Wayne Omni 的运作方式">
+          <li>B2C 与 B2B 精准获客</li><li>付费广告 + SEO 管理</li><li>AI 代理每天巡检</li><li>每项改动由 Wayne 把关</li>
+        </ul>
+      </div>
+      <a class="hero-sticker" href="#growth-check" aria-label="做 30 秒获客方案快测">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <defs><path id="sticker-ring" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"></path></defs>
+          <circle class="sticker-bg" cx="80" cy="80" r="77"></circle>
+          <g class="sticker-spin"><text><textPath href="#sticker-ring" textLength="360" lengthAdjust="spacing">30秒获客方案快测 ◎ 马上试试 ◎ 30秒快测 ◎</textPath></text></g>
+        </svg>
+        <b aria-hidden="true">↗</b>
+      </a>
+    </div>
+  </section>
+
+  <section class="proof-strip motion-marquee" aria-label="Wayne Omni 核心流程">
+    <div class="motion-marquee-track">
+      <div class="motion-marquee-item"><span>你定目标，我建系统</span><i></i><span>每天核算每条询盘</span><i></i><span>预算流向赢家</span><i></i><span>Google Ads</span><i></i><span>Meta Ads</span><i></i><span>TikTok Ads</span><i></i><span>SEO 管理</span><i></i></div>
+      <div class="motion-marquee-item" aria-hidden="true"><span>你定目标，我建系统</span><i></i><span>每天核算每条询盘</span><i></i><span>预算流向赢家</span><i></i><span>Google Ads</span><i></i><span>Meta Ads</span><i></i><span>TikTok Ads</span><i></i><span>SEO 管理</span><i></i></div>
+    </div>
+  </section>
+
+  <section class="section" id="how-it-works" aria-labelledby="how-title">
+    <div class="section-intro">
+      <div><span class="section-number">01</span><span class="eyebrow">运作方式</span></div>
+      <div><h2 id="how-title">你定下目标，我帮你建好系统。</h2><p>你不需要靠猜来决定哪个渠道适合自己的生意。我会先看你的市场，装好干净的转化追踪，再让每天的真实数据决定下一步怎么走。</p></div>
+    </div>
+    <ol class="lead-steps">
+      {steps.map((step, index) => (
+        <li data-reveal="fade-up" data-reveal-delay={index * 70}>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.copy}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <SignalValues lang="zh" />
+
+  <section class="home-measure section dark-section" id="measured" aria-labelledby="measure-home-title">
+    <div class="pricing-measure-grid">
+      <div>
+        <div class="section-intro light">
+          <div><span class="section-number">02</span><span class="eyebrow">我自建的 AI 代理</span></div>
+          <div><h2 id="measure-home-title">把对的预算，放在对的广告上。</h2></div>
+        </div>
+        <ul class="home-measure-points">
+          <li><b>01</b><span>每个广告系列的单条询盘成本每天核算，不用等到月底才发现烧错钱。</span></li>
+          <li><b>02</b><span>把你团队的询盘质量回馈也算进去，不让便宜却没用的垃圾询盘拿走预算。</span></li>
+          <li><b>03</b><span>把钱从没带来询问的广告挪走，集中投到真正带来客户的广告系列。</span></li>
+          <li><b>04</b><span>每一次调整都由我亲自批准，每周询盘汇报清清楚楚交给你看。</span></li>
+        </ul>
+        <a class="button primary" href="/zh/ai-agents/">了解 AI 代理怎么运作 <span aria-hidden="true">↗</span></a>
+      </div>
+      <LeadLedger lang="zh" dark />
+    </div>
+  </section>
+
+  <section class="home-plans section" id="plans" aria-labelledby="plans-home-title">
+    <div class="section-intro">
+      <div><span class="section-number">03</span><span class="eyebrow">合作方式</span></div>
+      <div><h2 id="plans-home-title">围绕你的市场来规划。</h2><p>你可以从公开服务费的付费广告起步，也可以用 SEO 管理累积长期自然询盘，或者把多个渠道整合成一套定制获客系统。</p></div>
+    </div>
+    <div class="plan-grid">
+      {engagementOptions.map((option) => (
+        <article class:list={["plan-card", { "is-featured": option.featured }]} data-reveal="fade-up">
+          <h4>{option.name}<span>{option.tag}</span></h4>
+          <p class="plan-leads">{option.leadLabel}</p>
+          <p class="plan-per" style="margin-top:1.2rem">{option.mode}</p>
+          <p class="plan-best">{option.bestFor}</p>
+          <a class:list={["button", option.featured ? "primary" : "ghost"]} href={option.href}>{option.ctaLabel} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </div>
+    <div class="home-plans-foot">
+      <p><b>只需要单一渠道或专门做转化落地页？</b>浏览 Google Ads、Meta Ads、TikTok Ads、SEO 管理、转化落地页与企业网站建设全部服务。</p>
+      <a class="button ghost" href="/zh/services/">查看全部服务 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+
+  <CompareTable lang="zh" />
+
+  <section class="loop-section section" id="the-loop">
+    <SectionIntro number="04" eyebrow="每日循环" title="核算、对比、调整。每天如此。" copy="大多数代理一个月才看报表调一次。在我这里，AI 代理每天核算询盘并提出预算建议，但未经我批准，不会擅自改动任何东西。" />
+    <AgentLoop lang="zh" />
+  </section>
+
+  <AgentTeam lang="zh" showLink title="七位 AI 代理，盯紧同一个询盘目标。" copy="每位代理负责获客链条里的一个环节，每天自动运作。每张卡片都写明了它每天做什么，以及哪些事必须由 Wayne 亲自批准。" />
+
+  <Guardrails lang="zh" />
+
+  <FaqBlock lang="zh" faqs={faqs} eyebrow="精准获客常见问题" title="先把重点讲清楚。" />
+
+  <CtaBand lang="zh" growthCheck eyebrow="30 秒获客方案快测" title="准备好拿一份定制方案了吗？" copy="回答三个简短问题，马上看到适合你生意的起步方向——覆盖付费广告、SEO 管理与转化落地页。没有硬销，不收咨询费。" />
+</BaseLayout>
