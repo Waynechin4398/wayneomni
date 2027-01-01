@@ -193,7 +193,7 @@ const tests = {
     const [row] = c.rows();
     assert.equal(row.source_page, "wayneomni.com/marketing-team/zh/");
     assert.match(row.brief, /每月广告预算：没有填/);
-    assert.match(row.brief, /AI 营销团队着陆页（中文）/);
+    assert.match(row.brief, /AI 营销团队页面（中文）/);
     const [alert] = c.mails;
     assert.equal(alert.subject, "New lead: 林老板 — AI 营销团队页（中文）");
     assert.ok(alert.html.includes("中文 (/marketing-team/zh/)") && alert.text.includes("中文 (/marketing-team/zh/)"));

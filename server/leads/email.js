@@ -157,7 +157,7 @@ ${lead.phone
     : lead.form === "marketing-team-en"
       ? "Marketing team landing page (English)"
       : lead.form === "marketing-team-zh"
-        ? "AI 营销团队着陆页（中文）"
+        ? "AI 营销团队页面（中文）"
         : "五金店 AI 广告：想约见面";
   const preheaderFallback = !lead.phone
     ? `${lead.name} sent a project brief.`

@@ -12,7 +12,7 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import site from "../data/site.json";
 import {
   COPY,
-  DOSM_SOURCE,
+  SHOW_24H,
   WA_HREF,
   WA_REF,
   pricingModel as pm,
@@ -34,11 +34,29 @@ const origin = Astro.site?.toString() ?? "https://wayneomni.com";
 const enUrl = new URL("/marketing-team/", origin).toString();
 const zhUrl = new URL("/marketing-team/zh/", origin).toString();
 
-// 24 hourly ticks; hours 9 and 17 mark Wayne's daily human review and approval checkpoints.
+// 24 hourly ticks for the timeline bar; hours 9 and 17 mark Wayne's review checkpoints.
 const hours = Array.from({ length: 24 }, (_, hour) => ({
   hour,
   isHuman: hour === 9 || hour === 17,
 }));
+
+// 24 radial ticks around the 24-hour Wayne Omni Eye Dial (center 210, 190).
+const dialTicks = Array.from({ length: 24 }, (_, h) => {
+  const angle = ((h * 15 - 90) * Math.PI) / 180;
+  const isCardinal = h % 6 === 0;
+  const isApproval = h === 9 || h === 17;
+  const rInner = isCardinal || isApproval ? 104 : 110;
+  const rOuter = 122;
+  return {
+    h,
+    isApproval,
+    isCardinal,
+    x1: +(210 + rInner * Math.cos(angle)).toFixed(1),
+    y1: +(190 + rInner * Math.sin(angle)).toFixed(1),
+    x2: +(210 + rOuter * Math.cos(angle)).toFixed(1),
+    y2: +(190 + rOuter * Math.sin(angle)).toFixed(1),
+  };
+});
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -83,12 +101,32 @@ const faqSchema = {
   </header>
 
   <main id="main-content">
-    <!-- 1. Hero: value proposition, pricing rule in principle, both CTAs -->
+    <!-- 1. Hero: headline, one short sentence, both CTAs, starting price + 24-hour Wayne Omni Eye Dial -->
     <section class="hero is-dark is-grid">
       <div class="wrap hero-grid">
         <div>
           <span class="eyebrow">{copy.hero.eyebrow}</span>
-          <h1>{copy.hero.h1Start}<span class="hl">{copy.hero.h1Highlight}</span>{copy.hero.h1End}</h1>
+          {lang === "en" ? (
+            SHOW_24H ? (
+              <h1>
+                A full marketing team <span class="hl">working <span class="nb">24 hours</span></span>, for the price of <span class="nb">one employee.</span>
+              </h1>
+            ) : (
+              <h1>
+                A full marketing team <span class="hl">working <span class="nb">every day</span></span>, for the price of <span class="nb">one employee.</span>
+              </h1>
+            )
+          ) : (
+            SHOW_24H ? (
+              <h1>
+                <span class="nb">用一个员工的价格，</span><span class="nb">请一整个</span> <span class="hl nb">24 小时</span>的<span class="nb">专业营销团队。</span>
+              </h1>
+            ) : (
+              <h1>
+                <span class="nb">用一个员工的价格，</span><span class="nb">请一整个</span><span class="hl nb">每天运作</span>的<span class="nb">专业营销团队。</span>
+              </h1>
+            )
+          )}
           <p class="hero-lead">{copy.hero.lead}</p>
           <div class="hero-cta">
             <a class="btn onink" href="#enquire">
@@ -112,42 +150,95 @@ const faqSchema = {
           </ul>
         </div>
 
-        <aside class="system-card" aria-label={copy.hero.cardLabel}>
-          <div class="system-card-head">
-            <span>{copy.hero.cardLabel}</span>
-            <span class="live-dot" aria-hidden="true"></span>
-          </div>
+        <figure class="eye-dial-wrap">
+          <svg
+            class="eye-dial-svg"
+            viewBox="0 0 420 380"
+            overflow="hidden"
+            role="img"
+            aria-label={copy.hero.dialLabel}
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Outer 24-hour ring -->
+            <circle cx="210" cy="190" r="122" fill="none" stroke="rgba(242,241,236,0.16)" stroke-width="1.5" />
+            <circle cx="210" cy="190" r="102" fill="none" stroke="rgba(242,241,236,0.1)" stroke-width="1" />
 
-          <div class="layer layer-ai">
-            <div class="layer-top">
-              <h2>{copy.hero.aiLayerTitle}</h2>
-              <span class="layer-tag">{copy.hero.aiLayerTag}</span>
-            </div>
-            <ul>
-              {copy.hero.aiLayerTasks.map((task) => <li>{task}</li>)}
-            </ul>
-          </div>
+            <!-- Slow rotating lime 24-hour radar arc (still under reduced motion) -->
+            <circle
+              class="dial-sweep"
+              cx="210"
+              cy="190"
+              r="112"
+              fill="none"
+              stroke="#D4FF3A"
+              stroke-width="6"
+              stroke-linecap="round"
+              stroke-dasharray="110 600"
+              opacity="0.85"
+            />
 
-          <div class="layer-arrow" aria-hidden="true">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M5 12l5 5 5-5" /></svg>
-          </div>
+            <!-- 24 hourly ticks -->
+            {dialTicks.map((t) => (
+              <line
+                x1={t.x1}
+                y1={t.y1}
+                x2={t.x2}
+                y2={t.y2}
+                stroke={t.isApproval ? "#D4FF3A" : t.isCardinal ? "#F2F1EC" : "rgba(242,241,236,0.34)"}
+                stroke-width={t.isApproval ? "4" : t.isCardinal ? "2.4" : "1.5"}
+                stroke-linecap="round"
+              />
+            ))}
 
-          <div class="layer layer-human">
-            <div class="layer-top">
-              <h2>{copy.hero.humanLayerTitle}</h2>
-              <span class="layer-tag">{copy.hero.humanLayerTag}</span>
-            </div>
-            <ul>
-              {copy.hero.humanLayerTasks.map((task) => <li>{task}</li>)}
-            </ul>
-          </div>
+            <!-- Cardinal markers shown only when SHOW_24H is on -->
+            {SHOW_24H && (
+              <g>
+                <text class="dial-hour" x="210" y="56" text-anchor="middle">00:00</text>
+                <text class="dial-hour" x="344" y="194" text-anchor="start">06:00</text>
+                <text class="dial-hour" x="210" y="334" text-anchor="middle">12:00</text>
+                <text class="dial-hour" x="76" y="194" text-anchor="end">18:00</text>
+              </g>
+            )}
 
-          <p class="honesty-note">{copy.hero.honestyNote}</p>
-        </aside>
+            <!-- Center WAYNE OMNI Eye (never closes) -->
+            <circle cx="210" cy="190" r="72" fill="#FFFFFF" stroke="#111111" stroke-width="5" />
+            <circle cx="210" cy="190" r="46" fill="#D4FF3A" stroke="#111111" stroke-width="4" />
+            <g class="dial-pupil">
+              <circle cx="210" cy="190" r="21" fill="#111111" />
+              <circle cx="220" cy="180" r="7" fill="#FFFFFF" />
+            </g>
+
+            <!-- 4 clean nodes around the ring -->
+            <!-- Top: AI checks & sorts -->
+            <g transform="translate(210 22)">
+              <rect x="-74" y="-15" width="148" height="30" rx="15" fill="#23231F" stroke="rgba(242,241,236,0.28)" stroke-width="1.5" />
+              <text class="dial-label" x="0" y="4.5" text-anchor="middle">{copy.hero.dialTop}</text>
+            </g>
+
+            <!-- Right-lower (09:00): Wayne approves (Signal Lime badge) -->
+            <g transform="translate(332 254)">
+              <rect x="-72" y="-16" width="144" height="32" rx="16" fill="#D4FF3A" stroke="#111111" stroke-width="2" />
+              <text class="dial-label dial-label-ink" x="0" y="4.5" text-anchor="middle">{copy.hero.dialRight}</text>
+            </g>
+
+            <!-- Bottom: AI drafts updates -->
+            <g transform="translate(210 360)">
+              <rect x="-74" y="-15" width="148" height="30" rx="15" fill="#23231F" stroke="rgba(242,241,236,0.28)" stroke-width="1.5" />
+              <text class="dial-label" x="0" y="4.5" text-anchor="middle">{copy.hero.dialBottom}</text>
+            </g>
+
+            <!-- Left-upper (17:30): Wayne launches (Signal Lime badge) -->
+            <g transform="translate(88 124)">
+              <rect x="-72" y="-16" width="144" height="32" rx="16" fill="#D4FF3A" stroke="#111111" stroke-width="2" />
+              <text class="dial-label dial-label-ink" x="0" y="4.5" text-anchor="middle">{copy.hero.dialLeft}</text>
+            </g>
+          </svg>
+          <figcaption class="dial-caption">{copy.hero.dialCaption}</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- 2. Show the system: 24-hour cycle visual + where Wayne steps in -->
+    <!-- 2. Show the system: 24-hour timeline + where Wayne steps in -->
     <section class="band is-paper" aria-labelledby="cycle-heading">
       <div class="wrap" data-mt-reveal>
         <div class="sec-head">
@@ -165,16 +256,18 @@ const faqSchema = {
             </div>
           </div>
 
-          <div class="hour-bar" aria-hidden="true">
-            <div class="hour-ticks">
-              {hours.map((item) => <span class:list={{ "is-human": item.isHuman }}></span>)}
+          {SHOW_24H && (
+            <div class="hour-bar" aria-hidden="true">
+              <div class="hour-ticks">
+                {hours.map((item) => <span class:list={{ "is-human": item.isHuman }}></span>)}
+              </div>
+              <div class="hour-axis">
+                <span>00:00</span>
+                <span>12:00</span>
+                <span>24:00</span>
+              </div>
             </div>
-            <div class="hour-axis">
-              <span>{copy.cycle.barStart}</span>
-              <span>{copy.cycle.barMid}</span>
-              <span>{copy.cycle.barEnd}</span>
-            </div>
-          </div>
+          )}
 
           <ol class="cycle-slots">
             {copy.cycle.slots.map((slot) => (
@@ -189,8 +282,6 @@ const faqSchema = {
             ))}
           </ol>
         </div>
-
-        <p class="cycle-caption">{copy.cycle.caption}</p>
       </div>
     </section>
 
@@ -200,7 +291,6 @@ const faqSchema = {
         <div class="sec-head">
           <span class="eyebrow">{copy.compare.eyebrow}</span>
           <h2 id="compare-heading">{copy.compare.heading}</h2>
-          <p>{copy.compare.intro}</p>
         </div>
 
         <div class="compare-grid">
@@ -224,12 +314,12 @@ const faqSchema = {
           </article>
         </div>
 
-        <p class="salary-note">{copy.compare.salaryPrefix}<a href={DOSM_SOURCE.url} target="_blank" rel="noopener noreferrer">{copy.compare.salaryLinkText}</a>{copy.compare.salarySuffix}</p>
+        <p class="compare-note">{copy.compare.note}</p>
       </div>
     </section>
 
     <!-- 4. Transparent pricing: all figures calculated from src/data/pricing.json -->
-    <section class="band is-lime pricing-section" id="fees" aria-labelledby="fees-heading">
+    <section class="band is-lime" id="fees" aria-labelledby="fees-heading">
       <div class="wrap" data-mt-reveal>
         <div class="sec-head">
           <span class="eyebrow">{copy.pricing.eyebrow}</span>
@@ -237,109 +327,57 @@ const faqSchema = {
           <p>{copy.pricing.intro}</p>
         </div>
 
-        <div class="pricing-scope">
-          <input class="billing-radio" type="radio" name="mt-billing" id="bill-monthly" checked />
-          <input class="billing-radio" type="radio" name="mt-billing" id="bill-annual" />
+        <div class="tiers">
+          {copy.pricing.tiers.map((tier) => (
+            <article class:list={["tier", { "is-featured": tier.featured }]}>
+              <span class="tier-kicker">{tier.kicker}</span>
+              <h3>{tier.title}</h3>
+              <p class:list={["tier-price", { "is-word": tier.word }]}>
+                {tier.main}{tier.unit && <small>{" "}{tier.unit}</small>}
+              </p>
+              <p class="tier-annual">{tier.annualLine}</p>
+              <p class="tier-note">{tier.note}</p>
+            </article>
+          ))}
+        </div>
 
-          <div class="billing-bar">
-            <div class="billing-tabs" role="group" aria-label={copy.pricing.toggleLegend}>
-              <label for="bill-monthly">{copy.pricing.monthlyLabel}</label>
-              <label for="bill-annual">{copy.pricing.annualLabel} <b>{copy.pricing.saveBadge}</b></label>
+        <div class="picker-card" role="group" aria-label={copy.pricing.pickerLegend}>
+          {pm.picker.map((pick, index) => (
+            <input
+              class="spend-radio"
+              type="radio"
+              name="mt-spend"
+              id={`pick-${index}`}
+              checked={pick.isStart}
+            />
+          ))}
+          <div class="picker-head">
+            <span class="picker-title">{copy.pricing.pickerLegend}</span>
+            <div class="picker-labels">
+              {pm.picker.map((pick, index) => (
+                <label for={`pick-${index}`}>{pick.label}</label>
+              ))}
             </div>
-            <a class="btn onpaper" href="#enquire">
-              <span>{copy.pricing.ctaForm}</span>
-              <i aria-hidden="true">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5" /></svg>
-              </i>
-            </a>
           </div>
-
-          <div class="tiers">
-            <article class="tier">
-              <span class="tier-kicker">{copy.pricing.tierBelowLabel}</span>
-              <h3>{copy.pricing.tierBelowTitle}</h3>
-              <div class="show-monthly">
-                <p class="tier-price">{rm(pm.minimumFee)}<small>{copy.pricing.perMonth}</small></p>
-                <p class="tier-note">{copy.pricing.paidMonthly}</p>
-              </div>
-              <div class="show-annual">
-                <p class="tier-price">
-                  <span class="tier-strike">{rm(pm.minimumFee)}</span>
-                  {rm(pm.annualMinimum)}<small>{copy.pricing.perMonth}</small>
-                </p>
-                <p class="tier-note">
-                  {rm(pm.annualMinimumYear)} {copy.pricing.upfrontSuffix}
-                </p>
-                <span class="tier-save">{copy.pricing.savePrefix} {rm(pm.annualMinimumSaving)} {copy.pricing.perYear}</span>
-              </div>
-            </article>
-
-            <article class="tier is-featured">
-              <span class="tier-kicker">{copy.pricing.tierPercentLabel}</span>
-              <h3>{copy.pricing.tierPercentTitle}</h3>
-              <div class="show-monthly">
-                <p class="tier-price">{pm.percent}% <small>{copy.pricing.ofAdSpend}</small></p>
-                <p class="tier-note">{copy.pricing.maxMonthlyPrefix}</p>
-              </div>
-              <div class="show-annual">
-                <p class="tier-price">
-                  <span class="tier-strike">{pm.percent}%</span>
-                  {pm.annualPercent}% <small>{copy.pricing.ofAdSpend}</small>
-                </p>
-                <p class="tier-note">{copy.pricing.maxAnnualPrefix}</p>
-                <span class="tier-save">{copy.pricing.saveUpToPrefix} {rm(pm.maxYearSaving)} {copy.pricing.perYear}</span>
-              </div>
-            </article>
-
-            <article class="tier">
-              <span class="tier-kicker">{copy.pricing.tierCustomLabel}</span>
-              <h3>{copy.pricing.tierCustomTitle}</h3>
-              <p class="tier-price is-word">{copy.pricing.tierCustomWord}</p>
-              <p class="tier-note">{copy.pricing.tierCustomCopy}</p>
-              <p class="tier-note">{copy.pricing.tierCustomNote}</p>
-            </article>
-          </div>
-
-          <div class="picker-card" role="group" aria-label={copy.pricing.pickerLegend}>
-            {pm.picker.map((pick, index) => (
-              <input
-                class="spend-radio"
-                type="radio"
-                name="mt-spend"
-                id={`pick-${index}`}
-                checked={pick.isStart}
-              />
-            ))}
-            <div class="picker-head">
-              <span class="picker-title">{copy.pricing.pickerLegend}</span>
-              <div class="picker-labels">
-                {pm.picker.map((pick, index) => (
-                  <label for={`pick-${index}`}>{pick.label}</label>
-                ))}
-              </div>
-            </div>
-            {pm.picker.map((pick, index) => (
-              <div class={`picker-result picker-panel-${index}`}>
-                <div class="picker-result-grid">
-                  <div class="picker-stat">
-                    <span>{copy.pricing.pickerMonthlyLabel}</span>
-                    <strong>{rm(pick.monthly)}{copy.pricing.perMonth}</strong>
-                    <small>{copy.pricing.paidMonthly}</small>
-                  </div>
-                  <div class="picker-stat">
-                    <span>{copy.pricing.pickerAnnualLabel}</span>
-                    <strong>{rm(pick.annual)}{copy.pricing.perMonth}</strong>
-                    <small>{rm(pick.year)} {copy.pricing.upfrontSuffix}</small>
-                  </div>
-                  <div class="picker-stat">
-                    <span>{copy.pricing.saveBadge}</span>
-                    <strong>{rm(pick.saving)}</strong>
-                    <small>{copy.pricing.savePrefix} {rm(pick.saving)} {copy.pricing.perYear}</small>
-                  </div>
+          {pm.picker.map((pick, index) => (
+            <div class={`picker-result picker-panel-${index}`}>
+              <div class="picker-result-grid">
+                <div class="picker-stat">
+                  <span>{copy.pricing.pickerMonthlyLabel}</span>
+                  <strong>{rm(pick.monthly)}{copy.pricing.perMonth}</strong>
+                </div>
+                <div class="picker-stat">
+                  <span>{copy.pricing.pickerAnnualLabel}</span>
+                  <strong>{rm(pick.annual)}{copy.pricing.perMonth}</strong>
+                  <small>{rm(pick.year)} {copy.pricing.upfrontPrefix}</small>
+                </div>
+                <div class="picker-stat">
+                  <span>{copy.pricing.pickerSavingLabel}</span>
+                  <strong>{rm(pick.saving)}{copy.pricing.perYear}</strong>
                 </div>
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
         <div class="scope-grid">
@@ -352,7 +390,6 @@ const faqSchema = {
 
           <article class="scope-box is-separate">
             <h3>{copy.pricing.separateTitle}</h3>
-            <p class="tier-note">{copy.pricing.separateIntro}</p>
             <ul class="separate-list">
               {copy.pricing.separateItems.map((item) => (
                 <li>
@@ -369,12 +406,13 @@ const faqSchema = {
           <ul class="platforms-list">
             {pm.platforms.map((platform) => <li>{platform}</li>)}
           </ul>
+          <p class="platforms-elig">{copy.pricing.platformsEligibility}</p>
           <p>{copy.pricing.platformsNote}</p>
         </div>
       </div>
     </section>
 
-    <!-- 5. Founder accountability -->
+    <!-- 5. Who runs your ads: why Wayne built it + 6 years experience -->
     <section class="band is-paper" aria-labelledby="founder-heading">
       <div class="wrap founder-grid" data-mt-reveal>
         <div class="portrait-frame">
@@ -383,21 +421,14 @@ const faqSchema = {
             width="850"
             height="1063"
             alt={copy.founder.portraitAlt}
-            decoding="async"
+            decoding="sync"
+            fetchpriority="high"
           />
         </div>
         <div class="founder-copy">
           <span class="eyebrow">{copy.founder.eyebrow}</span>
           <h2 id="founder-heading">{copy.founder.heading}</h2>
           {copy.founder.paragraphs.map((text) => <p>{text}</p>)}
-          <ul class="pillars">
-            {copy.founder.pillars.map((pillar) => (
-              <li>
-                <strong>{pillar.figure}</strong>
-                <span>{pillar.text}</span>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
     </section>
@@ -412,7 +443,7 @@ const faqSchema = {
             {copy.enquire.bullets.map((bullet) => <li>{bullet}</li>)}
           </ul>
           <div>
-            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_enquire`} tone="lime">
+            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_enquire`} tone="ink" class="outline-dark">
               {copy.enquire.whatsappCta}
             </WhatsAppButton>
           </div>
@@ -422,7 +453,7 @@ const faqSchema = {
           <div class="done-box" id="sent" tabindex="-1">
             <h3>{copy.enquire.doneTitle}</h3>
             <p>{copy.enquire.doneBody}</p>
-            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_success`}>
+            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_success`} tone="ink" class="outline-light">
               {copy.enquire.doneWhatsapp}
             </WhatsAppButton>
           </div>
@@ -521,7 +552,7 @@ const faqSchema = {
               </Fragment>
             )}
 
-            <button class="btn onpaper" type="submit">
+            <button class="btn onink" type="submit">
               <span>{copy.enquire.submitLabel}</span>
               <i aria-hidden="true">
                 <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8" /></svg>
@@ -530,7 +561,7 @@ const faqSchema = {
 
             <p class="form-status" role="status" id="lead-status"></p>
             <div class="form-fail" id="lead-fail" hidden>
-              <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_error`} tone="lime">
+              <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_error`} tone="ink" class="outline-light">
                 {copy.enquire.failWhatsapp}
               </WhatsAppButton>
             </div>
@@ -547,8 +578,8 @@ const faqSchema = {
           <h2 id="faq-heading">{copy.faq.heading}</h2>
         </div>
         <div class="faq-list">
-          {copy.faq.items.map((item, index) => (
-            <details open={index === 0}>
+          {copy.faq.items.map((item) => (
+            <details>
               <summary>{item.question}</summary>
               <p>{item.answer}</p>
             </details>
@@ -720,7 +751,8 @@ const faqSchema = {
     });
   }
 
-  // Show the mobile floating dual-CTA bar only while scrolling middle sections (hidden over hero CTAs, form and footer).
+  // Show the mobile floating dual-CTA bar only while scrolling middle sections.
+  // Hides over hero CTAs, the enquiry form, the footer, or when an input is focused / mobile keyboard is open.
   const sticky = document.getElementById("sticky-bar");
   const hideTargets = [
     document.querySelector(".hero-cta"),
@@ -730,16 +762,22 @@ const faqSchema = {
   if (sticky && hideTargets.length) {
     document.documentElement.classList.add("has-sticky-bar");
     const updateSticky = () => {
-      const vh = window.innerHeight;
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      const focused = document.activeElement;
+      const editingInput = Boolean(focused && /^(INPUT|TEXTAREA|SELECT)$/.test(focused.tagName));
+      const keyboardTight = vh < 500;
       const anyInView = hideTargets.some((el) => {
         const rect = el.getBoundingClientRect();
         return rect.bottom > 0 && rect.top < vh;
       });
-      sticky.classList.toggle("is-hidden", anyInView);
+      sticky.classList.toggle("is-hidden", editingInput || keyboardTight || anyInView);
     };
     updateSticky();
     window.addEventListener("scroll", updateSticky, { passive: true });
     window.addEventListener("resize", updateSticky, { passive: true });
+    window.visualViewport?.addEventListener("resize", updateSticky);
+    document.addEventListener("focusin", updateSticky);
+    document.addEventListener("focusout", updateSticky);
   }
 
   // Light progressive scroll reveal (never hides content if JS is off or reduced motion is preferred).

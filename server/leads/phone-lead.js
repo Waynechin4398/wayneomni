@@ -128,7 +128,7 @@ export function validatePhoneLead(body, formKey = PHONE_FORM) {
     if (!lead.business) errors.business = "Please tell me what your business sells.";
     if (!consent) errors.consent = "Please tick the box so I can contact you.";
   } else {
-    lead.brief = `${phoneLine(lead.phone)}生意卖什么：${lead.business}\n每月广告预算：${lead.budget || "没有填"}\n表单：AI 营销团队着陆页（中文）`;
+    lead.brief = `${phoneLine(lead.phone)}生意卖什么：${lead.business}\n每月广告预算：${lead.budget || "没有填"}\n表单：AI 营销团队页面（中文）`;
     if (!lead.name) errors.name = "请填写怎么称呼你。";
     else if (/https?:\/\//i.test(lead.name)) errors.name = "称呼里请不要放链接。";
     if (!lead.phone) errors.phone = "请填写正确的 WhatsApp 号码，例如 012-345 6789。";
