@@ -25,6 +25,10 @@ const services = defineCollection({
     faqs: z.array(z.object({
       question: z.string(),
       answer: z.string(),
+      link: z.object({
+        words: z.string(),
+        href: z.string(),
+      }).optional(),
     })),
     ctaTitle: z.string(),
     ctaCopy: z.string(),

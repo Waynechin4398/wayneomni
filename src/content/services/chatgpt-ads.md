@@ -38,7 +38,7 @@ deliverables:
   - Ads Manager setup or audit
   - Conversion tracking, set up and tested on your website
   - Landing page check, so OpenAI can open and review it
-  - Headlines, descriptions, context hints and image direction
+  - Headlines, descriptions, context hints and ad images
   - Test plan with a budget, a length and what counts as a result
   - Weekly optimisation notes and monthly report
 faqs:
@@ -46,10 +46,11 @@ faqs:
     answer: This is what OpenAI's policies said on 2 January 2027 for advertisers outside the US. Healthcare and medicine are generally not allowed, including medical, dental and aesthetic clinics and dietary supplements. Legal services, individual job listings, and homes for sale or rent are not allowed. A job or property platform may be allowed if neither the ad nor the page it links to shows a specific listing. Financial services need OpenAI's approval, which only a small group of advertisers has for now. Some, such as personal loans, are not accepted at all. Alcohol, tobacco, gambling, dating, adult content and political ads are not allowed either. The rules change, so I check them again before we start.
   - question: If I pay for ads, will ChatGPT recommend my business?
     answer: No. Ads appear below the answer and are labelled as ads, and OpenAI says they do not influence what ChatGPT answers. Being mentioned in the answer itself depends on how easily AI assistants can find, understand and trust your business. That is separate work, explained on my AI Visibility page.
-  - question: How is ChatGPT Ads management scoped and quoted?
-    answer: Management is quoted in writing based on your campaign goal (enquiries or website traffic), creative testing volume and tracking setup. If you have your own ad account, OpenAI bills you directly. If you don't, I pay OpenAI and show you OpenAI's invoices.
-  - question: Do you have results from ChatGPT Ads yet?
-    answer: No. I have a ChatGPT Ads account and working conversion tracking on my own website, but I have not run any ChatGPT ads yet. The platform is still in beta, and OpenAI says it has no performance benchmarks yet either. That is why I start with a small, tracked test and not with a forecast.
+  - question: How much does ChatGPT Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. Ad images are included in the service fee; landing pages are quoted separately. You can see the exact amounts on the Pricing page. Ad spend is separate; you open and own your ChatGPT Ads account in your company's name (I'll help you set it up if you don't have one yet) and pay OpenAI directly.
+    link:
+      words: Pricing page
+      href: /pricing/
   - question: What does the ad look like, and who sees it?
     answer: Your business name and logo, a short headline and description, an image and a link to your page, shown below an answer and labelled as an ad. OpenAI shows ads to people on the Free and Go plans. People on Plus, Pro and business plans do not see them, and neither do accounts it identifies as under 18.
   - question: How is it different from Google Ads?
@@ -61,7 +62,7 @@ faqs:
   - question: How quickly do the figures arrive?
     answer: "OpenAI updates views and clicks about every 15 minutes. Spend figures can arrive 7 to 8 hours late, and conversions can take 24 to 48 hours. So the account is checked once a day, and the test is judged on complete days. Stopping is not immediate either: after a campaign is paused, OpenAI says ads can sometimes keep appearing for up to 24 hours."
   - question: Who owns the ad account?
-    answer: Accounts you already have are yours. Your Ads Manager account stays in your business's name, and I work through access you can remove. If you don't have one, OpenAI asks for a separate account for each advertiser, so I agree the setup with you in writing before the work starts.
+    answer: You do. OpenAI requires each advertiser to have their own account, so your ChatGPT Ads account stays in your company's name and you pay OpenAI directly. If you don't have one yet, you open it in your company's name with my help, and I work through access you can remove at any time.
   - question: Can you guarantee enquiries from ChatGPT Ads?
     answer: No. It is a new channel, and OpenAI says delivery and spend can move up and down during the beta. I commit to an eligibility check, tested tracking, a budget agreed first and an honest answer at the end of the test.
 process:

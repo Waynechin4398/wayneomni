@@ -45,6 +45,10 @@ const serviceSchema = {
 const isAdService = ["google-ads", "meta-ads", "tiktok-ads", "chatgpt-ads", "paid-media"].includes(service.id);
 // The calculator's suggested click costs are not based on ChatGPT Ads, so that page does not link to it.
 const showCalculator = isAdService && service.id !== "chatgpt-ads";
+const around = ({ answer, link }: { answer: string; link?: { words: string; href: string } }) => {
+  const at = link ? answer.lastIndexOf(link.words) : -1;
+  return link && at >= 0 ? { before: answer.slice(0, at), link, after: answer.slice(at + link.words.length) } : null;
+};
 const siblingPages = parentService
   ? allServices.filter((item) => item.data.parent === parentService.id && item.id !== service.id).sort((a, b) => a.data.order - b.data.order)
   : [];
@@ -181,12 +185,15 @@ const siblingPages = parentService
       <h2 id="faq-heading">Questions worth answering early.</h2>
     </div>
     <div class="faq-list">
-      {service.data.faqs.map((faq: { question: string; answer: string }, index: number) => (
-        <details>
-          <summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<i aria-hidden="true">+</i></summary>
-          <div class="faq-answer"><p>{faq.answer}</p></div>
-        </details>
-      ))}
+      {service.data.faqs.map((faq: { question: string; answer: string; link?: { words: string; href: string } }, index: number) => {
+        const linked = around(faq);
+        return (
+          <details>
+            <summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<i aria-hidden="true">+</i></summary>
+            <div class="faq-answer"><p>{linked ? <>{linked.before}<a href={linked.link.href}>{linked.link.words}</a>{linked.after}</> : faq.answer}</p></div>
+          </details>
+        );
+      })}
     </div>
   </section>
 

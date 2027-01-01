@@ -63,7 +63,7 @@ related:
   - propertylab-webinar-acquisition
 agent:
   name: "Ads Agent"
-  summary: "The Ads Agent watches your Meta, Google, TikTok and LinkedIn accounts every day, so testing and optimisation do not wait for a monthly report."
+  summary: "The Ads Agent watches your Meta, Google, TikTok, LinkedIn and ChatGPT Ads accounts every day, so testing and optimisation do not wait for a monthly report."
   daily:
     - "Reads spend, cost per lead and creative performance across every active campaign"
     - "Flags creative fatigue and wasted spend as soon as the data is clear"
