@@ -29,7 +29,7 @@ The right choice depends less on the label and more on **who will actually work 
 
 - **Hire a freelancer** if your budget is modest (roughly RM1,000 to RM5,000 a month in ad spend), you run one or two services, and you want to speak directly to the person changing your account.
 - **Hire an agency** if you spend heavily across several platforms, need creative production, video and reporting from a team, or cannot depend on one person's availability.
-- Either way, insist on **your own account ownership**, **conversion tracking** and a **written weekly routine**. Those three matter more than the title on the business card.
+- Either way, insist on **clear account ownership** (ideally yours), **conversion tracking** and a **written weekly routine**. Those three matter more than the title on the business card.
 
 ## Side-by-side comparison
 
@@ -75,7 +75,7 @@ You get the direct line of a senior specialist with more consistent daily covera
 ## 8 questions to ask before you hire anyone
 
 1. **Who will work on my account each week, and how many years of Google Ads experience do they have?**
-2. **Will the account and billing be in my name?** The answer should be yes, with manager access you can remove.
+2. **Will the account and billing be in my name?** Yes is the safest answer, with manager access you can remove. If the provider pays Google instead, get that in writing and ask to see Google's invoices.
 3. **How will you track enquiries**, including calls and WhatsApp clicks, before increasing budget?
 4. **What do you check every week?** Expect search terms, negative keywords, locations and budget pacing.
 5. **What does the monthly report show?** Ask for spend, enquiries, cost per enquiry and what changed.
@@ -86,8 +86,8 @@ You get the direct line of a senior specialist with more consistent daily covera
 ## Red flags
 
 - **Guaranteed first position or a guaranteed cost per lead.** Nobody controls Google's auction.
-- **The account is created under the provider's name** and you can't see it.
-- **Ad spend is paid to the provider** with no Google invoice shown.
+- **The account is hidden from you.** The provider won't say who owns it or show you what is running.
+- **No Google invoices.** The provider handles the ad spend but won't show you what Google charged.
 - **No mention of conversion tracking** in the proposal.
 - **A long lock-in** before any result has been shown.
 - **Reports that only show clicks and impressions**, never enquiries.
@@ -110,7 +110,7 @@ Many can. If you need both, check that they have real experience on each platfor
 
 ### What if my freelancer becomes unavailable?
 
-Because the account is in your name, you can give access to someone else at any time. Ask for a short written record of the account structure and recent changes so a handover is easy.
+If the account is in your name, you can give access to someone else at any time. If it isn't, agree in writing before you start what happens to the campaigns. Either way, ask for a short written record of the account structure and recent changes so a handover is easy.
 
 ### Does Wayne Omni work with businesses in any location?
 

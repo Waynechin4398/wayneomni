@@ -40,7 +40,7 @@ deliverables:
   - Weekly optimisation notes and monthly report
 faqs:
   - question: How is TikTok Ads management scoped and quoted?
-    answer: Management is quoted in writing based on your campaign goals (lead generation, traffic or TikTok Shop), creative testing volume and tracking setup. Your ad spend is paid directly to TikTok from your own account.
+    answer: Management is quoted in writing based on your campaign goals (lead generation, traffic or TikTok Shop), creative testing volume and tracking setup. If you have your own ad account, TikTok bills you directly. If you don't, I pay TikTok and show you TikTok's invoices.
   - question: Is TikTok Ads worth it for a service business?
     answer: It can be, especially for consumer services with a visual story. TikTok is better at creating interest than capturing people already searching, so it often works alongside Google Search rather than replacing it. I usually recommend a small, well-tracked test first.
   - question: What is the difference between Spark Ads and normal ads?
@@ -50,7 +50,7 @@ faqs:
   - question: Can you guarantee viral results or ROAS?
     answer: No. Reach and sales depend on creative, product, price and timing. I commit to structured testing and honest measurement.
   - question: Who owns the TikTok accounts?
-    answer: You do. Ads Manager, Business Center and TikTok Shop stay in your name, and I work through access you can remove.
+    answer: Accounts you already have are yours. Your Ads Manager, Business Center and TikTok Shop stay in your name, and I work through access you can remove. If you don't have an ad account, the ads run without a client-owned one, as agreed in writing before the work starts.
 process:
   - title: Audit account and content
     description: Review Ads Manager, Pixel or Shop setup, past videos and what has already worked organically.

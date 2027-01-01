@@ -41,7 +41,7 @@ deliverables:
   - Weekly optimisation notes and monthly report
 faqs:
   - question: How is Google Ads management scoped and quoted?
-    answer: Management is quoted as a custom monthly engagement after reviewing your account, number of campaigns, target languages and locations, and whether tracking or landing pages need to be fixed first. Your ad budget is always paid directly to Google from your own account, and you get the exact scope and fee in writing before anything starts.
+    answer: Management is quoted as a custom monthly engagement after reviewing your account, number of campaigns, target languages and locations, and whether tracking or landing pages need to be fixed first. If you have your own Google Ads account, Google bills you directly. If you don't, I pay Google and show you Google's invoices. Either way, you get the exact scope and fee in writing before anything starts.
   - question: How do AI agents improve account management?
     answer: AI agents handle the repetitive daily monitoring, such as reading search terms, checking budget pacing and tracking health, flagging irrelevant queries and preparing report drafts. Wayne reviews and approves every change before it goes live, so you get senior judgement with daily coverage.
   - question: How much ad budget do I need for Google Ads?
@@ -51,7 +51,7 @@ faqs:
   - question: Is there a contract or lock-in period?
     answer: Terms are kept clear and straightforward, agreed in writing before work starts. After initial setup, ongoing management is designed to be transparent without unnecessary long lock-ins.
   - question: Will I keep ownership of the Google Ads account?
-    answer: Yes. The Google Ads account, its data and the billing stay in your name. I work through manager access that you can remove at any time.
+    answer: Yes, if you have your own account. The account, its data and the billing stay in your name, and I work through manager access that you can remove at any time. If you don't have one, the ads run without a client-owned account, as agreed in writing before the work starts.
   - question: Do you work with businesses in any location?
     answer: Yes. I work with businesses wherever they are based and set up campaigns in English, Chinese and Bahasa Melayu. Location settings are limited to the areas you actually serve.
   - question: Should I hire a freelancer or an agency for Google Ads?

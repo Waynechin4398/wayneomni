@@ -31,7 +31,7 @@ This checklist is the order I use when I audit a Malaysian business's Google Ads
 
 Audit in this order, because each step depends on the one before:
 
-1. **Ownership:** you own the account and the billing.
+1. **Ownership:** you own the account and the billing, or any other set-up is in writing.
 2. **Tracking:** conversions count real enquiries, not page views.
 3. **Settings:** the right locations, networks, languages and schedule.
 4. **Search terms:** you're paying for searches that match what you sell.
@@ -45,11 +45,11 @@ If tracking is broken, fix that first. Every other decision, including Google's 
 | # | Check | Good looks like |
 |---|---|---|
 | 1 | Who owns the account? | Your business email has **admin** access, not only your agency |
-| 2 | Who pays Google? | The payment profile is in your business name; you can see Google's invoices |
+| 2 | Who pays Google? | The payment profile is in your business name, or your provider pays under a written agreement. Either way, you can see Google's invoices |
 | 3 | Who else has access? | Only people and agencies currently working on it; remove ex-staff and old vendors |
 | 4 | Is the account linked to GA4? | Yes, with the right GA4 property |
 
-If an agency created the account under its own manager account and you can't get admin access, that's the first thing to fix. You should be able to leave an agency without losing your account history.
+If an agency created the account under its own manager account and you can't get admin access, that's the first thing to fix. You should be able to leave an agency without losing your account history. If you agreed in writing that the provider runs the ads without an account of yours, check that you can see Google's invoices instead.
 
 ## 2. Conversion tracking
 

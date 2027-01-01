@@ -117,7 +117,7 @@ If you can answer all eight, you understand your account better than most busine
 | Same report every month with no actions or next steps | Little active management |
 | Results blamed on "the algorithm" every month | No ownership of what to fix |
 
-You should always own your Google Ads account and have admin access. A good agency report shows results, explains what changed and says what happens next month.
+It's best to own your Google Ads account and have admin access. If your provider pays Google for you instead, have that in writing and ask for Google's invoices alongside the report. A good agency report shows results, explains what changed and says what happens next month.
 
 ## Frequently asked questions
 
