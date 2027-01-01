@@ -30,7 +30,7 @@ This guide splits the cost into its two real parts, gives typical Malaysian rang
 Google Ads in Malaysia has two costs:
 
 1. **The management fee**, paid to whoever runs the account. Most agencies in Malaysia quote **RM1,800 to RM3,000+ a month**, or **15–20% of ad spend with a minimum retainer**, while independent freelancers and specialist setups often quote lower depending on scope.
-2. **The ad budget**, paid directly to Google. Small service businesses can start from about **RM1,000 a month**, but **RM1,500 or more** gives the campaign enough clicks to learn within a month or two.
+2. **The ad budget**, which Google charges for clicks. Small service businesses can start from about **RM1,000 a month**, but **RM1,500 or more** gives the campaign enough clicks to learn within a month or two.
 
 So a realistic starting total for a Malaysian SME is roughly **RM1,800 to RM4,500 a month** (fee plus spend), depending on the industry and who manages it.
 
@@ -50,7 +50,7 @@ Published examples show how wide the range is. One regional agency lists Google 
 
 ## Part 2: the ad budget you pay Google
 
-The ad budget is the money Google charges for clicks. It goes from your card to Google, not to the agency. A good manager will never ask you to pay ad spend through them without showing you Google's invoices.
+The ad budget is the money Google charges for clicks. With your own account, it goes straight from your card to Google. Some providers pay Google for you instead. That is fine when it is agreed in writing and they show you Google's invoices. If they won't show you the invoices, look elsewhere.
 
 How much you need depends on the cost per click (CPC) in your industry. Rough Malaysian ranges reported by agencies:
 
@@ -80,7 +80,7 @@ Whatever the price, ask whether these are covered:
 - **Ad copy and asset testing** on a planned schedule.
 - **A monthly report in plain language**: spend, enquiries, cost per enquiry and what changed.
 - **Landing page recommendations** when the page, not the bid, is the problem.
-- **Account ownership** in your name, with manager access you can remove.
+- **Clear account ownership**, ideally in your name with manager access you can remove. Any other set-up should be in writing.
 
 If a quote doesn't mention tracking or search terms, you are paying for someone to watch the budget, not to manage it.
 
@@ -96,7 +96,7 @@ Then ask each provider: "Who will actually work on my account each week, and wha
 
 ## How Wayne Omni scopes Google Ads management
 
-Wayne Omni's [Google Ads management](/services/google-ads/) is scoped as a custom monthly engagement rather than a percentage of your ad spend. Your ad budget is always paid directly to Google from your own account.
+Wayne Omni's [Google Ads management](/services/google-ads/) is scoped as a custom monthly engagement rather than a percentage of your ad spend. If you have your own account, Google bills you directly. If you don't, I pay Google and show you Google's invoices.
 
 AI agents handle the repetitive daily checks (search terms, budget pacing, tracking health and report drafts), while I review and approve every change myself. The exact scope and fee depend on how many campaigns, languages and locations you need, and whether tracking or landing pages need fixing first. You get the full scope and quote in writing before anything starts — [request a custom plan](/contact/?service=google-ads) to review your account.
 
@@ -112,7 +112,7 @@ Not always. It is fair for large accounts where more spend means more work. For 
 
 ### Do I pay the ad budget to the agency?
 
-You shouldn't need to. The safest set-up is that Google bills your own card or company account, and the agency gets manager access only.
+Usually not. The safest set-up is that Google bills your own card or company account, and the agency gets manager access only. If the agency pays Google instead, get the arrangement in writing and ask to see Google's invoices.
 
 ### How long before I know if the cost is worth it?
 

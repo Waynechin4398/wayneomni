@@ -40,7 +40,7 @@ deliverables:
   - Weekly optimisation notes and monthly report
 faqs:
   - question: How is Meta Ads management scoped and quoted?
-    answer: Management is quoted in writing after reviewing your offer, number of campaigns, languages, creative needs and tracking setup. Your ad budget is paid directly to Meta from your own Business Manager account.
+    answer: Management is quoted in writing after reviewing your offer, number of campaigns, languages, creative needs and tracking setup. If you have your own ad account, Meta bills you directly. If you don't, I pay Meta and show you Meta's invoices.
   - question: Should I use lead ads or send people to WhatsApp?
     answer: Both can work. Instant forms are easy to complete but attract more low-intent submissions. Click-to-WhatsApp starts a real conversation but needs someone to reply quickly. I choose based on your sales process and team capacity, and often test both.
   - question: Do you also manage Instagram ads?
@@ -50,7 +50,7 @@ faqs:
   - question: Can you guarantee a cost per lead?
     answer: No. Costs depend on your market, season, creative and offer. What I can promise is clean tracking, disciplined testing and honest reporting on lead quality.
   - question: Who owns the ad account and the Pixel?
-    answer: You do. Everything stays in your Business Manager, and I work through partner access that you control.
+    answer: If you have your own ad account, you own both. They stay in your Business Manager, and I work through partner access that you control. If you don't have one, ownership is agreed before the work starts.
 process:
   - title: Audit account and tracking
     description: Review past campaigns, Pixel and Conversions API events, lead forms and how leads are followed up.
