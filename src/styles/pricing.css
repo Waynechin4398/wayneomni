@@ -32,14 +32,14 @@
 @supports not selector(:has(*)) { .fees-switch { display: none; } }
 
 /* ---------- Plan cards ---------- */
-.fees-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 1.2rem; }
-/* Row 1 lines up the coloured heads and their buttons. The customised card stops after row 2; the notes sit under it in row 3. */
-.fees-card { --head: var(--ink); display: grid; grid-row: 1 / span 3; grid-template-rows: subgrid; border: 2px solid var(--ink); border-radius: var(--radius); background: linear-gradient(var(--head) 50%, var(--white) 0); overflow: hidden; }
-.fees-card.is-plain { --head: var(--metal); grid-row: 1 / span 2; }
-.fees-side { display: grid; grid-area: 3 / 3; gap: 1.2rem; align-content: start; padding-top: 1.2rem; }
+.fees-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 0 1.2rem; }
+/* Row 1 lines up the prices and buttons, row 2 the platforms. The customised card stops after row 3; the notes sit under it in row 4. */
+.fees-card { --head: var(--ink); display: grid; grid-row: 1 / span 4; grid-template-rows: subgrid; border: 2px solid var(--ink); border-radius: var(--radius); background: linear-gradient(var(--head) 50%, var(--white) 0); overflow: hidden; }
+.fees-card.is-plain { --head: var(--metal); grid-row: 1 / span 3; }
+.fees-side { display: grid; grid-area: 4 / 3; gap: 1.2rem; align-content: start; padding-top: 1.2rem; }
 .fees-card.is-lime { --head: var(--lime); box-shadow: 8px 8px 0 var(--ink); }
 .fees-card-head { container-type: inline-size; display: flex; flex-direction: column; padding: 1.6rem 1.5rem 1.5rem; background: var(--head); }
-.is-dark .fees-card-head { color: var(--paper); }
+.is-dark :is(.fees-card-head, .fees-card-spread) { color: var(--paper); }
 .fees-card h3 { margin: .55rem 0 0; font: 800 clamp(1.1rem, 1.55vw, 1.4rem)/1.15 var(--display); letter-spacing: -.03em; }
 .fees-copy { margin: .5rem 0 0; line-height: 1.5; }
 .fees-card-price { padding-top: 1.3rem; }
@@ -66,6 +66,13 @@
 .fees-card-price { padding-bottom: 1.1rem; }
 .is-dark .button { border-color: var(--white); }
 
+/* Ad platforms, still on the card's colour. The 1px overlap hides the seam under the price block. */
+.fees-card-spread { margin-top: -1px; padding: 1px 1.5rem 1.5rem; background: var(--head); font-size: 1rem; line-height: 1.35; }
+.fees-card-spread p { margin: 0; text-wrap: balance; }
+.fees-card-spread p:first-child { font-weight: 700; }
+.fees-card-spread ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .65rem 0 .7rem; padding: 0; }
+.fees-card-spread li { padding: .42rem .7rem; border: 1.5px solid currentColor; border-radius: var(--pill); font-size: .86rem; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+
 /* Ad spend picker in the percentage card */
 .fees-picker { margin: 0 0 1.5rem; padding: 1rem; border: 0; border-radius: 22px; background: var(--ink); color: var(--paper); min-width: 0; }
 .fees-picker legend { float: left; width: 100%; margin-bottom: .7rem; padding: 0; font-weight: 600; line-height: 1.3; }
@@ -88,7 +95,7 @@
 }
 
 /* Included services */
-.fees-card-body { container-type: inline-size; grid-row: 2 / -1; padding: 1.5rem; border-top: 2px solid var(--ink); background: var(--white); }
+.fees-card-body { container-type: inline-size; grid-row: 3 / -1; padding: 1.5rem; border-top: 2px solid var(--ink); background: var(--white); }
 .fees-card-body h4 { margin: 0 0 1rem; font: 700 1.05rem/1.3 var(--body); }
 .fees-ticks, .fees-separate { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem; line-height: 1.4; }
 .fees-ticks li, .fees-separate li { position: relative; padding-left: 2rem; }

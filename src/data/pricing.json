@@ -7,7 +7,7 @@
   "annualSaving": 20,
   "customAbove": 100000,
   "setupFeePerPlatform": 100,
-  "platforms": ["Meta (Facebook & Instagram)", "Google", "TikTok", "LinkedIn", "ChatGPT Ads"],
+  "platforms": ["Meta Ads", "Google Ads", "TikTok Ads", "LinkedIn Ads", "ChatGPT Ads"],
   "services": [
     "Ad account and conversion tracking audit",
     "Campaign setup and structure",

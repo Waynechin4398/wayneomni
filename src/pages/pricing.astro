@@ -8,6 +8,7 @@ import FaqBlock from "../components/FaqBlock.astro";
 import CtaBand from "../components/CtaBand.astro";
 import PlanPrice from "../components/PlanPrice.astro";
 import PlanServices from "../components/PlanServices.astro";
+import PlanPlatforms from "../components/PlanPlatforms.astro";
 import pricing from "../data/pricing.json";
 
 const { minimumFee, percentFrom, percent, maximumFee, annualSaving, customAbove, setupFeePerPlatform, platforms } = pricing;
@@ -159,6 +160,7 @@ const schema = {
           </div>
           <a class="button cta-secondary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_minimum">Contact me <span aria-hidden="true">↗</span></a>
         </div>
+        <PlanPlatforms />
         <div class="fees-card-body">
           <h4>Included in the service fee</h4>
           <PlanServices />
@@ -182,6 +184,7 @@ const schema = {
           </div>
           <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_percentage">Contact me <span aria-hidden="true">↗</span></a>
         </div>
+        <PlanPlatforms />
         <div class="fees-card-body">
           <fieldset class="fees-picker">
             <legend>See it for your monthly ad spend</legend>
@@ -226,6 +229,7 @@ const schema = {
           </div>
           <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_customised">Contact me <span aria-hidden="true">↗</span></a>
         </div>
+        <PlanPlatforms />
         <div class="fees-card-body">
           <h4>Included in the service fee</h4>
           <ul class="fees-ticks"><li>Everything in the other plans</li></ul>
@@ -280,12 +284,12 @@ const schema = {
     <ul class="fees-platforms" aria-label="Ad platforms">
       {platforms.map((platform) => <li>{platform}</li>)}
     </ul>
-    <p class="fees-platform-note">Facebook and Instagram are both on Meta, so they count as one platform.</p>
+    <p class="fees-platform-note">Meta Ads covers Facebook and Instagram, and counts as one platform.</p>
     <div class="fees-extras">
       <article class="fees-setup" data-reveal="fade-up">
         <span class="fees-label">Account setup · One-time</span>
         <h3>{rm(setupFeePerPlatform)} <small>per platform</small></h3>
-        <p>Charged once for each platform, on top of the service fee. Two platforms, such as Meta and Google, come to {rm(setupFeePerPlatform * 2)}.</p>
+        <p>Charged once for each platform, on top of the service fee. Two platforms, such as Meta Ads and Google Ads, come to {rm(setupFeePerPlatform * 2)}.</p>
       </article>
       <article data-reveal="fade-up" data-reveal-delay={70}>
         <span class="fees-label">Ad spend</span>
