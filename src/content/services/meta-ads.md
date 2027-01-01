@@ -36,6 +36,7 @@ deliverables:
   - Campaign and audience structure
   - Lead form or WhatsApp flow design
   - Creative testing plan and production direction
+  - Ad images and ad video editing
   - Offline conversion setup where your CRM supports it
   - Weekly optimisation notes and monthly report
 faqs:

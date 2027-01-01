@@ -25,7 +25,7 @@ const annualFee = (spend: number) => lessSaving(serviceFee(spend));
 const yearTotal = (spend: number) => annualFee(spend) * 12;
 const yearSaving = (spend: number) => (serviceFee(spend) - annualFee(spend)) * 12;
 const examples = pricing.examples.map((spend) => ({ spend, fee: serviceFee(spend), rule: feeRule(spend), annual: annualFee(spend), year: yearTotal(spend), saving: yearSaving(spend) }));
-// The ad spend picker in the percentage card. "+" marks an amount where the fee is already at its maximum.
+// The ad spend picker under the cards. "+" marks an amount where the fee is already at its maximum.
 const picks = pricing.picker.amounts.map((spend) => ({
   spend,
   label: `${rm(spend)}${serviceFee(spend) === maximumFee ? "+" : ""}`,
@@ -49,12 +49,17 @@ const faqs = [
     answer: "No. Ad spend is separate. If you have your own ad account, the platform bills you directly. If you don’t, I pay the platform, show you its invoices and invoice you for that month’s ad budget. On the monthly plan, the same invoice covers the service fee. On the annual plan, you have already paid the service fee for the year.",
   },
   {
+    question: "Can I run ads with a small budget?",
+    answer: `Yes. For ad spend below ${rm(percentFrom)} a month, the service fee is ${rm(minimumFee)} a month, or ${rm(lessSaving(minimumFee))} a month on the annual plan. A small budget brings fewer clicks and enquiries, so it takes longer to see which ads work. It usually goes further on one platform and one offer than spread across several. Some platforms also set a minimum daily budget, so I check which ones fit before you spend. You can try your own numbers in the budget calculator.`,
+    link: { words: "budget calculator", href: "/calculator/" },
+  },
+  {
     question: `Is the ${percent}% charged per platform or on the total?`,
     answer: `On the total. I add up your monthly ad spend on all platforms and work out one service fee. For example, ${split.map((item) => `${rm(item.spend)} on ${item.name}`).join(" and ")} is ${rm(splitTotal)} in total, so the service fee is ${rm(serviceFee(splitTotal))} a month on the monthly plan.`,
   },
   {
     question: "How much do I save with the annual plan?",
-    answer: `${annualSaving}% of the service fee, when you pay the full year upfront. For example, with ${rm(splitTotal)} in ad spend a month, you pay ${rm(yearTotal(splitTotal))} for the year instead of ${rm(serviceFee(splitTotal) * 12)}. Ad spend is not paid upfront for the year. The saving does not apply to ad spend, the account setup fee or the customised plan.`,
+    answer: `${annualSaving}% of the service fee, when you pay the full year upfront. For example, with ${rm(splitTotal)} in ad spend a month, you pay ${rm(yearTotal(splitTotal))} for the year instead of ${rm(serviceFee(splitTotal) * 12)}. The annual plan covers the service fee only, so you do not pay your ad spend upfront for the year. The saving does not apply to the account setup fee or the customised plan.`,
   },
   {
     question: "What if I raise my ad budget during the year?",
@@ -62,7 +67,7 @@ const faqs = [
   },
   {
     question: "Is the account setup fee monthly?",
-    answer: `No. It is a one-time fee of ${rm(setupFeePerPlatform)} for each platform, charged on top of the service fee. Facebook and Instagram are both on Meta, so they count as one platform.`,
+    answer: `No. It is a one-time fee of ${rm(setupFeePerPlatform)} for each platform, charged on top of the service fee. The annual saving does not apply to it. Facebook and Instagram are both on Meta, so they count as one platform.`,
   },
   {
     question: "What is the maximum service fee?",
@@ -70,7 +75,7 @@ const faqs = [
   },
   {
     question: "What does the service fee cover?",
-    answer: "Running your paid ads, including making ad images and editing ad videos. Video recording is quoted separately, and so are landing pages, websites and SEO Management.",
+    answer: "Running your paid ads, including making ad images and editing ad videos. Video recording is quoted separately, and so are landing pages, websites and SEO Management. You get the same services at every level of ad spend.",
   },
 ];
 
@@ -131,7 +136,7 @@ const schema = {
     <p>Your total monthly ad spend decides the fee. Ad spend itself is separate.</p>
   </section>
 
-  <section class="section fees-plans" id="service-fee" aria-labelledby="fees-plans-title">
+  <section class="section fees-plans" id="service-fee" aria-labelledby="fees-plans-title" data-hides-float>
     <div class="fees-plans-head">
       <h2 id="fees-plans-title">Pay yearly and save {annualSaving}%.</h2>
       <fieldset class="fees-switch">
@@ -141,118 +146,84 @@ const schema = {
       </fieldset>
     </div>
 
-    <div class="fees-grid" data-hides-float>
+    <div class="fees-grid">
       <article class="fees-card is-dark">
-        <div class="fees-card-head">
+        <div class="fees-row fees-range">
           <p class="fees-label">Monthly ad spend</p>
           <h3>Below {rm(percentFrom)}</h3>
-          <div class="fees-card-price">
-            <PlanPrice
-              monthly={rm(minimumFee)}
-              annual={rm(lessSaving(minimumFee))}
-              unit="/month"
-              spokenUnit="a month"
-              off={off}
-              saving={`${rm((minimumFee - lessSaving(minimumFee)) * 12)} a year`}
-              annualNote={`${rm(lessSaving(minimumFee) * 12)} paid yearly upfront`}
-              monthlyNote="Paid monthly"
-            />
-          </div>
-          <a class="button cta-secondary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_minimum">Contact me <span aria-hidden="true">↗</span></a>
+          <b class="fees-off when-annual">{off}</b>
         </div>
+        <PlanPrice
+          monthly={rm(minimumFee)}
+          annual={rm(lessSaving(minimumFee))}
+          unit="/month"
+          spokenUnit="a month"
+          saving={`${rm((minimumFee - lessSaving(minimumFee)) * 12)} a year`}
+          annualNote={`${rm(lessSaving(minimumFee) * 12)} paid yearly upfront`}
+          monthlyNote="Paid monthly"
+        />
+        <a class="button cta-secondary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_minimum">Contact me <span aria-hidden="true">↗</span></a>
         <PlanPlatforms />
-        <div class="fees-card-body">
-          <h4>Included in the service fee</h4>
-          <PlanServices />
-        </div>
       </article>
 
       <article class="fees-card is-lime">
-        <div class="fees-card-head">
+        <div class="fees-row fees-range">
           <p class="fees-label">Monthly ad spend</p>
           <h3>{rm(percentFrom)} to {rm(customAbove)}</h3>
-          <div class="fees-card-price">
-            <PlanPrice
-              monthly={`${percent}%`}
-              annual={`${lessSaving(percent)}%`}
-              unit="of ad spend"
-              off={off}
-              saving={`up to ${rm(yearSaving(customAbove))} a year`}
-              annualNote={`Maximum ${rm(lessSaving(maximumFee))} a month`}
-              monthlyNote={`Maximum ${rm(maximumFee)} a month`}
-            />
-          </div>
-          <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_percentage">Contact me <span aria-hidden="true">↗</span></a>
+          <b class="fees-off when-annual">{off}</b>
         </div>
+        <PlanPrice
+          monthly={`${percent}%`}
+          annual={`${lessSaving(percent)}%`}
+          unit="of ad spend"
+          saving={`${rm(yearSaving(customAbove))} a year`}
+          savingLead="Save up to"
+          annualNote={`Maximum ${rm(lessSaving(maximumFee))} a month`}
+          monthlyNote={`${rm(maximumFee)} a month`}
+          monthlyLead="Maximum"
+        />
+        <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_percentage">Contact me <span aria-hidden="true">↗</span></a>
         <PlanPlatforms />
-        <div class="fees-card-body">
-          <fieldset class="fees-picker">
-            <legend>See it for your monthly ad spend</legend>
-            <div>
-              {picks.map((pick, index) => (
-                <>
-                  <input type="radio" name="fees-spend" id={`fees-spend-${pick.spend}`} value={pick.spend} checked={pick.isStart} aria-describedby={`fees-spoken-${pick.spend}`} style={`--n:${index + 1};--col:${(index % 2) + 1};--row:${Math.floor(index / 2) + 1}`} />
-                  <label for={`fees-spend-${pick.spend}`} style={`--n:${index + 1};--col:${(index % 2) + 1};--row:${Math.floor(index / 2) + 1}`}>{pick.label}</label>
-                  <div class="fees-amount">
-                    <PlanPrice
-                      monthly={rm(serviceFee(pick.spend))}
-                      annual={rm(annualFee(pick.spend))}
-                      unit="/month"
-                      spokenUnit="a month"
-                      saving={`${rm(yearSaving(pick.spend))} a year`}
-                      annualNote={`${rm(yearTotal(pick.spend))} paid yearly upfront`}
-                      monthlyNote="Paid monthly"
-                    />
-                  </div>
-                  <span id={`fees-spoken-${pick.spend}`} hidden>{rm(annualFee(pick.spend))} a month on the annual plan, {rm(serviceFee(pick.spend))} a month on the monthly plan. Annual saves {rm(yearSaving(pick.spend))} a year.</span>
-                </>
-              ))}
-            </div>
-          </fieldset>
-          <h4>Included in the service fee</h4>
-          <div class="fees-wide"><PlanServices /></div>
-          <details class="fees-narrow">
-            <summary>The same {pricing.services.length} services <span aria-hidden="true">+</span></summary>
-            <PlanServices />
-          </details>
-        </div>
       </article>
 
       <article class="fees-card is-plain">
-        <div class="fees-card-head">
+        <div class="fees-row fees-range">
           <p class="fees-label">Monthly ad spend</p>
           <h3>Above {rm(customAbove)}</h3>
-          <div class="fees-card-price">
-            <p class="fees-now is-word">Customised <small>plan</small></p>
-            <p class="fees-copy">Tell me your platforms, your ad spend and what you want to achieve. I’ll put together a plan for you.</p>
-            <p class="fees-note">The {annualSaving}% annual saving does not apply to this plan.</p>
-          </div>
-          <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_customised">Contact me <span aria-hidden="true">↗</span></a>
         </div>
+        <div class="fees-row fees-price"><p class="fees-now"><span class="fees-word">Customised</span> <small>plan</small></p></div>
+        <div class="fees-row fees-box"><p class="fees-save is-quiet"><strong>Quoted for you</strong> <span>The {annualSaving}% annual saving does not apply</span></p></div>
+        <a class="button primary" href={contactUrl} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location="pricing_card_customised">Contact me <span aria-hidden="true">↗</span></a>
         <PlanPlatforms />
-        <div class="fees-card-body">
-          <h4>Included in the service fee</h4>
-          <ul class="fees-ticks"><li>Everything in the other plans</li></ul>
-        </div>
       </article>
-
-      <div class="fees-side">
-        <ul class="fees-terms">
-          <li><strong>Same services at every level.</strong> Only your ad spend changes the fee.</li>
-          <li><strong>The annual plan covers the service fee only.</strong> You do not pay your ad spend upfront for the year.</li>
-          <li><strong>One-time account setup: {rm(setupFeePerPlatform)} per platform.</strong> It is charged on top, and the annual saving does not apply to it. <a href="#platforms">See platforms</a></li>
-        </ul>
-        <div class="fees-raise">
-          <h3>If you raise your ad budget during the year</h3>
-          <p>I work out the service fee on your new total and invoice the difference then. On the annual plan, the difference has the same {annualSaving}% saving.</p>
-          <dl>
-            <dt>From {rm(raisedFrom)} to {rm(raisedTo)} a month</dt>
-            <dd><span>Annual plan</span> <strong>+{rm(raisedAnnual)} a month</strong></dd>
-            <dd><span>Monthly plan</span> <strong>+{rm(raisedMonthly)} a month</strong></dd>
-          </dl>
-        </div>
-      </div>
     </div>
+
+    <div class="fees-picker" role="radiogroup" aria-labelledby="fees-picker-title">
+      <div class="fees-picker-title">
+        <h3 id="fees-picker-title">See it for your monthly ad spend</h3>
+        <p class="fees-swap"><span class="when-annual">{lessSaving(percent)}% of ad spend</span><span class="when-monthly">{percent}% of ad spend</span></p>
+      </div>
+      {picks.map((pick, index) => (
+        <>
+          <input type="radio" name="fees-spend" id={`fees-spend-${pick.spend}`} value={pick.spend} checked={pick.isStart} aria-describedby={`fees-spoken-${pick.spend}`} style={`--col:${(index % 2) * 2 + 1};--row:${Math.floor(index / 2) + 2}`} />
+          <label for={`fees-spend-${pick.spend}`} style={`--col:${(index % 2) * 2 + 1};--row:${Math.floor(index / 2) + 2}`}>{pick.label}</label>
+          <div class="fees-amount">
+            <PlanPrice
+              monthly={rm(serviceFee(pick.spend))}
+              annual={rm(annualFee(pick.spend))}
+              unit="/month"
+              spokenUnit="a month"
+              saving={`${rm(yearSaving(pick.spend))} a year`}
+              annualNote={`${rm(yearTotal(pick.spend))} paid yearly upfront`}
+              monthlyNote="Paid monthly"
+            />
+          </div>
+          <span id={`fees-spoken-${pick.spend}`} hidden>{rm(annualFee(pick.spend))} a month on the annual plan, {rm(serviceFee(pick.spend))} a month on the monthly plan. Annual saves {rm(yearSaving(pick.spend))} a year.</span>
+        </>
+      ))}
+    </div>
+
+    <PlanServices />
   </section>
 
   <section class="section fees-examples" id="examples" aria-label="Worked examples" data-hides-float>
