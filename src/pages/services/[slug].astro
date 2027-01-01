@@ -166,9 +166,11 @@ const siblingPages = parentService
 
   <aside class="service-lead-offer" aria-labelledby="lead-offer-heading">
     <div>
-      <span>Custom scope · Tailored to your market</span>
+      <span>{isAdService ? "Planned around your market" : "Custom scope · Tailored to your market"}</span>
       <h2 id="lead-offer-heading">Need a custom plan for {service.data.title}?</h2>
-      <p>Tell me your goals, target customers and current setup. I’ll review your account or website first and recommend a written scope built around the channels that bring real enquiries.</p>
+      {isAdService
+        ? <p>Tell me your goals, target customers and current setup. I’ll review your account first and recommend a plan. The service fee is on the <a href="/pricing/">Pricing page</a>.</p>
+        : <p>Tell me your goals, target customers and current setup. I’ll review your account or website first and recommend a written scope built around the channels that bring real enquiries.</p>}
     </div>
     <a class="button primary" href={`/contact/?service=${service.id}#audit`} data-ga-event="contact_cta" data-ga-method="service_custom_plan" data-ga-location={`service_${service.id}_lead_offer`}>Request a custom plan <span aria-hidden="true">↗</span></a>
   </aside>

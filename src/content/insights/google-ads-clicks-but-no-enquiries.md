@@ -152,7 +152,7 @@ It's possible if nobody searches for what you sell, or if the price customers ex
 
 ### Can Wayne Omni find the problem for me?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) audits tracking, search terms and landing pages together, scoped to your account. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) audits tracking, search terms and landing pages together. AI agents check search terms, budgets and tracking every day, and Wayne approves every change.
 
 ---
 

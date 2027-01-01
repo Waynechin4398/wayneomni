@@ -36,11 +36,12 @@ deliverables:
   - Pixel and events setup
   - Campaign structure for leads, traffic or TikTok Shop
   - Creative and creator testing plan
+  - Ad images and ad video editing
   - Spark Ads workflow
   - Weekly optimisation notes and monthly report
 faqs:
-  - question: How is TikTok Ads management scoped and quoted?
-    answer: Management is quoted in writing based on your campaign goals (lead generation, traffic or TikTok Shop), creative testing volume and tracking setup. If you have your own ad account, TikTok bills you directly. If you don't, I pay TikTok and show you TikTok's invoices.
+  - question: How much does TikTok Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. The amounts are on the Pricing page. If you have your own ad account, TikTok bills you directly. If you don't, I pay TikTok and show you TikTok's invoices.
   - question: Is TikTok Ads worth it for a service business?
     answer: It can be, especially for consumer services with a visual story. TikTok is better at creating interest than capturing people already searching, so it often works alongside Google Search rather than replacing it. I usually recommend a small, well-tracked test first.
   - question: What is the difference between Spark Ads and normal ads?

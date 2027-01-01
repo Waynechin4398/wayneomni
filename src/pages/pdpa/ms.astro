@@ -7,7 +7,7 @@ import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
   lang="ms"
   title="Notis Perlindungan Data Peribadi"
   description="Data peribadi yang dikumpul oleh wayneomni.com, tujuannya, siapa yang menerimanya, dan cara melihat, membetulkan atau memadamkan data anda."
-  updated={`Kemas kini terakhir: ${updatedOn("2027-01-01", "ms-MY")}`}
+  updated={`Kemas kini terakhir: ${updatedOn("2027-01-02", "ms-MY")}`}
 >
   <p>Notis ini menerangkan data peribadi yang dikumpul oleh laman web ini, tujuannya, siapa yang menerimanya, dan apa yang boleh anda minta saya lakukan dengan data itu. Notis ini dikehendaki oleh Akta Perlindungan Data Peribadi 2010 (PDPA).</p>
   <p>Wayne Omni ialah nama umum bagi {site.legalName} (SSM {site.ssmNumber}), perniagaan yang bertanggungjawab terhadap data anda. Dalam notis ini, “saya” bermaksud Wayne, yang mengendalikan perniagaan ini.</p>
@@ -19,6 +19,8 @@ import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
   <p>Nama, alamat e-mel dan mesej anda. Anda juga boleh menambah nama syarikat, laman web, serta jawapan tentang perkhidmatan yang anda mahu, siapa pelanggan anda, bilangan prospek yang anda perlukan, industri, kawasan, perbelanjaan iklan dan cara anda menemui saya.</p>
   <h3>Borang kedai perkakasan (halaman bahasa Cina)</h3>
   <p>Nama, nombor WhatsApp dan kawasan kedai anda. Anda juga boleh menyatakan barang yang paling ingin anda jual.</p>
+  <h3>Borang halaman pasukan pemasaran (bahasa Inggeris dan bahasa Cina)</h3>
+  <p>Nama, nombor WhatsApp dan apa yang perniagaan anda jual. Anda juga boleh menambah anggaran bajet iklan bulanan anda.</p>
   <h3>Data yang ditambah apabila anda menghantar mana-mana borang</h3>
   <ul>
     <li>Tarikh dan masa, tanda persetujuan anda, dan halaman tempat anda menghantar borang</li>
@@ -32,7 +34,7 @@ import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
   <h3>Semasa anda melayari laman web ini</h3>
   <ul>
     <li><strong>Google Analytics</strong> merekodkan halaman yang anda lihat, butang dan pautan yang anda klik, serta maklumat umum tentang peranti dan lokasi anda. Ia menyimpan kuki dalam pelayar anda dengan nama yang bermula dengan “_ga”. Apa yang anda taip dalam borang tidak dihantar kepada Google Analytics.</li>
-    {pixelId && <li><strong>Piksel ChatGPT Ads</strong> daripada OpenAI menunjukkan kepada saya iklan mana di ChatGPT yang membawa pertanyaan. Ia menyimpan ID pelayar rawak (“__obref”) selama 365 hari. Jika anda datang daripada iklan di ChatGPT, ia juga menyimpan ID klik iklan itu (“__oppref”) selama 30 hari. OpenAI menerima ID ini, alamat halaman, masa, alamat IP anda, butiran pelayar dan peranti anda, sama ada borang telah dihantar, serta sama ada anda menekan pautan WhatsApp, Calendly, telefon atau e-mel. Apa yang anda taip dalam borang tidak dihantar kepada OpenAI.</li>}
+    {pixelId && <li><strong>Piksel ChatGPT Ads</strong> daripada OpenAI menunjukkan kepada saya iklan mana di ChatGPT yang membawa pertanyaan. Ia menyimpan ID pelayar rawak (“__obref”) selama 365 hari. Jika anda datang daripada iklan di ChatGPT, ia juga menyimpan ID klik iklan itu (“__oppref”) selama 30 hari. OpenAI menerima ID ini, alamat halaman, masa, alamat IP anda, butiran pelayar dan peranti anda, sama ada borang telah dihantar, sama ada panggilan telah ditempah, serta sama ada anda menekan pautan WhatsApp, Calendly, telefon atau e-mel. Apa yang anda taip dalam borang tidak dihantar kepada OpenAI.</li>}
     <li><strong>Kalkulator dan semakan pelan prospek (“lead plan check”):</strong> jika anda menekan butang WhatsApp dalam kalkulator, angka anda menjadi sebahagian daripada pautan itu, jadi Google Analytics turut merekodkannya. Ia juga merekodkan jawapan yang anda pilih dalam semakan pelan prospek.</li>
     <li><strong>Cloudflare Web Analytics</strong> merekodkan alamat halaman, kelajuan pemuatan dan jenis pelayar. Ia tidak menggunakan kuki.</li>
     <li><strong>Satu nota dalam storan pelayar anda</strong> (“wo_first_touch”) mengingati dari mana anda datang, halaman pertama yang anda buka dan masanya, supaya saya tahu halaman dan iklan mana yang membawa pertanyaan. Nota ini diganti selepas 90 hari.</li>
@@ -53,6 +55,7 @@ import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
   <ul>
     <li><strong>Borang di halaman hubungi:</strong> AI menerima nama, alamat e-mel, syarikat, laman web, mesej, serta jawapan anda tentang perkhidmatan dan prospek yang anda perlukan.</li>
     <li><strong>Borang kedai perkakasan:</strong> AI menerima nama, kawasan kedai dan barang anda. Nombor WhatsApp anda tidak dihantar kepada AI.</li>
+    <li><strong>Borang halaman pasukan pemasaran:</strong> AI menerima nama anda, apa yang perniagaan anda jual, anggaran bajet iklan bulanan jika diberi, dan bahasa halaman. Nombor WhatsApp anda tidak dihantar kepada AI.</li>
   </ul>
 
   <h2>Siapa yang menerimanya</h2>

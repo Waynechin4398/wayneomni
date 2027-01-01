@@ -62,7 +62,6 @@
 .gc-actions { display: flex; flex-wrap: wrap; gap: .9rem 1.4rem; align-items: center; margin: 1.4rem 0 1rem; }
 .gc-actions .button { flex: 1 1 100%; justify-content: space-between; background: #25d366; color: var(--ink); border-color: var(--ink); }
 .gc-actions .button > span { background: var(--ink); color: #25d366; }
-.gc-actions .button:hover { background: var(--ink); color: #25d366; }
 .gc-link { font-size: .9rem; font-weight: 600; color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: .15rem; }
 .gc-link.is-priority { background: var(--lime); padding: .2rem .4rem .15rem; }
 .gc-link[hidden] { display: none; }

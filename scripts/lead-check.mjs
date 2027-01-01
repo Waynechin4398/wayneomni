@@ -47,9 +47,11 @@ async function send(context, path, body, { json = true, ip = "203.0.113.9", orig
 }
 
 const quiet = async (work) => { const { error } = console; console.error = () => {}; try { return await work(); } finally { console.error = error; } };
-const EMAIL = "/api/lead", PHONE = "/api/lead?form=hardware-store";
+const EMAIL = "/api/lead", PHONE = "/api/lead?form=hardware-store", MT_EN = "/api/lead?form=marketing-team-en", MT_ZH = "/api/lead?form=marketing-team-zh";
 const brief = { name: "Test Person", email: "Test@Example.com", company: "Example Co", website: "example.com", brief: "We need more enquiries this month.", area: "Penang", consent: "on", page: "/contact/", heard: "Google search", first_touch: "google search · /" };
 const visit = { name: "陈先生", phone: "012-345 6789", area: "蕉赖", item: "水管 <b>", consent: "on", page: "/hardware-store-ads/", first_touch: "chatgpt · /hardware-store-ads/" };
+const mtEn = { name: "Alex Tan", phone: "+60 12-345 6789", business: "B2B custom packaging <script>", budget: "RM5,000", consent: "on", page: "/marketing-team/", first_touch: "chatgpt · /marketing-team/" };
+const mtZh = { name: "林老板", phone: "012-345 6789", business: "定制衣柜和室内装修", budget: "RM4,000", consent: "on", page: "/marketing-team/zh/", first_touch: "chatgpt · /marketing-team/zh/" };
 const tests = {
   "phone numbers": () => {
     for (const typed of ["012-345 6789", "0123456789", "+60 12-345 6789", "60123456789", "12 345 6789", "(012) 345 6789", "０１２３４５６７８９", "0060123456789"]) assert.equal(normalisePhone(typed), "+60123456789", typed);
@@ -178,6 +180,58 @@ const tests = {
     assert.match((await response.json()).error, /再试一次/);
     assert.equal(c.mails.length, 0);
   }),
+  "marketing-team EN form: saved without email, shows page + English, phone omitted from AI": async () => {
+    const c = setup();
+    const response = await send(c, MT_EN, mtEn);
+    const result = await response.json();
+    assert.deepEqual([response.status, result.ok, result.copy], [200, true, false]);
+    assert.ok(result.id);
+    const [row] = c.rows();
+    assert.equal(row.email, "");
+    assert.equal(row.brief, "WhatsApp：+60123456789\nBusiness sells: B2B custom packaging <script>\nMonthly ad budget: RM5,000\nForm: Marketing team landing page (English)");
+    assert.equal(row.source_page, "wayneomni.com/marketing-team/");
+    assert.equal(row.copy_status, "skipped: no email");
+    assert.equal(c.mails.length, 1);
+    const [alert] = c.mails;
+    assert.equal(alert.subject, "[High] New lead: Alex Tan — Marketing team page (EN)");
+    assert.ok(alert.html.includes("English (/marketing-team/)") && alert.text.includes("English (/marketing-team/)"));
+    assert.ok(alert.html.includes("B2B custom packaging &lt;script&gt;") && !alert.html.includes("<script>"));
+    assert.ok(alert.html.includes("https://wa.me/60123456789"));
+    assert.ok(!JSON.stringify(c.prompts).includes("123456789"), "phone number is not sent to AI");
+  },
+  "marketing-team ZH form: saved without email, shows page + Chinese, optional budget": async () => {
+    const c = setup({ ai: false });
+    const response = await send(c, MT_ZH, { ...mtZh, budget: "" });
+    const result = await response.json();
+    assert.deepEqual([response.status, result.ok, result.copy], [200, true, false]);
+    const [row] = c.rows();
+    assert.equal(row.source_page, "wayneomni.com/marketing-team/zh/");
+    assert.match(row.brief, /每月广告预算：没有填/);
+    assert.match(row.brief, /AI 营销团队页面（中文）/);
+    const [alert] = c.mails;
+    assert.equal(alert.subject, "New lead: 林老板 — AI 营销团队页（中文）");
+    assert.ok(alert.html.includes("中文 (/marketing-team/zh/)") && alert.text.includes("中文 (/marketing-team/zh/)"));
+  },
+  "marketing-team forms: validation, no-JS fallback, phone rate limit": async () => {
+    const c = setup();
+    const badEn = await send(c, MT_EN, { phone: "123" });
+    assert.equal(badEn.status, 422);
+    assert.deepEqual(Object.keys((await badEn.json()).fields), ["name", "phone", "business", "consent"]);
+    const badZh = await send(c, MT_ZH, { phone: "123" });
+    assert.equal(badZh.status, 422);
+    for (const msg of Object.values((await badZh.json()).fields)) assert.match(msg, /[\u4e00-\u9fff]/);
+    const noJsEn = await send(c, MT_EN, mtEn, { json: false });
+    assert.deepEqual([noJsEn.status, noJsEn.headers.get("location")], [303, "https://wayneomni.com/marketing-team/#sent"]);
+    const noJsZh = await send(c, MT_ZH, mtZh, { json: false, ip: "203.0.113.20" });
+    assert.deepEqual([noJsZh.status, noJsZh.headers.get("location")], [303, "https://wayneomni.com/marketing-team/zh/#sent"]);
+    const limited = await send(c, MT_EN, mtEn, { ip: "203.0.113.21" });
+    assert.equal(limited.status, 429);
+    assert.match((await limited.json()).error, /already received/i);
+    const errPageEn = await (await send(c, MT_EN, { ...mtEn, phone: "123" }, { json: false })).text();
+    assert.ok(errPageEn.includes("Could not send enquiry") && errPageEn.includes("/marketing-team/#enquire"));
+    const errPageZh = await (await send(c, MT_ZH, { ...mtZh, phone: "123" }, { json: false })).text();
+    assert.ok(errPageZh.includes("没有送出去") && errPageZh.includes("/marketing-team/zh/#enquire"));
+  },
 };
 
 for (const [name, run] of Object.entries(tests)) {

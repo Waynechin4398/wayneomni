@@ -1,0 +1,27 @@
+{
+  "currency": "MYR",
+  "minimumFee": 500,
+  "percentFrom": 3500,
+  "percent": 15,
+  "maximumFee": 5000,
+  "annualSaving": 20,
+  "customAbove": 100000,
+  "setupFeePerPlatform": 100,
+  "platforms": ["Meta Ads", "Google Ads", "TikTok Ads", "LinkedIn Ads", "ChatGPT Ads"],
+  "services": [
+    "Ad account and conversion tracking audit",
+    "Campaign setup and structure",
+    "Ad copy and a creative testing plan",
+    "Ad images",
+    "Ad video editing",
+    "Daily account checks by my AI agents",
+    "Every change reviewed and approved by me",
+    "Budget moved towards the ads that bring real enquiries",
+    "Landing page recommendations",
+    "Weekly optimisation notes and a monthly report"
+  ],
+  "quotedSeparately": ["Video recording", "Building a landing page"],
+  "examples": [500, 2000, 3500, 10000, 20000, 34000, 100000],
+  "picker": { "amounts": [3500, 10000, 20000, 34000], "start": 10000 },
+  "raisedBudgetExample": { "from": 3500, "to": 5000 }
+}
