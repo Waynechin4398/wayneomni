@@ -451,7 +451,7 @@ export const COPY: Record<Lang, PageCopy> = {
         },
       ],
       platformsTitle: "All 5 platforms under one service fee",
-      platformsEligibility: "Not every industry can run ChatGPT Ads, and I check this before you pay.",
+      platformsEligibility: "Not every industry can run ChatGPT Ads, and I check this before you pay. Your ChatGPT Ads account has to be in your company’s name, and I’ll help you open it.",
       platformsNote: "Split your budget across any mix of these platforms. Ads in ChatGPT are labelled as ads and never buy or change ChatGPT’s answers.",
     },
     founder: {
@@ -707,7 +707,7 @@ export const COPY: Record<Lang, PageCopy> = {
         },
       ],
       platformsTitle: "五大广告平台，合算一份服务费",
-      platformsEligibility: "不是每个行业都能投放 ChatGPT 广告，付款前我会先帮你确认。",
+      platformsEligibility: "不是每个行业都能投放 ChatGPT 广告，付款前我会先帮你确认。ChatGPT 广告账户要用你的公司名开，我会帮你开。",
       platformsNote: "可单投或跨平台分配预算。ChatGPT 里的广告会明确标示为广告，付费不会买到或改变 ChatGPT 的回答。",
     },
     founder: {
