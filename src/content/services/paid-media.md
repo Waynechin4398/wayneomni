@@ -3,7 +3,7 @@ title: Paid Media
 number: "03"
 group: Acquire
 short: Make every advertising decision answer to the full customer journey.
-intro: Plan and manage Meta, Google, TikTok and LinkedIn campaigns with the creative, landing experience, tracking and follow-up treated as one acquisition system.
+intro: Plan and manage Meta, Google, TikTok, LinkedIn and ChatGPT Ads campaigns with the creative, landing experience, tracking and follow-up treated as one acquisition system.
 painPoints:
   - Reports show clicks and impressions, but the business still cannot see which campaigns create useful enquiries.
   - Campaigns keep changing audiences and settings without producing clear learning.
@@ -33,6 +33,7 @@ deliverables:
   - Channel and campaign architecture
   - Audience, keyword and offer strategy
   - Creative testing plan and production direction
+  - Ad images and ad video editing
   - Landing-page and lead-flow recommendations
   - Optimisation cadence and decision log
   - Reporting framework focused on business intent
@@ -53,7 +54,7 @@ faqs:
   - question: How much advertising budget do I need?
     answer: There is no responsible universal minimum. The budget must be large enough to reach the audience and generate useful learning within your sales economics. I will assess the offer, market, conversion path and available creative before recommending a channel and test plan.
   - question: Is creative included?
-    answer: Creative strategy, testing angles and production direction are part of the service. The exact volume and production format—static, video, copy variations or collaboration with your internal team—is defined in the scope.
+    answer: Yes. Ad images and ad video editing are included in the service fee. Video recording is quoted separately.
   - question: Can you guarantee ROAS or cost per lead?
     answer: No. Performance depends on the market, offer, budget, creative, page, tracking and sales response. I provide transparent decisions, disciplined testing and full-funnel diagnosis rather than unsupported performance promises.
 ctaTitle: Before increasing spend, find out what the campaign is really learning.
