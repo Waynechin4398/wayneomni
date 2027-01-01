@@ -1,0 +1,43 @@
+---
+// The ChatGPT Ads pixel, loaded as a hidden frame by SiteAnalytics.astro. It has a page of its own because OpenAI's
+// script reads the forms on the page it runs on and sends hashed names, emails and phone numbers ("automatic advanced
+// matching"). That is on by default outside Japan. Here there is no form to read. Do not move it into a layout.
+// https://developers.openai.com/ads/measurement-pixel
+import { pixelId } from "../data/chatgpt-pixel";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>ChatGPT Ads pixel</title>
+    {pixelId && (
+      <script is:inline define:vars={{ pixelId }}>
+        // Only inside our own pages: opened directly there is no queue, and on another website this line throws.
+        const queue = parent !== window && parent.chatgptPixel;
+        if (queue) {
+          // OpenAI's install snippet, unchanged
+          (function (w, d, s, u) {
+            if (w.oaiq) return;
+            var q = function () {
+              q.q.push(arguments);
+            };
+            q.q = [];
+            w.oaiq = q;
+            var js = d.createElement(s);
+            js.async = true;
+            js.src = u;
+            var f = d.getElementsByTagName(s)[0];
+            f.parentNode.insertBefore(js, f);
+          })(window, document, "script", "https://bzrcdn.openai.com/sdk/oaiq.min.js");
+
+          window.oaiq("init", { pixelId });
+          const send = (call) => window.oaiq(...call);
+          queue.forEach(send);
+          parent.chatgptPixel = { push: send };
+        }
+      </script>
+    )}
+  </head>
+  <body></body>
+</html>

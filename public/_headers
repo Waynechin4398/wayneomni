@@ -3,3 +3,7 @@
   X-Robots-Tag: noindex, nofollow, noarchive
 /api/*
   X-Robots-Tag: noindex, nofollow
+# The hidden ChatGPT Ads pixel page. no-transform stops Cloudflare Web Analytics from counting it as a page view.
+/chatgpt-pixel/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

@@ -1,11 +1,12 @@
 ---
 import LegalPage from "../components/LegalPage.astro";
 import site from "../data/site.json";
+import { pixelId, updatedOn } from "../data/chatgpt-pixel";
 ---
 <LegalPage
   title="Privacy Policy"
   description="How wayneomni.com handles your personal data, in brief, with a link to the full PDPA notice."
-  updated="1 January 2027"
+  updated={updatedOn("2027-01-01", "en-GB")}
 >
   <p>This page sums up how this website handles your personal data. The full details are in the <a href="/pdpa/">PDPA notice</a>, which is also in <a href="/pdpa/ms/" hreflang="ms" lang="ms">Bahasa Malaysia</a> and <a href="/pdpa/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>.</p>
   <p>Wayne Omni is the public name of {site.legalName} (SSM {site.ssmNumber}), the business responsible for your data. On this page, “I” means Wayne, who runs it.</p>
@@ -21,7 +22,7 @@ import site from "../data/site.json";
   </ul>
 
   <h2>Why I use it</h2>
-  <p>I use it to reply to you, arrange a call or meeting, prepare a proposal, do the work and keep business records if we work together. I also use it to block spam, improve the website and meet legal duties. Sending a form does not sign you up for a newsletter.</p>
+  <p>I use it to reply to you, arrange a call or meeting, prepare a proposal, do the work and keep business records if we work together. I also use it to {pixelId && "see which ads bring enquiries, "}block spam, improve the website and meet legal duties. Sending a form does not sign you up for a newsletter.</p>
 
   <h2>How AI is used</h2>
   <p>After you send a form, an AI model run by Cloudflare writes me a short summary, suggests a priority and drafts a reply. If you use the hardware store form, your WhatsApp number is not sent to the AI. I decide how to respond, and nothing the AI writes is sent to you before I have reviewed it.</p>
@@ -31,6 +32,7 @@ import site from "../data/site.json";
     <li><strong>Cloudflare</strong> hosts the website, stores enquiries, runs the AI model, forwards my email and measures page visits.</li>
     <li><strong>Resend</strong> emails your enquiry to me. For the contact form, it also emails a copy to you.</li>
     <li><strong>Google</strong> provides Google Analytics and the mailbox where I receive enquiries. Google explains <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how it uses information from sites that use its services</a>. What you type into a form is not sent to Google Analytics.</li>
+    {pixelId && <li><strong>OpenAI</strong> provides the ChatGPT Ads pixel, which shows me which ads on ChatGPT bring enquiries. It receives the page address, your IP address, details about your browser and device, its cookie IDs, and whether a form was sent. What you type into a form is not sent to OpenAI. OpenAI also uses this data to run and improve its own services, under <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">its own privacy policy</a>.</li>}
     <li><strong>WhatsApp (Meta) and Calendly</strong> receive your data only if you choose to use them.</li>
     <li><strong>Professional advisers or government authorities</strong> may receive it where this is needed for the purposes above or required by law.</li>
   </ul>

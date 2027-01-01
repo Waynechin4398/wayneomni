@@ -168,6 +168,8 @@ const serviceOptions = [
 </BaseLayout>
 
 <script>
+  import { trackSavedLead } from "../scripts/track-saved-lead";
+
   type TurnstileApi = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
   type BriefWindow = Window & { turnstile?: TurnstileApi; gtag?: (...args: unknown[]) => void; __onTurnstileLoad?: () => void };
   const w = window as BriefWindow;
@@ -248,7 +250,7 @@ const serviceOptions = [
           headers: { "content-type": "application/json", accept: "application/json" },
           body: JSON.stringify(data),
         });
-        const result = await response.json().catch(() => ({ ok: false, error: "" })) as { ok?: boolean; error?: string; copy?: boolean; fields?: Record<string, string> };
+        const result = await response.json().catch(() => ({ ok: false, error: "" })) as { ok?: boolean; id?: string; error?: string; copy?: boolean; fields?: Record<string, string> };
         if (!response.ok || !result.ok) {
           const fieldName = result.fields ? Object.keys(result.fields)[0] : "";
           const field = fieldName ? form.querySelector<HTMLElement>(`[name="${fieldName}"]`) : null;
@@ -257,6 +259,7 @@ const serviceOptions = [
         }
 
         w.gtag?.("event", "generate_lead", { form_name: "project_brief", method: "website_form", page_location: window.location.href });
+        trackSavedLead(result.id);
         const firstName = (data.name || "").split(/\s+/)[0];
         if (success) {
           const nameSlot = success.querySelector<HTMLElement>("[data-success-name]");

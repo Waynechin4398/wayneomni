@@ -1,12 +1,13 @@
 ---
 import PdpaNotice from "../components/PdpaNotice.astro";
 import site from "../data/site.json";
+import { pixelId, updatedOn } from "../data/chatgpt-pixel";
 ---
 <PdpaNotice
   lang="en"
   title="Personal Data Protection Notice"
   description="What personal data wayneomni.com collects, why, who receives it, and how to see, correct or delete yours."
-  updated="Last updated: 1 January 2027"
+  updated={`Last updated: ${updatedOn("2027-01-01", "en-GB")}`}
 >
   <p>This notice explains what personal data this website collects, why, who receives it, and what you can ask me to do with it. Malaysia’s Personal Data Protection Act 2010 (PDPA) requires it.</p>
   <p>Wayne Omni is the public name of {site.legalName} (SSM {site.ssmNumber}), the business responsible for your data. In this notice, “I” means Wayne, who runs it.</p>
@@ -31,6 +32,7 @@ import site from "../data/site.json";
   <h3>When you browse this website</h3>
   <ul>
     <li><strong>Google Analytics</strong> records the pages you view, the buttons and links you click, and general details about your device and location. It stores cookies in your browser with names that start with “_ga”. What you type into a form is not sent to Google Analytics.</li>
+    {pixelId && <li><strong>The ChatGPT Ads pixel</strong> from OpenAI shows me which ads on ChatGPT bring enquiries. It stores a random browser ID (“__obref”) for 365 days. If you come from an ad on ChatGPT, it also stores the ID of that ad click (“__oppref”) for 30 days. OpenAI receives these IDs, the page address, the time, your IP address, details about your browser and device, and whether a form was sent. What you type into a form is not sent to OpenAI.</li>}
     <li><strong>Calculators and the lead plan check:</strong> if you tap the WhatsApp button in a calculator, your figures are part of that link, so Google Analytics records them too. It also records the answers you choose in the lead plan check.</li>
     <li><strong>Cloudflare Web Analytics</strong> records the page address, loading speed and browser type. It does not use cookies.</li>
     <li><strong>A note in your browser’s storage</strong> (“wo_first_touch”) remembers where you came from, the first page you opened and the time, so I can tell which pages and ads bring enquiries. It is replaced after 90 days.</li>
@@ -58,12 +60,13 @@ import site from "../data/site.json";
     <li><strong>Cloudflare</strong> hosts the website, stores enquiries, runs the AI model, forwards email sent to wayneomni.com addresses, and measures page visits.</li>
     <li><strong>Resend</strong> emails your enquiry to me. For the contact form, it also emails a copy to you.</li>
     <li><strong>Google</strong> provides Google Analytics and the mailbox where I receive enquiries.</li>
+    {pixelId && <li><strong>OpenAI</strong> provides the ChatGPT Ads pixel. It also uses the details listed above to run and improve its own services, under <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">its own privacy policy</a>.</li>}
     <li><strong>WhatsApp (Meta) and Calendly</strong> receive your data only if you choose to use them.</li>
     <li><strong>Professional advisers or government authorities</strong> may receive it where this is needed for the purposes above or required by law.</li>
   </ul>
 
   <h2>Data sent outside Malaysia</h2>
-  <p>The providers above run systems outside Malaysia. Resend stores its email data in the United States. Cloudflare and Google may process data in other countries. Your data goes there for the jobs listed above.</p>
+  <p>The providers above run systems outside Malaysia. Resend stores its email data in the United States. {pixelId ? "Cloudflare, Google and OpenAI" : "Cloudflare and Google"} may process data in other countries. Your data goes there for the jobs listed above.</p>
   <p>By ticking the consent box and sending a form, you agree to this. If you do not agree, please do not send the form. You can call me instead.</p>
 
   <h2>Storage and retention</h2>

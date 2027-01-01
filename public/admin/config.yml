@@ -58,6 +58,8 @@ collections:
               - { label: Meta Pixel ID, name: metaPixel, widget: string, required: false }
               - { label: LinkedIn partner ID, name: linkedInPartner, widget: string, required: false }
               - { label: TikTok Pixel ID, name: tiktokPixel, widget: string, required: false }
+              - { label: ChatGPT Ads Pixel ID, name: chatgptPixel, widget: string, required: false, hint: "Turns on the ChatGPT Ads pixel and its text on the legal pages. Leave empty to keep both off." }
+              - { label: ChatGPT Ads Pixel start date, name: chatgptPixelDate, widget: string, required: false, hint: "The day it goes live, as YYYY-MM-DD. Shown as the last updated date on the legal pages. Needed with the Pixel ID." }
 
   - name: pageSeo
     label: Page SEO
