@@ -40,7 +40,7 @@
 .plan-included .plan-topup { font-weight: 700; }
 .plan-included .plan-topup::before { content: "+"; }
 .plan-card .button { margin-top: auto; width: 100%; }
-.plan-card.is-featured .button.primary { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.plan-card.is-featured .button.primary:not(:hover, :focus-visible) { background: var(--ink); border-color: var(--ink); color: var(--lime); }
 
 .lead-definition { margin-top: 2.4rem; display: grid; grid-template-columns: minmax(200px, .7fr) 1.3fr; gap: 1rem 3rem; border-top: 2px solid var(--ink); padding-top: 1.8rem; }
 .lead-definition h3 { font: 800 1.3rem/1.15 var(--display); letter-spacing: -.02em; margin: 0; grid-row: span 2; }
@@ -148,8 +148,3 @@
 
 /* Article CTA sits inside .article-content, whose link styles would otherwise underline the buttons. */
 .article-content .article-lead-cta a.button { text-decoration: none; }
-.article-content .article-lead-cta a.button:hover { background: var(--ink); color: var(--lime); }
-.article-content .article-lead-cta a.button.primary { background: var(--ink); color: var(--white); border-color: var(--ink); }
-.article-content .article-lead-cta a.button.primary > span { background: var(--lime); color: var(--ink); }
-.article-content .article-lead-cta a.button.ghost { background: transparent; color: var(--ink); }
-.article-content .article-lead-cta a.button.ghost > span { background: var(--ink); color: var(--lime); }
