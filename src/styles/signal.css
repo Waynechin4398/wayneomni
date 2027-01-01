@@ -155,8 +155,9 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
   body:not(.menu-open) .menu-toggle { display: none; }
   body:not(.menu-open) .desktop-nav { margin-right: 0; }
 }
+/* Reduced motion: the header stays put instead of sliding away and back, so it keeps its ground and its logo. */
 @media (prefers-reduced-motion: reduce) {
-  .site-header { background: rgba(242,241,236,.96); }
+  .site-header, .site-header.scrolled { background: rgba(242,241,236,.96); pointer-events: auto; }
   .site-header.scrolled .brand { opacity: 1; transform: none; pointer-events: auto; }
 }
 
@@ -333,8 +334,8 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 .services-showcase.is-dark .service-rows, .services-showcase.is-dark .service-rows li { border-color: rgba(242,241,236,.22); }
 .services-showcase.is-dark .service-row { color: var(--paper); }
 .services-showcase.is-dark .service-row:hover, .services-showcase.is-dark .service-row:focus-visible { background: var(--lime); color: var(--ink); }
-.services-showcase.is-dark .service-row:hover .service-row-title { color: var(--ink); }
-.services-showcase.is-dark .service-row:hover .service-row-arrow { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.services-showcase.is-dark .service-row:is(:hover, :focus-visible) .service-row-title { color: var(--ink); }
+.services-showcase.is-dark .service-row:is(:hover, :focus-visible) .service-row-arrow { background: var(--ink); color: var(--lime); border-color: var(--ink); }
 .services-showcase-foot { padding: 2rem var(--pad) 0; display: flex; justify-content: flex-end; }
 .service-preview { position: fixed; z-index: 30; left: 0; top: 0; width: 260px; min-height: 300px; padding: 1.1rem; display: none; flex-direction: column; justify-content: space-between; background: var(--lime); color: var(--ink); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 10px 10px 0 var(--ink); pointer-events: none; opacity: 0; transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(-6deg) scale(.85); transition: opacity .2s ease, transform .35s cubic-bezier(.22,1,.36,1); }
 .service-preview.is-visible { opacity: 1; transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(-4deg) scale(1); }
@@ -415,8 +416,21 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 /* Sticky bars sit under the floating header and slide up when it hides */
 .filters, .service-subnav, .insight-filter-shell { transition: top .35s cubic-bezier(.22,1,.36,1); }
 .filters { top: 88px; background: rgba(242,241,236,.96); border-bottom: 2px solid var(--ink); }
-body:has(.site-header.header-hidden) :is(.filters, .service-subnav, .insight-filter-shell) { top: 0 !important; }
+@media (prefers-reduced-motion: no-preference) { body:has(.site-header.header-hidden) :is(.filters, .service-subnav, .insight-filter-shell) { top: 0 !important; } }
 body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled { background: rgba(242,241,236,.96); }
+/* Where something stays at the top, jumps and keyboard focus stop below it (--top-room, --field-room).
+   Links use a margin: padding on html would move the page each time a link in the header gets focus.
+   Form fields need that padding, because browsers scroll to the text cursor and ignore the field's margin.
+   :where() adds no weight, so sections with their own scroll-margin-top keep it. */
+@media (prefers-reduced-motion: reduce) { :where(html) { --top-room: 132px; --field-room: 118px; } }
+@media (min-width: 621px) { :where(html:has(.service-subnav)) { --top-room: 168px; } }
+:where(html:has(.insight-filter-shell)) { --top-room: 216px; }
+:where(main, main [id]:not(input, select, textarea), main :is(a, button, summary, figure), .site-footer a) { scroll-margin-top: var(--top-room, 0); }
+html:has(main :is(input, select, textarea):focus) { scroll-padding-top: var(--field-room, auto); }
+/* Links in the sticky bars only need to clear the header. */
+:where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 0px; }
+@media (prefers-reduced-motion: reduce) { :where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 76px; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) { :where(html) { --field-room: 134px; } :where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 92px; } }
 .filters button { border: 2px solid var(--ink); border-radius: var(--pill); font: 600 .8rem/1 var(--body); letter-spacing: 0; text-transform: none; padding: .7rem 1rem; }
 .filters button.active { background: transparent; color: var(--ink); }
 .motion-filter-pill { background: var(--lime); border: 2px solid var(--ink); border-radius: var(--pill); }

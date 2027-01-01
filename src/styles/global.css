@@ -15,8 +15,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; overflow-x: hidden; }
-body.menu-open { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; overflow-x: hidden; overflow-x: clip; }
+/* body must clip, not hide (hide is for old browsers): hiding makes it a scroll box of its own, and then nothing inside it can stick to the screen. For the same reason the open menu locks html, not body. */
+html:has(body.menu-open) { overflow: hidden; scrollbar-gutter: stable; }
 [hidden] { display: none !important; }
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 1000; padding: .75rem 1rem; background: var(--green); color: var(--ink); transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
@@ -417,7 +418,8 @@ button { color: inherit; }
 }
 
 @media (max-width: 620px) {
-  .service-subnav { min-height: 56px; padding: 0; }
+  /* Only the button is left here, and the bottom bar already has one, so it scrolls with the page. */
+  .service-subnav { position: static; min-height: 56px; padding: 0; }
   .service-subnav > div { display: none; }
   .service-subnav-cta { width: 100%; justify-content: space-between; padding: 0 var(--pad); }
   .constraint-grid { grid-template-columns: 1fr; }
