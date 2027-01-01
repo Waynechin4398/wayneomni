@@ -226,6 +226,7 @@ const faqSchema = {
 
 <script>
   import { trackLinkClicks } from "../scripts/track-links";
+  import { trackSavedLead } from "../scripts/track-saved-lead";
   import { normalisePhone } from "../../server/leads/phone.js";
 
   type LandingWindow = Window & {
@@ -305,9 +306,10 @@ const faqSchema = {
         body: JSON.stringify(data),
         signal: timeout.signal,
       });
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string; fields?: Record<string, string> };
       if (response.ok && result.ok) {
         w.gtag?.("event", "generate_lead", { form_name: "hardware_store_visit", method: "website_form", page_location: window.location.href });
+        trackSavedLead(result.id);
         const done = byId("sent");
         form.hidden = true;
         done.classList.add("on");

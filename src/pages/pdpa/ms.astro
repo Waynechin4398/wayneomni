@@ -1,12 +1,13 @@
 ---
 import PdpaNotice from "../../components/PdpaNotice.astro";
 import site from "../../data/site.json";
+import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
 ---
 <PdpaNotice
   lang="ms"
   title="Notis Perlindungan Data Peribadi"
   description="Data peribadi yang dikumpul oleh wayneomni.com, tujuannya, siapa yang menerimanya, dan cara melihat, membetulkan atau memadamkan data anda."
-  updated="Kemas kini terakhir: 1 Januari 2027"
+  updated={`Kemas kini terakhir: ${updatedOn("2027-01-01", "ms-MY")}`}
 >
   <p>Notis ini menerangkan data peribadi yang dikumpul oleh laman web ini, tujuannya, siapa yang menerimanya, dan apa yang boleh anda minta saya lakukan dengan data itu. Notis ini dikehendaki oleh Akta Perlindungan Data Peribadi 2010 (PDPA).</p>
   <p>Wayne Omni ialah nama umum bagi {site.legalName} (SSM {site.ssmNumber}), perniagaan yang bertanggungjawab terhadap data anda. Dalam notis ini, “saya” bermaksud Wayne, yang mengendalikan perniagaan ini.</p>
@@ -31,6 +32,7 @@ import site from "../../data/site.json";
   <h3>Semasa anda melayari laman web ini</h3>
   <ul>
     <li><strong>Google Analytics</strong> merekodkan halaman yang anda lihat, butang dan pautan yang anda klik, serta maklumat umum tentang peranti dan lokasi anda. Ia menyimpan kuki dalam pelayar anda dengan nama yang bermula dengan “_ga”. Apa yang anda taip dalam borang tidak dihantar kepada Google Analytics.</li>
+    {pixelId && <li><strong>Piksel ChatGPT Ads</strong> daripada OpenAI menunjukkan kepada saya iklan mana di ChatGPT yang membawa pertanyaan. Ia menyimpan ID pelayar rawak (“__obref”) selama 365 hari. Jika anda datang daripada iklan di ChatGPT, ia juga menyimpan ID klik iklan itu (“__oppref”) selama 30 hari. OpenAI menerima ID ini, alamat halaman, masa, alamat IP anda, butiran pelayar dan peranti anda, serta sama ada borang telah dihantar. Apa yang anda taip dalam borang tidak dihantar kepada OpenAI.</li>}
     <li><strong>Kalkulator dan semakan pelan prospek (“lead plan check”):</strong> jika anda menekan butang WhatsApp dalam kalkulator, angka anda menjadi sebahagian daripada pautan itu, jadi Google Analytics turut merekodkannya. Ia juga merekodkan jawapan yang anda pilih dalam semakan pelan prospek.</li>
     <li><strong>Cloudflare Web Analytics</strong> merekodkan alamat halaman, kelajuan pemuatan dan jenis pelayar. Ia tidak menggunakan kuki.</li>
     <li><strong>Satu nota dalam storan pelayar anda</strong> (“wo_first_touch”) mengingati dari mana anda datang, halaman pertama yang anda buka dan masanya, supaya saya tahu halaman dan iklan mana yang membawa pertanyaan. Nota ini diganti selepas 90 hari.</li>
@@ -58,12 +60,13 @@ import site from "../../data/site.json";
     <li><strong>Cloudflare</strong> mengehos laman web, menyimpan pertanyaan, menjalankan model AI, memajukan e-mel yang dihantar ke alamat wayneomni.com, dan mengukur lawatan halaman.</li>
     <li><strong>Resend</strong> menghantar pertanyaan anda kepada saya melalui e-mel. Bagi borang di halaman hubungi, Resend juga menghantar satu salinan kepada anda.</li>
     <li><strong>Google</strong> menyediakan Google Analytics dan peti mel tempat saya menerima pertanyaan.</li>
+    {pixelId && <li><strong>OpenAI</strong> menyediakan piksel ChatGPT Ads. Ia juga menggunakan maklumat yang disenaraikan di atas untuk mengendalikan dan menambah baik perkhidmatannya sendiri, mengikut <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">dasar privasinya sendiri</a>.</li>}
     <li><strong>WhatsApp (Meta) dan Calendly</strong> menerima data anda hanya jika anda memilih untuk menggunakannya.</li>
     <li><strong>Penasihat profesional atau pihak berkuasa kerajaan</strong> mungkin menerimanya jika perlu bagi tujuan di atas atau jika dikehendaki oleh undang-undang.</li>
   </ul>
 
   <h2>Data yang dihantar ke luar Malaysia</h2>
-  <p>Penyedia perkhidmatan di atas menggunakan sistem di luar Malaysia. Resend menyimpan data e-melnya di Amerika Syarikat. Cloudflare dan Google mungkin memproses data di negara lain. Data anda dihantar ke sana untuk tugas yang disenaraikan di atas.</p>
+  <p>Penyedia perkhidmatan di atas menggunakan sistem di luar Malaysia. Resend menyimpan data e-melnya di Amerika Syarikat. {pixelId ? "Cloudflare, Google dan OpenAI" : "Cloudflare dan Google"} mungkin memproses data di negara lain. Data anda dihantar ke sana untuk tugas yang disenaraikan di atas.</p>
   <p>Dengan menandakan kotak persetujuan dan menghantar borang, anda bersetuju dengan perkara ini. Jika anda tidak bersetuju, sila jangan hantar borang. Anda boleh menelefon saya.</p>
 
   <h2>Penyimpanan dan tempoh simpanan</h2>
