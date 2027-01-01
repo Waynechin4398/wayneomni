@@ -30,6 +30,16 @@ Then open `http://localhost:4321/admin/`.
 
 The content schemas live in `src/content.config.ts`. Case-study metrics require a value, label, measurement period and evidence reference. Public metrics should also have client permission.
 
+## Article FAQ
+
+An article with an FAQ outputs one `FAQPage`. `src/data/faq-schema.ts` reads it from the article body during the build, so there is nothing to add to the frontmatter.
+
+- The heading is `## Frequently asked questions`, `## FAQ`, `## FAQs`, `## 常见问题` or `## Soalan lazim`. Each question is a `###` heading with its answer below it.
+- An answer ends at the next `###` or `##`, at a `---` divider, or at a closing paragraph that starts in bold and links to WhatsApp.
+- If an FAQ heading has no readable question, the build prints a `WARN` line with the file name and carries on without the `FAQPage`.
+
+After a build, `node scripts/article-faq-check.mjs` compares every `FAQPage` with the FAQ on the page. It is not in GitHub Actions, so a formatting slip cannot hold up a new article.
+
 ## Hardware store landing page
 
 `/hardware-store-ads/` is a standalone Chinese page with its own light layout (`LandingLayout.astro`). `src/data/hardware-store-ads.json` holds its switches:
@@ -53,6 +63,7 @@ pnpm build
 pnpm leads:check
 node scripts/explorer-check.mjs
 node scripts/hardware-store-check.mjs
+node scripts/article-faq-check.mjs
 ```
 
 GitHub Actions runs the first two on pull requests and on `main`.

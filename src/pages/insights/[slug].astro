@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import ArticleLeadCta from "../../components/ArticleLeadCta.astro";
+import { articleFaqs, faqPageJson } from "../../data/faq-schema";
 
 export async function getStaticPaths() {
   const insights = await getCollection("insights", ({ data }) => !data.draft);
@@ -10,6 +11,7 @@ export async function getStaticPaths() {
 }
 const { insight } = Astro.props;
 const { Content } = await render(insight);
+const faqs = articleFaqs(insight);
 const categorySlug = insight.data.category
   .normalize("NFKD")
   .toLowerCase()
@@ -67,6 +69,7 @@ const articleSchema = {
   </article>
   <CtaBand />
   <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
+  {faqs.length > 0 && <script type="application/ld+json" is:inline set:html={faqPageJson(faqs)} />}
 </BaseLayout>
 
 <style>
