@@ -98,8 +98,8 @@ const CADENCE = {
         cycleHeading: "A day’s work, hour by hour.",
         cycleBadge: "Illustration: sample daily workflow",
         slotTimes: ["01:00", "05:30", "09:00", "14:00", "17:30"],
-        faqQ: "Who works 24 hours? Will someone reply at 3 am?",
-        faqA: "My AI system runs 24 hours, checking your ad accounts every day, organising the numbers and preparing ad updates. I review live changes and reply to your messages myself during working hours.",
+        faqQ: "Who works 24 hours?",
+        faqA: "My AI system runs 24 hours, checking your ad accounts every day, organising the numbers and preparing ad updates. I review live changes and reply to your messages myself.",
       }
     : {
         metaTitle: "AI Marketing Team Checking Your Ads Every Day, Run by Wayne",
@@ -110,8 +110,8 @@ const CADENCE = {
         cycleHeading: "How each day’s work runs.",
         cycleBadge: "Illustration: sample daily workflow",
         slotTimes: ["Step 1", "Step 2", "Step 3", "Step 4", "Step 5"],
-        faqQ: "Who is the marketing team? Will someone reply at 3 am?",
-        faqA: "My AI system checks your ad accounts every day, organises the numbers and prepares ad updates. I review live changes and reply to your messages myself during working hours.",
+        faqQ: "Who is the marketing team?",
+        faqA: "My AI system checks your ad accounts every day, organises the numbers and prepares ad updates. I review live changes and reply to your messages myself.",
       },
   zh: SHOW_24H
     ? {
@@ -124,7 +124,7 @@ const CADENCE = {
         cycleBadge: "示意画面：日常运作流程",
         slotTimes: ["01:00", "05:30", "09:00", "14:00", "17:30"],
         faqQ: "24 小时团队是指真人在凌晨 3 点也会回复吗？",
-        faqA: "不是。24 小时运作的是我开发的 AI 系统，每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人在工作时间亲自处理。",
+        faqA: "不是。24 小时运作的是我开发的 AI 系统，每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人亲自处理。",
       }
     : {
         metaTitle: "用一个员工的价格，请每天运作的 AI 营销团队",
@@ -136,7 +136,7 @@ const CADENCE = {
         cycleBadge: "示意画面：日常运作流程",
         slotTimes: ["第 1 步", "第 2 步", "第 3 步", "第 4 步", "第 5 步"],
         faqQ: "营销团队是指真人凌晨 3 点也会回复吗？",
-        faqA: "不是。我开发的 AI 系统每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人在工作时间亲自处理。",
+        faqA: "不是。我开发的 AI 系统每天检查广告账户、整理数据并草拟优化方案。审核上线和回复你的讯息，都由我本人亲自处理。",
       },
 };
 
@@ -525,6 +525,14 @@ export const COPY: Record<Lang, PageCopy> = {
           question: "What if I don’t have videos or a landing page yet?",
           answer: "Ad images, ad video editing and landing page recommendations are included. Video recording and building a landing page or website are quoted separately upfront.",
         },
+        {
+          question: "Do you offer AI customer service?",
+          answer: "Yes. The AI customer service can fully match your tone, knows your business and products, and replies to your customers 24 hours a day. This is a separate service, not included in the ad service fee.",
+        },
+        {
+          question: "Do you offer SEO, AEO or GEO services?",
+          answer: "Yes. SEO, AEO and GEO are a separate service, not included in the ad service fee.",
+        },
       ],
     },
     footer: {
@@ -780,6 +788,14 @@ export const COPY: Record<Lang, PageCopy> = {
         {
           question: "如果我还没有拍视频，也没有 landing page 怎么办？",
           answer: "服务费已包含广告图片制作、广告视频剪辑和 landing page 优化建议。如果需要拍摄新视频或制作新的 landing page 与网站，我会提前另外报价。",
+        },
+        {
+          question: "你们有 AI 客服服务吗？",
+          answer: "有。AI 客服可以完全模仿你的语气，了解你的生意和产品，24 小时帮你回复客户。这是另外一项服务，不包括在广告服务费里。",
+        },
+        {
+          question: "你们有 SEO、AEO、GEO 服务吗？",
+          answer: "有。SEO、AEO 和 GEO 是另外一项服务，不包括在广告服务费里。",
         },
       ],
     },
