@@ -36,6 +36,7 @@ deliverables:
   - Pixel and events setup
   - Campaign structure for leads, traffic or TikTok Shop
   - Creative and creator testing plan
+  - Ad images and ad video editing
   - Spark Ads workflow
   - Weekly optimisation notes and monthly report
 faqs:
