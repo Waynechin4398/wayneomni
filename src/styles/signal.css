@@ -422,9 +422,14 @@ body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled
    Links use a margin: padding on html would move the page each time a link in the header gets focus.
    Form fields need that padding, because browsers scroll to the text cursor and ignore the field's margin.
    :where() adds no weight, so sections with their own scroll-margin-top keep it. */
+:where(html:has(.service-subnav, .insight-filter-shell)) { --top-room: 92px; }
 @media (prefers-reduced-motion: reduce) { :where(html) { --top-room: 132px; --field-room: 118px; } }
-@media (min-width: 621px) { :where(html:has(.service-subnav)) { --top-room: 168px; } }
-:where(html:has(.insight-filter-shell)) { --top-room: 216px; }
+/* The service and Insights bars stay at the top on computers and tablets. On phones, upright or sideways, they scroll away. */
+@media (min-width: 621px) and (min-height: 501px) {
+  .service-subnav, .insight-filter-shell { position: sticky; }
+  :where(html:has(.service-subnav)) { --top-room: 168px; }
+  :where(html:has(.insight-filter-shell)) { --top-room: 216px; }
+}
 :where(main, main [id]:not(input, select, textarea), main :is(a, button, summary, figure), .site-footer a) { scroll-margin-top: var(--top-room, 0); }
 html:has(main :is(input, select, textarea):focus) { scroll-padding-top: var(--field-room, auto); }
 /* Links in the sticky bars only need to clear the header. */

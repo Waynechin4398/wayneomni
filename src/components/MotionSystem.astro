@@ -135,6 +135,8 @@
         pill = document.createElement("i");
         pill.className = "motion-filter-pill";
         pill.setAttribute("aria-hidden", "true");
+        // Until it is placed it has no size, and its border would show as a black dot.
+        pill.hidden = true;
         filters.prepend(pill);
       }
       const update = () => {
@@ -144,6 +146,7 @@
         pill.style.setProperty("--pill-y", `${active.offsetTop}px`);
         pill.style.setProperty("--pill-w", `${active.offsetWidth}px`);
         pill.style.setProperty("--pill-h", `${active.offsetHeight}px`);
+        pill.hidden = false;
       };
       update();
       filters.addEventListener("click", () => requestAnimationFrame(update), { signal });

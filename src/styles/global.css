@@ -201,7 +201,7 @@ button { color: inherit; }
 .constraint-grid b { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid #454545; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
 .constraint-grid i { font-style: normal; color: var(--metal-light); }
 .service-index-label { margin: clamp(5rem, 9vw, 8rem) 0 2rem; }
-.service-subnav { min-height: 64px; padding: 0 var(--pad); position: sticky; top: 84px; z-index: 24; display: flex; align-items: stretch; justify-content: space-between; gap: 2rem; background: rgba(255,255,255,.96); border-bottom: 2px solid var(--ink); backdrop-filter: blur(14px); }
+.service-subnav { min-height: 64px; padding: 0 var(--pad); top: 84px; z-index: 24; display: flex; align-items: stretch; justify-content: space-between; gap: 2rem; background: rgba(255,255,255,.96); border-bottom: 2px solid var(--ink); backdrop-filter: blur(14px); }
 .service-subnav > div { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); overflow-x: auto; scrollbar-width: none; }
 .service-subnav > div a { white-space: nowrap; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .service-subnav > div a:hover { color: var(--cobalt); }
@@ -418,8 +418,7 @@ button { color: inherit; }
 }
 
 @media (max-width: 620px) {
-  /* Only the button is left here, and the bottom bar already has one, so it scrolls with the page. */
-  .service-subnav { position: static; min-height: 56px; padding: 0; }
+  .service-subnav { min-height: 56px; padding: 0; }
   .service-subnav > div { display: none; }
   .service-subnav-cta { width: 100%; justify-content: space-between; padding: 0 var(--pad); }
   .constraint-grid { grid-template-columns: 1fr; }
