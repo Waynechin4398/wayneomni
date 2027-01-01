@@ -1,0 +1,762 @@
+---
+// Standalone ChatGPT Ads landing page shared by /marketing-team/ (EN) and /marketing-team/zh/ (ZH).
+// No site navigation menu or non-legal footer links so visitors stay focused on the two actions:
+// the short enquiry form (#enquire) and WhatsApp.
+import "@fontsource-variable/unbounded/wght.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
+import LandingLayout from "../layouts/LandingLayout.astro";
+import Wordmark from "../components/Wordmark.astro";
+import WhatsAppButton from "../components/WhatsAppButton.astro";
+import site from "../data/site.json";
+import {
+  COPY,
+  DOSM_SOURCE,
+  WA_HREF,
+  WA_REF,
+  pricingModel as pm,
+  rm,
+  type Lang,
+} from "../data/marketing-team";
+import "../styles/marketing-team.css";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = COPY[lang];
+const waHref = WA_HREF[lang];
+const pageRef = WA_REF[lang];
+
+const origin = Astro.site?.toString() ?? "https://wayneomni.com";
+const enUrl = new URL("/marketing-team/", origin).toString();
+const zhUrl = new URL("/marketing-team/zh/", origin).toString();
+
+// 24 hourly ticks; hours 9 and 17 mark Wayne's daily human review and approval checkpoints.
+const hours = Array.from({ length: 24 }, (_, hour) => ({
+  hour,
+  isHuman: hour === 9 || hour === 17,
+}));
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: copy.htmlLang,
+  mainEntity: copy.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
+};
+---
+<LandingLayout
+  title={copy.meta.title}
+  description={copy.meta.description}
+  lang={copy.htmlLang}
+  ogLocale={copy.ogLocale}
+  image="/og.png"
+  imageAlt={copy.meta.imageAlt}
+  themeColor="#111111"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(faqSchema)} />
+  </Fragment>
+
+  <a class="skip-link" href="#main-content">{copy.skipLink}</a>
+
+  <header class="topbar is-dark">
+    <div class="topbar-in">
+      <Wordmark surface="dark" />
+      <a
+        class="lang-switch"
+        href={copy.altPath}
+        lang={copy.altLang}
+        hreflang={copy.altLang}
+        data-preserve-query
+      >{copy.altLabel}</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 1. Hero: value proposition, pricing rule in principle, both CTAs -->
+    <section class="hero is-dark is-grid">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">{copy.hero.eyebrow}</span>
+          <h1>{copy.hero.h1Start}<span class="hl">{copy.hero.h1Highlight}</span>{copy.hero.h1End}</h1>
+          <p class="hero-lead">{copy.hero.lead}</p>
+          <div class="hero-cta">
+            <a class="btn onink" href="#enquire">
+              <span>{copy.hero.ctaForm}</span>
+              <i aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5" /></svg>
+              </i>
+            </a>
+            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_hero`} tone="ink" class="outline-dark">
+              {copy.hero.ctaWhatsapp}
+            </WhatsAppButton>
+          </div>
+          <ul class="price-strip">
+            {copy.hero.priceStrip.map((item) => (
+              <li>
+                <span>{item.label}</span>
+                <strong>{item.value}</strong>
+                <small>{item.note}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <aside class="system-card" aria-label={copy.hero.cardLabel}>
+          <div class="system-card-head">
+            <span>{copy.hero.cardLabel}</span>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+
+          <div class="layer layer-ai">
+            <div class="layer-top">
+              <h2>{copy.hero.aiLayerTitle}</h2>
+              <span class="layer-tag">{copy.hero.aiLayerTag}</span>
+            </div>
+            <ul>
+              {copy.hero.aiLayerTasks.map((task) => <li>{task}</li>)}
+            </ul>
+          </div>
+
+          <div class="layer-arrow" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v14M5 12l5 5 5-5" /></svg>
+          </div>
+
+          <div class="layer layer-human">
+            <div class="layer-top">
+              <h2>{copy.hero.humanLayerTitle}</h2>
+              <span class="layer-tag">{copy.hero.humanLayerTag}</span>
+            </div>
+            <ul>
+              {copy.hero.humanLayerTasks.map((task) => <li>{task}</li>)}
+            </ul>
+          </div>
+
+          <p class="honesty-note">{copy.hero.honestyNote}</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Show the system: 24-hour cycle visual + where Wayne steps in -->
+    <section class="band is-paper" aria-labelledby="cycle-heading">
+      <div class="wrap" data-mt-reveal>
+        <div class="sec-head">
+          <span class="eyebrow">{copy.cycle.eyebrow}</span>
+          <h2 id="cycle-heading">{copy.cycle.heading}</h2>
+          <p>{copy.cycle.intro}</p>
+        </div>
+
+        <div class="cycle-console" role="region" aria-label={copy.cycle.badge}>
+          <div class="cycle-top">
+            <span class="cycle-badge">{copy.cycle.badge}</span>
+            <div class="cycle-legend" aria-hidden="true">
+              <span><i class="lg-ai"></i>{copy.cycle.legendAi}</span>
+              <span><i class="lg-wayne"></i>{copy.cycle.legendWayne}</span>
+            </div>
+          </div>
+
+          <div class="hour-bar" aria-hidden="true">
+            <div class="hour-ticks">
+              {hours.map((item) => <span class:list={{ "is-human": item.isHuman }}></span>)}
+            </div>
+            <div class="hour-axis">
+              <span>{copy.cycle.barStart}</span>
+              <span>{copy.cycle.barMid}</span>
+              <span>{copy.cycle.barEnd}</span>
+            </div>
+          </div>
+
+          <ol class="cycle-slots">
+            {copy.cycle.slots.map((slot) => (
+              <li class:list={["slot", { "is-wayne": slot.actor === "wayne" }]}>
+                <div class="slot-meta">
+                  <span class="slot-time">{slot.time}</span>
+                  <span class="slot-who">{slot.actorLabel}</span>
+                </div>
+                <h3>{slot.title}</h3>
+                <p>{slot.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <p class="cycle-caption">{copy.cycle.caption}</p>
+      </div>
+    </section>
+
+    <!-- 3. One employee vs. this system -->
+    <section class="band is-white" aria-labelledby="compare-heading">
+      <div class="wrap" data-mt-reveal>
+        <div class="sec-head">
+          <span class="eyebrow">{copy.compare.eyebrow}</span>
+          <h2 id="compare-heading">{copy.compare.heading}</h2>
+          <p>{copy.compare.intro}</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card compare-old">
+            <div class="compare-top">
+              <h3>{copy.compare.leftTitle}</h3>
+            </div>
+            <ul>
+              {copy.compare.leftPoints.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+
+          <article class="compare-card compare-new">
+            <div class="compare-top">
+              <h3>{copy.compare.rightTitle}</h3>
+              <span class="compare-pill">{copy.compare.rightTag}</span>
+            </div>
+            <ul>
+              {copy.compare.rightPoints.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        </div>
+
+        <p class="salary-note">{copy.compare.salaryPrefix}<a href={DOSM_SOURCE.url} target="_blank" rel="noopener noreferrer">{copy.compare.salaryLinkText}</a>{copy.compare.salarySuffix}</p>
+      </div>
+    </section>
+
+    <!-- 4. Transparent pricing: all figures calculated from src/data/pricing.json -->
+    <section class="band is-lime pricing-section" id="fees" aria-labelledby="fees-heading">
+      <div class="wrap" data-mt-reveal>
+        <div class="sec-head">
+          <span class="eyebrow">{copy.pricing.eyebrow}</span>
+          <h2 id="fees-heading">{copy.pricing.heading}</h2>
+          <p>{copy.pricing.intro}</p>
+        </div>
+
+        <div class="pricing-scope">
+          <input class="billing-radio" type="radio" name="mt-billing" id="bill-monthly" checked />
+          <input class="billing-radio" type="radio" name="mt-billing" id="bill-annual" />
+
+          <div class="billing-bar">
+            <div class="billing-tabs" role="group" aria-label={copy.pricing.toggleLegend}>
+              <label for="bill-monthly">{copy.pricing.monthlyLabel}</label>
+              <label for="bill-annual">{copy.pricing.annualLabel} <b>{copy.pricing.saveBadge}</b></label>
+            </div>
+            <a class="btn onpaper" href="#enquire">
+              <span>{copy.pricing.ctaForm}</span>
+              <i aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5" /></svg>
+              </i>
+            </a>
+          </div>
+
+          <div class="tiers">
+            <article class="tier">
+              <span class="tier-kicker">{copy.pricing.tierBelowLabel}</span>
+              <h3>{copy.pricing.tierBelowTitle}</h3>
+              <div class="show-monthly">
+                <p class="tier-price">{rm(pm.minimumFee)}<small>{copy.pricing.perMonth}</small></p>
+                <p class="tier-note">{copy.pricing.paidMonthly}</p>
+              </div>
+              <div class="show-annual">
+                <p class="tier-price">
+                  <span class="tier-strike">{rm(pm.minimumFee)}</span>
+                  {rm(pm.annualMinimum)}<small>{copy.pricing.perMonth}</small>
+                </p>
+                <p class="tier-note">
+                  {rm(pm.annualMinimumYear)} {copy.pricing.upfrontSuffix}
+                </p>
+                <span class="tier-save">{copy.pricing.savePrefix} {rm(pm.annualMinimumSaving)} {copy.pricing.perYear}</span>
+              </div>
+            </article>
+
+            <article class="tier is-featured">
+              <span class="tier-kicker">{copy.pricing.tierPercentLabel}</span>
+              <h3>{copy.pricing.tierPercentTitle}</h3>
+              <div class="show-monthly">
+                <p class="tier-price">{pm.percent}% <small>{copy.pricing.ofAdSpend}</small></p>
+                <p class="tier-note">{copy.pricing.maxMonthlyPrefix}</p>
+              </div>
+              <div class="show-annual">
+                <p class="tier-price">
+                  <span class="tier-strike">{pm.percent}%</span>
+                  {pm.annualPercent}% <small>{copy.pricing.ofAdSpend}</small>
+                </p>
+                <p class="tier-note">{copy.pricing.maxAnnualPrefix}</p>
+                <span class="tier-save">{copy.pricing.saveUpToPrefix} {rm(pm.maxYearSaving)} {copy.pricing.perYear}</span>
+              </div>
+            </article>
+
+            <article class="tier">
+              <span class="tier-kicker">{copy.pricing.tierCustomLabel}</span>
+              <h3>{copy.pricing.tierCustomTitle}</h3>
+              <p class="tier-price is-word">{copy.pricing.tierCustomWord}</p>
+              <p class="tier-note">{copy.pricing.tierCustomCopy}</p>
+              <p class="tier-note">{copy.pricing.tierCustomNote}</p>
+            </article>
+          </div>
+
+          <div class="picker-card" role="group" aria-label={copy.pricing.pickerLegend}>
+            {pm.picker.map((pick, index) => (
+              <input
+                class="spend-radio"
+                type="radio"
+                name="mt-spend"
+                id={`pick-${index}`}
+                checked={pick.isStart}
+              />
+            ))}
+            <div class="picker-head">
+              <span class="picker-title">{copy.pricing.pickerLegend}</span>
+              <div class="picker-labels">
+                {pm.picker.map((pick, index) => (
+                  <label for={`pick-${index}`}>{pick.label}</label>
+                ))}
+              </div>
+            </div>
+            {pm.picker.map((pick, index) => (
+              <div class={`picker-result picker-panel-${index}`}>
+                <div class="picker-result-grid">
+                  <div class="picker-stat">
+                    <span>{copy.pricing.pickerMonthlyLabel}</span>
+                    <strong>{rm(pick.monthly)}{copy.pricing.perMonth}</strong>
+                    <small>{copy.pricing.paidMonthly}</small>
+                  </div>
+                  <div class="picker-stat">
+                    <span>{copy.pricing.pickerAnnualLabel}</span>
+                    <strong>{rm(pick.annual)}{copy.pricing.perMonth}</strong>
+                    <small>{rm(pick.year)} {copy.pricing.upfrontSuffix}</small>
+                  </div>
+                  <div class="picker-stat">
+                    <span>{copy.pricing.saveBadge}</span>
+                    <strong>{rm(pick.saving)}</strong>
+                    <small>{copy.pricing.savePrefix} {rm(pick.saving)} {copy.pricing.perYear}</small>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="scope-grid">
+          <article class="scope-box">
+            <h3>{copy.pricing.includedTitle}</h3>
+            <ul class="tick-list">
+              {copy.pricing.includedItems.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+
+          <article class="scope-box is-separate">
+            <h3>{copy.pricing.separateTitle}</h3>
+            <p class="tier-note">{copy.pricing.separateIntro}</p>
+            <ul class="separate-list">
+              {copy.pricing.separateItems.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <p>{item.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
+
+        <div class="platforms-band">
+          <h3>{copy.pricing.platformsTitle}</h3>
+          <ul class="platforms-list">
+            {pm.platforms.map((platform) => <li>{platform}</li>)}
+          </ul>
+          <p>{copy.pricing.platformsNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Founder accountability -->
+    <section class="band is-paper" aria-labelledby="founder-heading">
+      <div class="wrap founder-grid" data-mt-reveal>
+        <div class="portrait-frame">
+          <img
+            src="/images/wayne-portrait.webp"
+            width="850"
+            height="1063"
+            alt={copy.founder.portraitAlt}
+            decoding="async"
+          />
+        </div>
+        <div class="founder-copy">
+          <span class="eyebrow">{copy.founder.eyebrow}</span>
+          <h2 id="founder-heading">{copy.founder.heading}</h2>
+          {copy.founder.paragraphs.map((text) => <p>{text}</p>)}
+          <ul class="pillars">
+            {copy.founder.pillars.map((pillar) => (
+              <li>
+                <strong>{pillar.figure}</strong>
+                <span>{pillar.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Enquire: Short form + Direct WhatsApp -->
+    <section class="band is-dark is-grid" id="enquire" aria-labelledby="enquire-heading">
+      <div class="wrap enquire-grid">
+        <div class="enquire-copy">
+          <span class="eyebrow">{copy.enquire.eyebrow}</span>
+          <h2 id="enquire-heading">{copy.enquire.heading}</h2>
+          <ul class="enquire-list">
+            {copy.enquire.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+          <div>
+            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_enquire`} tone="lime">
+              {copy.enquire.whatsappCta}
+            </WhatsAppButton>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="done-box" id="sent" tabindex="-1">
+            <h3>{copy.enquire.doneTitle}</h3>
+            <p>{copy.enquire.doneBody}</p>
+            <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_success`}>
+              {copy.enquire.doneWhatsapp}
+            </WhatsAppButton>
+          </div>
+
+          <form
+            id="lead-form"
+            action={`${site.leadEndpoint}?form=${copy.formKey}`}
+            method="post"
+            data-form-key={copy.formKey}
+            data-page-ref={pageRef}
+            data-sending={copy.enquire.sendingLabel}
+            data-err-name={copy.enquire.errors.name}
+            data-err-phone={copy.enquire.errors.phone}
+            data-err-business={copy.enquire.errors.business}
+            data-err-consent={copy.enquire.errors.consent}
+            data-err-generic={copy.enquire.errors.generic}
+            data-lang={copy.lang}
+          >
+            <h3>{copy.enquire.formTitle}</h3>
+            <p class="form-note">{copy.enquire.formNote}</p>
+
+            <div class="field">
+              <label for="mt-name">{copy.enquire.nameLabel}</label>
+              <input
+                id="mt-name"
+                type="text"
+                name="name"
+                autocomplete="name"
+                placeholder={copy.enquire.namePlaceholder}
+                maxlength="120"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="mt-phone">{copy.enquire.phoneLabel}</label>
+              <input
+                id="mt-phone"
+                type="tel"
+                name="phone"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder={copy.enquire.phonePlaceholder}
+                maxlength="30"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="mt-business">{copy.enquire.businessLabel}</label>
+              <input
+                id="mt-business"
+                type="text"
+                name="business"
+                placeholder={copy.enquire.businessPlaceholder}
+                maxlength="200"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <label for="mt-budget">
+                {copy.enquire.budgetLabel} <small>({copy.enquire.budgetOptional})</small>
+              </label>
+              <input
+                id="mt-budget"
+                type="text"
+                name="budget"
+                placeholder={copy.enquire.budgetPlaceholder}
+                maxlength="80"
+              />
+            </div>
+
+            <div class="trap" aria-hidden="true">
+              <label for="mt-fax">{copy.enquire.trapLabel}</label>
+              <input id="mt-fax" type="text" name="fax" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="field consent-row">
+              <input id="mt-consent" type="checkbox" name="consent" required />
+              <span>
+                <label for="mt-consent">{copy.enquire.consentText}</label>{" "}
+                <a href={copy.enquire.pdpaHref} target="_blank" rel="noopener">{copy.enquire.pdpaLinkText}</a>
+              </span>
+            </div>
+
+            {site.turnstileSiteKey && (
+              <Fragment>
+                <div
+                  class="cf-turnstile"
+                  data-sitekey={site.turnstileSiteKey}
+                  data-appearance="interaction-only"
+                  data-language={copy.lang === "zh" ? "zh-cn" : "en"}
+                ></div>
+                <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+              </Fragment>
+            )}
+
+            <button class="btn onpaper" type="submit">
+              <span>{copy.enquire.submitLabel}</span>
+              <i aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15 15 5M7 5h8v8" /></svg>
+              </i>
+            </button>
+
+            <p class="form-status" role="status" id="lead-status"></p>
+            <div class="form-fail" id="lead-fail" hidden>
+              <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_form_error`} tone="lime">
+                {copy.enquire.failWhatsapp}
+              </WhatsAppButton>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Practical FAQ -->
+    <section class="band is-paper" aria-labelledby="faq-heading">
+      <div class="wrap faq-grid" data-mt-reveal>
+        <div class="sec-head">
+          <span class="eyebrow">{copy.faq.eyebrow}</span>
+          <h2 id="faq-heading">{copy.faq.heading}</h2>
+        </div>
+        <div class="faq-list">
+          {copy.faq.items.map((item, index) => (
+            <details open={index === 0}>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot" id="page-footer">
+    <div class="foot-in">
+      <span>{site.brand} ({site.legalName})</span>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="/privacy/" target="_blank" rel="noopener">{copy.footer.privacyLabel}</a>
+        <a href={copy.footer.pdpaHref} target="_blank" rel="noopener">{copy.footer.pdpaLabel}</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky bar: sits cleanly at bottom without JS; floats while scrolling middle sections with JS -->
+  <div class="sticky-bar is-hidden" id="sticky-bar">
+    <a class="btn onink" href="#enquire">
+      <span>{copy.sticky.formLabel}</span>
+      <i aria-hidden="true">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12M4.5 10.5 10 16l5.5-5.5" /></svg>
+      </i>
+    </a>
+    <WhatsAppButton href={waHref} location={`${copy.gaPrefix}_sticky`} tone="ink" class="outline-dark">
+      {copy.sticky.whatsappLabel}
+    </WhatsAppButton>
+  </div>
+</LandingLayout>
+
+<script>
+  import { trackLinkClicks } from "../scripts/track-links";
+  import { trackSavedLead } from "../scripts/track-saved-lead";
+  import { normalisePhone } from "../../server/leads/phone.js";
+
+  type LandingWindow = Window & {
+    gtag?: (...args: unknown[]) => void;
+    woFirstTouch?: () => string;
+    turnstile?: { reset: () => void };
+  };
+  const w = window as LandingWindow;
+
+  trackLinkClicks();
+
+  // Preserve query parameters (including ChatGPT Ads click ID `oppref` and UTMs) when switching language.
+  if (window.location.search) {
+    document.querySelectorAll<HTMLAnchorElement>("a[data-preserve-query]").forEach((link) => {
+      const target = new URL(link.href);
+      target.search = window.location.search;
+      link.href = target.toString();
+    });
+  }
+
+  const form = document.getElementById("lead-form") as HTMLFormElement | null;
+  if (form) {
+    const pageRef = form.dataset.pageRef ?? "";
+    const source = (w.woFirstTouch?.() ?? "").split(" · ")[0];
+    if (pageRef && source && source !== "direct") {
+      const enriched = pageRef.replace("]", ` · ${source}]`);
+      document.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]').forEach((link) => {
+        link.href = link.href.replace(encodeURIComponent(pageRef), encodeURIComponent(enriched));
+      });
+    }
+
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']")!;
+    const buttonLabel = button.querySelector("span")!;
+    const status = document.getElementById("lead-status")!;
+    const fail = document.getElementById("lead-fail")!;
+    const idleLabel = buttonLabel.textContent ?? "";
+    const sendingLabel = form.dataset.sending ?? "Sending...";
+    const lang = form.dataset.lang ?? "en";
+    form.noValidate = true;
+
+    const setError = (name: string, message: string) => {
+      const input = form.elements.namedItem(name) as HTMLInputElement | null;
+      const field = input?.closest(".field");
+      if (!input || !field) return;
+      field.querySelector(".err")?.remove();
+      input.removeAttribute("aria-invalid");
+      input.removeAttribute("aria-describedby");
+      if (!message) return;
+      const note = document.createElement("p");
+      note.className = "err";
+      note.id = `${input.id}-error`;
+      note.textContent = message;
+      field.append(note);
+      input.setAttribute("aria-invalid", "true");
+      input.setAttribute("aria-describedby", note.id);
+    };
+
+    const showErrors = (errors: Record<string, string>) => {
+      ["name", "phone", "business", "consent"].forEach((name) => setError(name, errors[name] ?? ""));
+      const first = Object.keys(errors)[0];
+      if (first) (form.elements.namedItem(first) as HTMLInputElement | null)?.focus();
+      return Boolean(first);
+    };
+
+    form.addEventListener("input", (event) => setError((event.target as HTMLInputElement).name, ""));
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (button.getAttribute("aria-busy") === "true") return;
+
+      const data = Object.fromEntries(
+        [...new FormData(form)].map(([key, value]) => [key, String(value).trim()]),
+      );
+      const errors: Record<string, string> = {};
+      if (!data.name) errors.name = form.dataset.errName ?? "";
+      if (!normalisePhone(data.phone)) errors.phone = form.dataset.errPhone ?? "";
+      if (!data.business) errors.business = form.dataset.errBusiness ?? "";
+      if (!data.consent) errors.consent = form.dataset.errConsent ?? "";
+      status.textContent = "";
+      fail.hidden = true;
+      if (showErrors(errors)) return;
+
+      data.page = window.location.pathname;
+      if (w.woFirstTouch) data.first_touch = w.woFirstTouch();
+
+      button.setAttribute("aria-busy", "true");
+      buttonLabel.textContent = sendingLabel;
+      const timeout = new AbortController();
+      const timer = window.setTimeout(() => timeout.abort(), 20000);
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(data),
+          signal: timeout.signal,
+        });
+        const result = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          id?: string;
+          error?: string;
+          fields?: Record<string, string>;
+        };
+        if (response.ok && result.ok) {
+          w.gtag?.("event", "generate_lead", {
+            form_name: form.dataset.formKey ?? "marketing_team",
+            method: "website_form",
+            page_location: window.location.href,
+          });
+          trackSavedLead(result.id);
+          const done = document.getElementById("sent")!;
+          form.hidden = true;
+          done.classList.add("is-shown");
+          done.focus({ preventScroll: true });
+          done.scrollIntoView({
+            block: "center",
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          });
+          return;
+        }
+        if (result.fields && showErrors(result.fields)) return;
+        throw new Error(result.error || "");
+      } catch (error) {
+        const raw = error instanceof Error ? error.message : "";
+        const validMessage = lang === "zh" ? /[\u4e00-\u9fff]/.test(raw) : Boolean(raw && raw.length < 220);
+        status.textContent = validMessage ? raw : (form.dataset.errGeneric ?? "");
+        fail.hidden = false;
+        w.turnstile?.reset();
+      } finally {
+        window.clearTimeout(timer);
+        button.removeAttribute("aria-busy");
+        buttonLabel.textContent = idleLabel;
+      }
+    });
+  }
+
+  // Show the mobile floating dual-CTA bar only while scrolling middle sections (hidden over hero CTAs, form and footer).
+  const sticky = document.getElementById("sticky-bar");
+  const hideTargets = [
+    document.querySelector(".hero-cta"),
+    document.getElementById("enquire"),
+    document.getElementById("page-footer"),
+  ].filter((el): el is HTMLElement => Boolean(el));
+  if (sticky && hideTargets.length) {
+    document.documentElement.classList.add("has-sticky-bar");
+    const updateSticky = () => {
+      const vh = window.innerHeight;
+      const anyInView = hideTargets.some((el) => {
+        const rect = el.getBoundingClientRect();
+        return rect.bottom > 0 && rect.top < vh;
+      });
+      sticky.classList.toggle("is-hidden", anyInView);
+    };
+    updateSticky();
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky, { passive: true });
+  }
+
+  // Light progressive scroll reveal (never hides content if JS is off or reduced motion is preferred).
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const reveals = [...document.querySelectorAll<HTMLElement>("[data-mt-reveal]")];
+  if (!calm.matches && reveals.length && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("has-reveal");
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+    );
+    reveals.forEach((el) => revealObserver.observe(el));
+  }
+</script>

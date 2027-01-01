@@ -42,13 +42,35 @@ function shell({ preheader, body }) {
 const foundVia = (lead) => [lead.heard_from, lead.first_touch && `tracked: ${lead.first_touch}`].filter(Boolean).join(" · ") || "—";
 
 // Rows for a lead that left a phone number instead of an email (see phone-lead.js).
-const phoneRows = (lead) => [
-  ["称呼", lead.name],
-  ["WhatsApp", lead.phone],
-  ["店在哪一区", lead.area],
-  ["最想多卖", lead.item || "没有填"],
-  ["来源", foundVia(lead)],
-];
+const phoneRows = (lead) => {
+  if (lead.form === "marketing-team-en") {
+    return [
+      ["Name", lead.name],
+      ["WhatsApp", lead.phone],
+      ["Business sells", lead.business],
+      ["Monthly ad budget", lead.budget || "Not provided"],
+      ["Page & language", `English (${lead.source_page || "/marketing-team/"})`],
+      ["Found via", foundVia(lead)],
+    ];
+  }
+  if (lead.form === "marketing-team-zh") {
+    return [
+      ["称呼", lead.name],
+      ["WhatsApp", lead.phone],
+      ["生意卖什么", lead.business],
+      ["每月广告预算", lead.budget || "没有填"],
+      ["页面语言", `中文 (${lead.source_page || "/marketing-team/zh/"})`],
+      ["来源", foundVia(lead)],
+    ];
+  }
+  return [
+    ["称呼", lead.name],
+    ["WhatsApp", lead.phone],
+    ["店在哪一区", lead.area],
+    ["最想多卖", lead.item || "没有填"],
+    ["来源", foundVia(lead)],
+  ];
+};
 
 function detailRows(lead, { internal = false } = {}) {
   const rows = lead.phone ? phoneRows(lead).map(([label, value]) => [label, `<strong>${escapeHtml(value)}</strong>`]) : [
@@ -72,7 +94,15 @@ export function buildLeadAlert({ lead, triage, provider, aiError, isPreview }) {
   const firstName = lead.name.split(/\s+/)[0];
   const priority = triage?.priority;
   const tag = [isPreview ? "[Preview]" : "", priority === "high" ? "[High]" : ""].filter(Boolean).join(" ");
-  const subject = `${tag ? `${tag} ` : ""}New lead: ${lead.name}${lead.company ? ` — ${lead.company}` : ""}${lead.phone ? ` — 五金店，${lead.area}` : ""}`;
+  const phoneSubjectSuffix = !lead.phone
+    ? ""
+    : lead.form === "marketing-team-en"
+      ? " — Marketing team page (EN)"
+      : lead.form === "marketing-team-zh"
+        ? " — AI 营销团队页（中文）"
+        : ` — 五金店，${lead.area}`;
+  const isEnPhone = lead.form === "marketing-team-en";
+  const subject = `${tag ? `${tag} ` : ""}New lead: ${lead.name}${lead.company ? ` — ${lead.company}` : ""}${phoneSubjectSuffix}`;
   // Wayne answers on WhatsApp when there is no email, so the draft goes into a chat link.
   const chat = (text = "") => `https://wa.me/${lead.phone.slice(1)}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
   const button = (href, label) => `<p style="margin:18px 0 0;"><a href="${escapeHtml(href)}" style="display:inline-block;background:${LIME};color:${INK};border:2px solid ${INK};border-radius:999px;padding:11px 20px;font-weight:700;text-decoration:none;">${label}</a></p>`;
@@ -95,7 +125,10 @@ ${lead.phone ? "" : `<p style="margin:0 0 10px;"><strong>Subject:</strong> ${esc
 `}<p style="margin:0;">${nl2br(triage.reply_body)}</p>
 </div>
 ${lead.phone
-  ? `${button(chat(triage.reply_body), "用这份草稿 WhatsApp 对方 ↗")}
+  ? isEnPhone
+    ? `${button(chat(triage.reply_body), `WhatsApp ${escapeHtml(firstName)} with this draft ↗`)}
+<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">No email was provided, so replying to this email will not reach ${escapeHtml(firstName)}. AI has not sent any message.</p>`
+    : `${button(chat(triage.reply_body), "用这份草稿 WhatsApp 对方 ↗")}
 <p style="margin:10px 0 0;font-size:12px;color:${MUTED};">对方没有留 email，直接回复这封邮件不会送到对方。AI 没有发出任何讯息。</p>`
   : `${button(mailto, "Reply with this draft ↗")}
 <p style="margin:10px 0 0;font-size:12px;color:${MUTED};">Or just hit Reply — this email's reply-to is ${escapeHtml(lead.email)}. Nothing has been sent to ${escapeHtml(firstName)} by AI.</p>`}`;
@@ -110,17 +143,33 @@ ${lead.phone
       triage.reply_body,
     ].filter((line) => line !== null).join("\n");
   } else if (lead.phone) {
-    aiHtml = `${button(chat(), "WhatsApp 联络对方 ↗")}
+    aiHtml = isEnPhone
+      ? `${button(chat(), `WhatsApp ${escapeHtml(firstName)} ↗`)}
+<p style="margin:10px 0 0;font-size:12px;color:${MUTED};">No email was provided, so replying to this email will not reach ${escapeHtml(firstName)}. AI summary unavailable${aiError ? ` (${escapeHtml(aiError)})` : ""}.</p>`
+      : `${button(chat(), "WhatsApp 联络对方 ↗")}
 <p style="margin:10px 0 0;font-size:12px;color:${MUTED};">对方没有留 email，直接回复这封邮件不会送到对方。这次没有 AI 摘要${aiError ? `（${escapeHtml(aiError)}）` : ""}。</p>`;
   } else {
     aiHtml = `<p style="margin:24px 0 0;font-size:13px;color:${MUTED};">AI summary unavailable for this lead${aiError ? ` (${escapeHtml(aiError)})` : ""}. Hit Reply to answer ${escapeHtml(firstName)} directly.</p>`;
   }
 
-  const heading = lead.phone ? "五金店 AI 广告：想约见面" : "New project brief";
+  const heading = !lead.phone
+    ? "New project brief"
+    : lead.form === "marketing-team-en"
+      ? "Marketing team landing page (English)"
+      : lead.form === "marketing-team-zh"
+        ? "AI 营销团队着陆页（中文）"
+        : "五金店 AI 广告：想约见面";
+  const preheaderFallback = !lead.phone
+    ? `${lead.name} sent a project brief.`
+    : lead.form === "marketing-team-en"
+      ? `${lead.phone} · ${lead.business}`
+      : lead.form === "marketing-team-zh"
+        ? `${lead.phone} · ${lead.business}`
+        : `${lead.phone}，店在${lead.area}`;
   const meta = `<p style="margin:28px 0 0;font-size:11px;color:${MUTED};font-family:'Courier New',monospace;">${escapeHtml(formatMyt(lead.created_at))} · ${escapeHtml(lead.source_page || "/contact")}${lead.country ? ` · ${escapeHtml(lead.country)}` : ""} · ID ${escapeHtml(lead.id)}</p>`;
 
   const html = shell({
-    preheader: triage?.summary || (lead.phone ? `${lead.phone}，店在${lead.area}` : `${lead.name} sent a project brief.`),
+    preheader: triage?.summary || preheaderFallback,
     body: `<p style="margin:0 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:'Courier New',monospace;color:${MUTED};">${heading}${isPreview ? " · preview site" : ""}</p>
 <h1 style="margin:0 0 18px;font-size:24px;line-height:1.15;">${escapeHtml(lead.name)}${lead.company ? ` <span style="color:${MUTED};font-weight:400">· ${escapeHtml(lead.company)}</span>` : ""}</h1>
 ${detailRows(lead, { internal: true })}${aiHtml}${meta}`,
@@ -130,7 +179,7 @@ ${detailRows(lead, { internal: true })}${aiHtml}${meta}`,
     `${heading}${isPreview ? " (preview site)" : ""}`,
     "",
     ...(lead.phone
-      ? [...phoneRows(lead).map(([label, value]) => `${label}: ${value}`), `打开对话: ${chat()}`]
+      ? [...phoneRows(lead).map(([label, value]) => `${label}: ${value}`), `${isEnPhone ? "Open WhatsApp" : "打开对话"}: ${chat()}`]
       : [
           `Name: ${lead.name}`,
           `Email: ${lead.email}`,
