@@ -83,6 +83,7 @@ Off until `analytics.chatgptPixel` in `src/data/site.json` holds the Pixel ID fr
 
 - The pixel runs in a hidden page, `/chatgpt-pixel/`, and not in the layouts. OpenAI's script reads the forms on its own page and sends hashed names, emails and phone numbers. That is on by default outside Japan, so keep it away from forms.
 - `trackSavedLead()` sends one `lead_created` when `/api/lead` returns an id. Call it in any new form that saves a lead.
+- A tap on a WhatsApp, Calendly, phone or email link sends the custom event `whatsapp_click`, `book_call_click`, `phone_click` or `email_click`. It goes by the link's address, so new links need nothing extra. A tap is not a message or a booking. OpenAI can report custom events but cannot optimise a campaign for them.
 - Only `wayneomni.com` and `www.wayneomni.com` send anything. To test a build that has an ID on another host, add `?chatgpt_pixel_test=1` to the address. That sends real events to OpenAI.
 
 ## AI-assisted content

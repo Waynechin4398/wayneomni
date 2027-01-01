@@ -32,7 +32,7 @@ import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
   <h3>你浏览网站时</h3>
   <ul>
     <li><strong>Google Analytics</strong> 会记录你看了哪些页面、点了哪些按钮和链接，以及设备和所在地的大概资料。它会在你的浏览器存放名字以「_ga」开头的 cookies。你在表单里填的内容不会传给 Google Analytics。</li>
-    {pixelId && <li><strong>ChatGPT Ads 追踪像素</strong>由 OpenAI 提供，让我知道 ChatGPT 上的哪些广告带来询问。它会在你的浏览器存放一个随机编号（「__obref」），保留 365 天。如果你是从 ChatGPT 的广告来的，它还会存放那次广告点击的编号（「__oppref」），保留 30 天。OpenAI 会收到这些编号、网页地址、时间、你的 IP 地址、浏览器和设备的资料，以及你有没有送出表单。你在表单里填的内容不会传给 OpenAI。</li>}
+    {pixelId && <li><strong>ChatGPT Ads 追踪像素</strong>由 OpenAI 提供，让我知道 ChatGPT 上的哪些广告带来询问。它会在你的浏览器存放一个随机编号（「__obref」），保留 365 天。如果你是从 ChatGPT 的广告来的，它还会存放那次广告点击的编号（「__oppref」），保留 30 天。OpenAI 会收到这些编号、网页地址、时间、你的 IP 地址、浏览器和设备的资料，你有没有送出表单，以及有没有点 WhatsApp、Calendly、电话或电邮链接。你在表单里填的内容不会传给 OpenAI。</li>}
     <li><strong>计算器和「lead plan check」小测验：</strong>如果你点计算器里的 WhatsApp 按钮，你选的数字会写在那个链接里，所以 Google Analytics 也会记录下来。你在小测验里选的答案，它也会记录。</li>
     <li><strong>Cloudflare Web Analytics</strong> 会记录网页地址、打开速度和浏览器类型，不使用 cookies。</li>
     <li><strong>浏览器里的一条记录</strong>（「wo_first_touch」）会记住你从哪里来、最先打开哪一页和时间，让我知道哪些页面和广告带来询问。90 天后会换成新的记录。</li>
