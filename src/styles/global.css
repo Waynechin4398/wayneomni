@@ -15,8 +15,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--paper); overflow-x: clip; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; overflow-x: hidden; }
-body.menu-open { overflow: hidden; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); line-height: 1.5; overflow-x: hidden; overflow-x: clip; }
+/* body must clip, not hide (hide is for old browsers): hiding makes it a scroll box of its own, and then nothing inside it can stick to the screen. For the same reason the open menu locks html, not body. */
+html:has(body.menu-open) { overflow: hidden; scrollbar-gutter: stable; }
 [hidden] { display: none !important; }
 .skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 1000; padding: .75rem 1rem; background: var(--green); color: var(--ink); transform: translateY(-150%); }
 .skip-link:focus { transform: translateY(0); }
@@ -200,7 +201,7 @@ button { color: inherit; }
 .constraint-grid b { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1rem; border-top: 1px solid #454545; font-size: .65rem; text-transform: uppercase; letter-spacing: .08em; }
 .constraint-grid i { font-style: normal; color: var(--metal-light); }
 .service-index-label { margin: clamp(5rem, 9vw, 8rem) 0 2rem; }
-.service-subnav { min-height: 64px; padding: 0 var(--pad); position: sticky; top: 84px; z-index: 24; display: flex; align-items: stretch; justify-content: space-between; gap: 2rem; background: rgba(255,255,255,.96); border-bottom: 2px solid var(--ink); backdrop-filter: blur(14px); }
+.service-subnav { min-height: 64px; padding: 0 var(--pad); top: 84px; z-index: 24; display: flex; align-items: stretch; justify-content: space-between; gap: 2rem; background: rgba(255,255,255,.96); border-bottom: 2px solid var(--ink); backdrop-filter: blur(14px); }
 .service-subnav > div { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); overflow-x: auto; scrollbar-width: none; }
 .service-subnav > div a { white-space: nowrap; font-size: .62rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
 .service-subnav > div a:hover { color: var(--cobalt); }

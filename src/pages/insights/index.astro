@@ -97,6 +97,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
     const buttons = [...browser.querySelectorAll<HTMLButtonElement>("[data-insight-filter]")];
     const cards = [...browser.querySelectorAll<HTMLElement>("[data-insight-card]")];
     const grid = browser.querySelector<HTMLElement>("[data-insight-grid]");
+    const bar = browser.querySelector<HTMLElement>(".insight-filter-shell");
     const status = browser.querySelector<HTMLElement>("[data-filter-status]");
     const validFilters = new Set(buttons.map((button) => button.dataset.insightFilter));
 
@@ -110,12 +111,19 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
       const outgoing = cards.filter((card) => !card.hidden && !visibleCards.includes(card));
       if (updateHistory && !reduced.matches) await Promise.allSettled(outgoing.map((card) => card.animate([{ opacity: 1, transform: "scale(1)" }, { opacity: 0, transform: "scale(.96)" }], { duration: 150 }).finished));
       const first = new Map(cards.filter((card) => !card.hidden).map((card) => [card, card.getBoundingClientRect()]));
+      // The bar stays in view on computers, so a filter can be picked far down the list.
+      const scrolledIntoList = updateHistory && grid && bar && grid.getBoundingClientRect().top < bar.getBoundingClientRect().bottom - 1;
       cards.forEach((card) => {
         const visible = visibleCards.includes(card);
         card.toggleAttribute("hidden", !visible);
         card.classList.remove("is-lead");
       });
       visibleCards[0]?.classList.add("is-lead");
+      if (scrolledIntoList) {
+        // Show the new list from its start. A short one would otherwise leave the reader at the footer.
+        first.clear();
+        grid.scrollIntoView({ block: "start", behavior: "instant" });
+      }
       if (updateHistory && !reduced.matches) visibleCards.forEach((card, index) => {
         const before = first.get(card);
         const after = card.getBoundingClientRect();
@@ -182,7 +190,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
   .insights-browser-head > p { max-width: 47ch; margin: 0; color: var(--muted); }
 
   .insight-filter-shell {
-    position: sticky;
     z-index: 20;
     top: 88px;
     padding: 1rem var(--pad);
@@ -225,6 +232,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
   .insight-filters button[aria-pressed="true"] b { color: var(--lime); }
 
   .insight-grid {
+    scroll-margin-top: var(--top-room);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 2px;
@@ -270,6 +278,10 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
   }
   .insight-card-top span { max-width: 22ch; color: var(--cobalt); }
   .insight-card-top b, .insight-card time { color: var(--muted); }
+  /* The number sits in the gap between the rings. It moves with them on hover, or a ring would run through it. */
+  .insight-card-top b { transition: transform .4s cubic-bezier(.2, .8, .2, 1); }
+  .insight-card:hover .insight-card-top b { transform: translate(-12px, 12px); }
+  @media (max-width: 1000px) { .insight-card-top b { position: relative; top: 3px; right: 3px; } }
   .insight-card-copy { margin: auto 0 2rem; }
   .insight-card h2 {
     max-width: 12ch;
@@ -308,7 +320,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-MY", {
   .insight-card.is-lead:hover { background: #1b1b19; }
   .insight-card.is-lead .insight-card-top span,
   .insight-card.is-lead .insight-card-link b { color: var(--lime); }
-  .insight-card.is-lead .insight-card-top b,
+  .insight-card.is-lead .insight-card-top b { color: var(--ink); }
   .insight-card.is-lead time,
   .insight-card.is-lead p { color: rgba(255, 255, 255, .68); }
   .insight-card.is-lead h2 { max-width: 20ch; font-size: clamp(2rem, 3.4vw, 3.6rem); line-height: 1; }
