@@ -1,5 +1,6 @@
 ---
 // FAQ list with FAQPage structured data, written answer-first for search and AI assistants.
+import { faqPageJson } from "../data/faq-schema";
 /** `link` turns words that already appear in the answer into a link, so the structured data keeps the same text. */
 interface Faq { question: string; answer: string; link?: { words: string; href: string } }
 interface Props { faqs: Faq[]; eyebrow?: string; title?: string; headingId?: string }
@@ -7,15 +8,6 @@ const { faqs, eyebrow = "Questions worth asking", title = "Straight answers.", h
 const around = ({ answer, link }: Faq) => {
   const at = link ? answer.lastIndexOf(link.words) : -1;
   return link && at >= 0 ? { before: answer.slice(0, at), link, after: answer.slice(at + link.words.length) } : null;
-};
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: { "@type": "Answer", text: faq.answer },
-  })),
 };
 ---
 <section class="service-faq" id="faq" aria-labelledby={headingId}>
@@ -33,4 +25,4 @@ const schema = {
     })}
   </div>
 </section>
-<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
+<script type="application/ld+json" is:inline set:html={faqPageJson(faqs)}></script>
