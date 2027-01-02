@@ -11,12 +11,14 @@ const staticPaths = [
   "/ai-visibility/",
   "/calculator/",
   "/contact/",
+  "/google-ads-audit-checklist/",
   "/hardware-store-ads/",
   "/insights/",
   "/marketing-team/",
   "/marketing-team/zh/",
   "/pricing/",
   "/services/",
+  "/zh/google-ads-audit-checklist/",
   ...(siteData.showWork ? ["/work/"] : []),
 ];
 
