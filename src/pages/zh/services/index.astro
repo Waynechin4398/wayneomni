@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import pages from "../../../data/pages.zh.json";
+import PageHero from "../../../components/PageHero.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import ServiceFinder from "../../../components/ServiceFinder.astro";
+import ServiceRows from "../../../components/ServiceRows.astro";
+
+const order = ["google-ads", "meta-ads", "tiktok-ads", "chatgpt-ads", "paid-media", "seo-management", "landing-pages", "website-development"];
+const services = (await getCollection("servicesZh", ({ data }) => !data.draft))
+  .filter((entry) => order.includes(entry.id))
+  .sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+---
+<BaseLayout lang="zh" title={pages.services.title} description={pages.services.description}>
+  <PageHero dark eyebrow="服务项目" title="渠道与系统，扎实落地执行。" intro="你可以单请 Wayne Omni 做付费广告、SEO 管理、转化落地页或企业网站，也可以整合成一套定制获客方案。每个项目都围绕你的市场规划，由 AI 代理每天巡检、Wayne 亲自审核把关。" />
+  <section class="section plain-section" style="padding-top:3rem;padding-bottom:3rem">
+    <div class="home-plans-foot" style="margin-top:0;border-top:0;padding-top:0">
+      <p><b>还不确定哪种组合最适合你的生意？</b>告诉我你的目标和客户——或者先用免费的广告预算计算器试算一下不同预算能带来多少询盘。</p>
+      <div class="button-row" style="margin-top:0">
+        <a class="button primary" href="/zh/contact/">申请定制方案 <span aria-hidden="true">↗</span></a>
+        <a class="button ghost" href="/zh/calculator/" data-ga-event="calculator_cta" data-ga-method="calculator" data-ga-location="services_index">估算广告预算与询盘 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="service-index">
+    <div class="service-index-intro">
+      <span class="eyebrow light">按目标选择</span>
+      <div>
+        <h2>从你最想要的结果出发。</h2>
+        <p>每项服务都有对应的 AI 代理每天跟进，并由 Wayne 审核批准。告诉我你想先做大哪一块，我会建议单跑一个渠道就够，还是整套配合更划算。</p>
+      </div>
+    </div>
+    <ServiceFinder lang="zh" services={services} />
+  </section>
+  <ServiceRows lang="zh" services={services} tone="dark" eyebrow="全部服务" title="挑你现在最需要的服务。" headingId="all-services-title" />
+  <section class="section plain-section">
+    <div class="agent-team-foot" style="margin-top:0">
+      <a class="button primary" href="/zh/contact/">申请定制报价 <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href="/zh/ai-visibility/">专属 AI 搜索可见度：AEO 与 GEO <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+  <CtaBand lang="zh" title="不确定哪项服务最适合你？" copy="告诉我你的增长目标和现有基础，我会帮你判断先从付费广告、SEO 管理还是落地页下手最见效。" />
+</BaseLayout>

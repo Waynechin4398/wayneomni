@@ -1,4 +1,6 @@
 ---
+import type { Locale } from "../data/i18n";
+
 interface Item {
   label: string;
   title: string;
@@ -10,19 +12,21 @@ interface Item {
   linkLabel?: string;
 }
 interface Props {
+  lang?: Locale;
   id: string;
   label: string;
   items: Item[];
   variant?: "journey" | "finder" | "steps";
   dark?: boolean;
 }
-const { id, label, items, variant = "steps", dark = false } = Astro.props;
+const { lang = "en", id, label, items, variant = "steps", dark = false } = Astro.props;
+const isZh = lang === "zh";
 const count = (n: number) => String(n).padStart(2, "0");
 ---
-<div class:list={["explorer", `explorer--${variant}`, { "explorer--dark": dark }]} data-explorer>
+<div class:list={["explorer", `explorer--${variant}`, { "explorer--dark": dark }]} data-explorer data-read-all={isZh ? "展开全部" : "Read all"} data-one-by-one={isZh ? "逐项查看" : "One at a time"}>
   <div class="explorer-topline">
     <span>{label}</span>
-    <button class="explorer-view" type="button" data-explorer-all hidden aria-pressed="false">Read all</button>
+    <button class="explorer-view" type="button" data-explorer-all hidden aria-pressed="false">{isZh ? "展开全部" : "Read all"}</button>
   </div>
   <div class="explorer-layout">
     <nav class="explorer-nav" aria-label={label} data-explorer-nav>
@@ -49,16 +53,16 @@ const count = (n: number) => String(n).padStart(2, "0");
             <h3 id={`${id}-title-${i}`}>{item.title}</h3>
             {item.description && <p>{item.description}</p>}
             {item.bullets && <ul>{item.bullets.map((bullet) => <li>{bullet}</li>)}</ul>}
-            {item.tags && <div class="explorer-tags" aria-label="Tools and platforms">{item.tags.map((tag) => <span>{tag}</span>)}</div>}
-            {item.href && <a class="explorer-link" href={item.href}>{item.linkLabel ?? "Explore this service"}<span aria-hidden="true">↗</span></a>}
+            {item.tags && <div class="explorer-tags" aria-label={isZh ? "工具与平台" : "Tools and platforms"}>{item.tags.map((tag) => <span>{tag}</span>)}</div>}
+            {item.href && <a class="explorer-link" href={item.href}>{item.linkLabel ?? (isZh ? "了解这项服务" : "Explore this service")}<span aria-hidden="true">↗</span></a>}
           </div>
         </section>
       ))}
       <div class="explorer-controls" data-explorer-controls hidden>
         <p data-explorer-status aria-live="polite" aria-atomic="true">{count(1)} / {count(items.length)} — {items[0]?.label}</p>
         <div>
-          <button type="button" data-explorer-prev aria-label="Previous step"><span aria-hidden="true">←</span></button>
-          <button type="button" data-explorer-next aria-label="Next step"><span aria-hidden="true">→</span></button>
+          <button type="button" data-explorer-prev aria-label={isZh ? "上一步" : "Previous step"}><span aria-hidden="true">←</span></button>
+          <button type="button" data-explorer-next aria-label={isZh ? "下一步" : "Next step"}><span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -115,7 +119,7 @@ const count = (n: number) => String(n).padStart(2, "0");
           panels[i].tabIndex = 0;
         });
         root.classList.toggle("is-expanded", expanded);
-        all.textContent = expanded ? "Step-by-step view" : "Read all";
+        all.textContent = expanded ? (root.dataset.oneByOne ?? "Step-by-step view") : (root.dataset.readAll ?? "Read all");
         all.setAttribute("aria-pressed", String(expanded));
         controls.hidden = expanded;
         status.textContent = `${String(active + 1).padStart(2, "0")} / ${String(tabs.length).padStart(2, "0")} — ${tabs[active].querySelector("strong")?.textContent}`;

@@ -1,0 +1,44 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import site from "../../data/site.json";
+---
+<LegalPage
+  lang="zh"
+  title="服务条款"
+  description="使用 wayneomni.com 的条款，以及 Wayne Omni 与客户合作时的常规约定。"
+  updated="2027年1月2日"
+>
+  <p class="legal-notice"><strong>简单来说：</strong>本网站提供一般性参考信息，不构成业绩保证。如果你成为客户，具体范围、费用和条款以双方签署的书面协议为准。</p>
+
+  <h2>谁在运营本网站</h2>
+  <p>本网站由 {site.legalName} 运营，在马来西亚 SSM 注册，注册号 {site.ssmNumber}。Wayne Omni 是其对外使用的品牌名称。如有任何询问，请发电邮至 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>。</p>
+
+  <h2>网站上的信息</h2>
+  <p>本网站的内容仅用于一般性介绍 Wayne Omni 的服务，不构成对任何营销成效、搜索排名、财务回报或商业结果的保证。</p>
+
+  <h2>付费合作</h2>
+  <p>每一项付费合作都有独立的书面建议书或协议，包括付费广告管理、SEO 管理、AI 搜索可见度、转化落地页、企业网站和定制获客方案。书面文件会明确列明工作范围、费用、交付物、双方责任、时间安排、知识产权和验收标准。</p>
+
+  <h2 id="service-terms">客户合作的常规方式</h2>
+  <p>以下为简要说明。每位客户的书面协议决定具体的范围、费用和条款，且效力优先于本摘要。</p>
+  <ul>
+    <li><strong>开工前白纸黑字确认范围。</strong>费用、交付物、账单周期和终止通知条款在开工前以书面确认。</li>
+    <li><strong>广告预算与广告账户。</strong>适用于 Google、Meta、TikTok 和 LinkedIn 广告时，如果客户有自己的广告账户，由平台直接向客户扣款；如果客户没有广告账户，广告可在无客户自有账户的情况下运行，由 Wayne Omni 向平台付款。至于 ChatGPT 广告，由客户以自己公司名义开设并拥有广告账户（需要时 Wayne Omni 协助开户），并直接向 OpenAI 付款。具体预算结算方式以书面协议为准。客户名下的广告账户、网站、数据统计、Search Console 和客户资料始终归客户所有。</li>
+    <li><strong>什么算一条有效询盘。</strong>涉及询盘追踪的项目，双方会在开工前以书面约定什么才算有效询问，让汇报反映真实业务进展，而不是只看点击。</li>
+    <li><strong>客户需要配合的部分。</strong>客户团队及时提供回馈和所需账户权限，迅速跟进新询盘，并负责最终销售成交。</li>
+    <li><strong>Wayne Omni 的承诺。</strong>透明执行与老实汇报；不承诺保底排名、AI 推荐次数或保底营业额。</li>
+    <li><strong>客户资料。</strong>归客户所有的询盘和客户资料均按照马来西亚《2010年个人资料保护法令》（PDPA）妥善处理。</li>
+  </ul>
+
+  <h2>项目案例</h2>
+  <p>项目说明仅用于介绍相关实战经验。客户素材、品牌名称和具体数据仅在获得适当授权后才会公开发布。</p>
+
+  <h2>网站可用性与变更</h2>
+  <p>本网站及其内容可能随时更新、暂停或下架，恕不另行通知。Wayne Omni 会尽合理努力维护网站稳定，但不保证网站永远不会中断。</p>
+
+  <h2>第三方服务</h2>
+  <p>本网站部分链接和工具指向其他公司运营的服务，使用时适用对方各自的条款与隐私政策。</p>
+
+  <h2>你的个人资料</h2>
+  <p>关于本网站如何处理你的资料，请查阅<a href="/zh/privacy/">隐私政策</a>、<a href="/zh/cookies/">Cookie 政策</a>和 <a href="/pdpa/zh/">PDPA 通知</a>。</p>
+</LegalPage>

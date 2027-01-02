@@ -1,0 +1,65 @@
+---
+import LegalPage from "../../components/LegalPage.astro";
+import site from "../../data/site.json";
+import { pixelId, updatedOn } from "../../data/chatgpt-pixel";
+---
+<LegalPage
+  lang="zh"
+  title="Cookie 政策"
+  description="说明 wayneomni.com 使用哪些 cookies 和浏览器存储、它们的用途，以及如何封锁或清除。"
+  updated={updatedOn("2027-01-01", "zh-CN")}
+>
+  <p>这一页列出本网站在你的浏览器里存了什么、为什么存，以及你可以怎样封锁或清除。</p>
+  <p class="legal-notice"><strong>简单来说：</strong>当你打开本网站时，浏览器会存下两个 Google Analytics cookies{pixelId ? "、最多两个 ChatGPT Ads cookies 以及两条简短记录" : "和一条记录"}。网站没有「接受」或「拒绝」弹窗，你可以直接在浏览器设置里封锁或清除，网站和表单照样可以正常使用。</p>
+
+  <h2>本网站使用了哪些工具</h2>
+  <h3>Google Analytics cookies</h3>
+  <p>Google Analytics 让我了解访客看了哪些页面、点了哪些按钮和链接。它使用两个 cookies：</p>
+  <ul>
+    <li><strong>_ga</strong> 用来区分不同的浏览器。</li>
+    <li><strong>_ga_WPMY8CH9ZJ</strong> 用来记录每一次访问。</li>
+  </ul>
+  <p>Google 设定这两者的有效期最长为两年，部分浏览器会更早清除。</p>
+  <p>你在表单里填的内容不会传给 Google Analytics。但如果你点了计算器里的 WhatsApp 按钮，你输入的数字会包含在链接里，因此 Google Analytics 也会记下来；你在获客方案快测里选的答案它也会记录。Google 在其页面说明了<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">它如何使用合作网站的数据</a>。</p>
+
+  <h3>浏览器存储里的一条记录</h3>
+  <p><strong>wo_first_touch</strong> 存在浏览器存储里，不是 cookie。它记住你从哪里来、最先打开哪一页以及时间，让我知道哪些页面和广告带来询问。如果你送出表单，来源和第一页会一起送出；如果你从本网站打开 WhatsApp，讯息里会附带一小段来源标记，送出前你可以随时删掉。</p>
+  <p>这条记录会一直留到你主动清除；满 90 天后，你下次访问时会换成新的记录。</p>
+
+  <h3>Cloudflare Web Analytics</h3>
+  <p>Cloudflare Web Analytics 用来统计网页浏览量和打开速度，不使用 cookies 或浏览器存储。</p>
+
+  <h3>广告追踪</h3>
+  {pixelId ? (
+    <Fragment>
+      <p>本网站使用 OpenAI 提供的 ChatGPT Ads 追踪像素，让我知道 ChatGPT 上的哪些广告带来询问。它使用两个 cookies：</p>
+      <ul>
+        <li><strong>__oppref</strong> 只在你从 ChatGPT 广告点进来时才存，用来记录那次广告点击的编号，保留 30 天。</li>
+        <li><strong>__obref</strong> 是一个随机编号，用来在本网站区分不同浏览器，保留 365 天。</li>
+      </ul>
+      <p>部分浏览器会更早清除它们。像素还会在浏览器存储里放一条简短记录 <strong>oaiq_cs</strong>，直到你关闭标签页，用来确认本次访问已统计。</p>
+      <p>OpenAI 会收到这两个编号、网页地址、时间、你的 IP 地址，以及浏览器和设备信息。当你送出表单时，它会收到「有一条询问已送出」的通知；当你点 WhatsApp、Calendly、电话或电邮链接时，它会知道你点了哪一种链接；当你在本网站弹出的预约窗口约成通话时，它会收到「通话已预约」的通知，但不会收到你的个人资料或所选时间。OpenAI 也会按照<a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">它自己的隐私政策</a>用这些资料运营和改进服务。你在表单里填的内容不会传给 OpenAI，连加密（hash）版本也不会传。</p>
+      <p>OpenAI 的服务器也可能设定自己的短期 cookie（例如 __cf_bm），用来区分真人和机器人。</p>
+      <p>本网站没有使用其他广告像素或再营销 cookies。</p>
+    </Fragment>
+  ) : (
+    <p>本网站没有使用广告像素或再营销 cookies。</p>
+  )}
+
+  <h3>我链接到的外部网站</h3>
+  <p>当你点击预约链接时，Calendly 的预约窗口会在本网站上弹出。Calendly 及其使用的分析或广告服务可能会在里面设定它们自己的 cookies。当你从这里打开 WhatsApp、LinkedIn 或其他网站时，对方也可能使用自己的 cookies，适用它们各自的政策。</p>
+
+  <h2>如何封锁或清除</h2>
+  <ul>
+    <li><strong>在浏览器里设置：</strong>封锁或清除 wayneomni.com 的 cookies 和网站数据。具体步骤可看 <a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer">Chrome</a>、<a href="https://support.apple.com/en-my/105082" target="_blank" rel="noopener noreferrer">iPhone Safari</a>、<a href="https://support.apple.com/guide/safari/manage-cookies-sfri11471/mac" target="_blank" rel="noopener noreferrer">Mac Safari</a>、<a href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox" target="_blank" rel="noopener noreferrer">Firefox</a> 或 <a href="https://support.microsoft.com/en-us/edge/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use" target="_blank" rel="noopener noreferrer">Edge</a> 的官方说明。</li>
+    <li><strong>仅停用 Google Analytics：</strong>在电脑上安装 <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google 官方停用插件</a>。</li>
+    {pixelId && <li><strong>仅停用 ChatGPT Ads 追踪：</strong>封锁 cookies 可以拦掉它的两个编号，但 OpenAI 仍会收到上面列出的其他访问信息。若要一并拦截，请使用内容拦截器封锁 bzrcdn.openai.com。</li>}
+  </ul>
+  <p>如果你只清除而不封锁，下次访问时它们还会重新写入。</p>
+
+  <h2>你的资料与权利</h2>
+  <p>关于我还收集什么以及你可以要求我如何处理，请看<a href="/zh/privacy/">隐私政策</a>和 <a href="/pdpa/zh/">PDPA 通知</a>。如有疑问，请发电邮至 <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>。</p>
+
+  <h2>政策更新</h2>
+  <p>当 cookies 或使用的工具变动时，我会更新这一页和顶部的日期。</p>
+</LegalPage>

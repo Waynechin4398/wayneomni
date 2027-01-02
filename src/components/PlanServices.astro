@@ -1,16 +1,24 @@
 ---
-// What the paid ads service fee covers, once for all plans. Edit the two lists in src/data/pricing.json.
+// What the paid ads service fee covers, once for all plans. Edit the English list in src/data/pricing.json and Chinese in src/data/pricing.zh.json.
 import pricing from "../data/pricing.json";
+import pricingZh from "../data/pricing.zh.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const services = isZh ? pricingZh.services : pricing.services;
+const quotedSeparately = isZh ? pricingZh.quotedSeparately : pricing.quotedSeparately;
 ---
 <section class="fees-included" aria-labelledby="fees-included-title">
-  <h3 id="fees-included-title">Included in every plan</h3>
-  <ul class="fees-ticks" style={`--rows:${Math.ceil(pricing.services.length / 2)}`}>
-    {pricing.services.map((service) => <li>{service}</li>)}
+  <h3 id="fees-included-title">{isZh ? "所有方案都包含" : "Included in every plan"}</h3>
+  <ul class="fees-ticks" style={`--rows:${Math.ceil(services.length / 2)}`}>
+    {services.map((service) => <li>{service}</li>)}
   </ul>
   <div class="fees-separate">
-    <h4>Quoted separately</h4>
+    <h4>{isZh ? "另外报价" : "Quoted separately"}</h4>
     <ul>
-      {pricing.quotedSeparately.map((service) => <li>{service}</li>)}
+      {quotedSeparately.map((service) => <li>{service}</li>)}
     </ul>
   </div>
 </section>

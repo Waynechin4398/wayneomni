@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pages from "../../data/pages.zh.json";
+import PageHero from "../../components/PageHero.astro";
+import ProcessFlow from "../../components/ProcessFlow.astro";
+import CtaBand from "../../components/CtaBand.astro";
+---
+<BaseLayout lang="zh" title={pages.about.title} description={pages.about.description}>
+  <PageHero eyebrow="Wayne Omnipotent Trading" title="一位策略师，带一整支 AI 代理团队。" intro="Wayne Omni 是你的精准获客与数字增长伙伴，也是马来西亚 SSM 注册商号 Wayne Omnipotent Trading 对外使用的品牌名。我把付费广告、SEO 管理和转化落地页结合起来，由我自建的 AI 代理每天监控各个渠道，把预算和精力投到真正带来客户询问的地方。" />
+  <section class="about-grid">
+    <div>
+      <h2>为想要真实询盘的老板而建，不是为了交另一份好看的月报。</h2>
+      <figure class="about-portrait" data-reveal="clip-up">
+        <div class="about-portrait-frame"><img src="/images/wayne-portrait.webp" width="850" height="1063" alt="Wayne，Wayne Omni 创办人" loading="lazy" /></div>
+        <figcaption>Wayne · Wayne Omni 创办人</figcaption>
+      </figure>
+    </div>
+    <div class="about-copy">
+      <p>你好，我是 Wayne。这些年来，我帮不同市场的企业操盘 Google、Meta、TikTok 和 LinkedIn 广告，搭建落地页、转化追踪与客户跟进流程。</p>
+      <p>实战经验让我看清两件事：老板从来不是想「买一个广告渠道」，而是想要稳定的客户询问；而大多数广告预算之所以白白流掉，是因为没有人每天去查到底哪条广告真正带来成交潜力的询盘。</p>
+      <p>所以 Wayne Omni 只盯一件事：通过付费广告和自然 SEO 带来有效的客户询问。告诉我你的目标和市场，我来帮你规划最合适的渠道组合。我的 AI 代理每天巡检单条询盘成本、搜索可见度和追踪数据，提出下一步该怎么调；每一项改动都由我亲自批准，我也对最终执行负责。</p>
+      <p>你会得到清晰的优先顺序、看得懂的大白话汇报，以及随时找得到的真人对接。</p>
+      <div class="button-row"><a class="button primary" href="/zh/services/">浏览所有服务 <span aria-hidden="true">↗</span></a><a class="button ghost" href="/zh/ai-agents/">了解 AI 代理怎么运作 <span aria-hidden="true">↗</span></a></div>
+    </div>
+  </section>
+  <section class="section dark-section">
+    <span class="eyebrow light">环环相扣的完整流程</span>
+    <h2 class="large-section-title">从客户看到第一条广告，到询问落进你的收件箱。</h2>
+    <ProcessFlow lang="zh" dark />
+  </section>
+  <section class="language-band">
+    <div><span>广告与内容语言</span><strong>English</strong></div>
+    <div><span>广告与内容语言</span><strong>中文</strong></div>
+    <div><span>广告与内容语言</span><strong>Bahasa Melayu</strong></div>
+  </section>
+  <CtaBand lang="zh" growthCheck />
+</BaseLayout>

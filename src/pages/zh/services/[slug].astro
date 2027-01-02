@@ -1,0 +1,203 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import PageHero from "../../../components/PageHero.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import InteractiveExplorer from "../../../components/InteractiveExplorer.astro";
+import site from "../../../data/site.json";
+import { SERVICE_GROUP_ZH } from "../../../data/i18n";
+
+export async function getStaticPaths() {
+  const services = await getCollection("servicesZh", ({ data }) => !data.draft);
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const heroCtaLocation = `service_${service.id}_hero`;
+const allServices = await getCollection("servicesZh", ({ data }) => !data.draft);
+const platformPages = allServices
+  .filter((item) => item.data.parent === service.id)
+  .sort((a, b) => a.data.order - b.data.order);
+const parentService = service.data.parent ? allServices.find((item) => item.id === service.data.parent) : undefined;
+const siteUrl = Astro.site?.toString();
+const pageUrl = Astro.site ? new URL(`/zh/services/${service.id}/`, Astro.site).toString() : undefined;
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      name: service.data.seoTitle ?? service.data.title,
+      serviceType: service.data.title,
+      inLanguage: "zh-Hans",
+      description: service.data.seoDescription ?? service.data.intro,
+      url: pageUrl,
+      provider: { "@id": siteUrl ? `${siteUrl}#organization` : "#organization" },
+    },
+    {
+      "@type": "FAQPage",
+      inLanguage: "zh-Hans",
+      mainEntity: service.data.faqs.map((faq: { question: string; answer: string }) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
+  ],
+};
+const isAdService = ["google-ads", "meta-ads", "tiktok-ads", "chatgpt-ads", "paid-media"].includes(service.id);
+const showCalculator = isAdService && service.id !== "chatgpt-ads";
+const around = (faq: { answer: string; link?: { words: string; href: string } }) => {
+  const at = faq.link ? faq.answer.lastIndexOf(faq.link.words) : -1;
+  return faq.link && at >= 0 ? { before: faq.answer.slice(0, at), link: faq.link, after: faq.answer.slice(at + faq.link.words.length) } : null;
+};
+const siblingPages = parentService
+  ? allServices.filter((item) => item.data.parent === parentService.id && item.id !== service.id).sort((a, b) => a.data.order - b.data.order)
+  : [];
+const groupLabel = SERVICE_GROUP_ZH[service.data.group] ?? service.data.group;
+---
+<BaseLayout lang="zh" title={service.data.seoTitle ?? service.data.title} description={service.data.seoDescription ?? service.data.intro}>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(serviceSchema)} />
+  <PageHero eyebrow={`${groupLabel} · ${service.data.number}`} title={service.data.title} intro={service.data.intro} />
+
+  <nav class="service-subnav" aria-label={`${service.data.title} 页面目录`}>
+    <div>
+      <a href="#problems">常见痛点</a>
+      <a href="#solutions">解决方式</a>
+      {service.data.agent && <a href="#agent">专属 AI 代理</a>}
+      <a href="#process">执行流程</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <a
+      class="service-subnav-cta"
+      href={site.bookingUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-ga-event="contact_calendly"
+      data-ga-method="calendly"
+      data-ga-location={heroCtaLocation}
+    >
+      聊聊这项服务 <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+
+  {(platformPages.length > 0 || parentService || service.data.companionLink) && (
+    <nav class="service-platforms" aria-label="相关服务页面">
+      {parentService && <a href={`/zh/services/${parentService.id}/`}>属于 {parentService.data.title} <span aria-hidden="true">↗</span></a>}
+      {platformPages.map((item) => <a href={`/zh/services/${item.id}/`}>{item.data.title} <span aria-hidden="true">↗</span></a>)}
+      {siblingPages.map((item) => <a href={`/zh/services/${item.id}/`}>{item.data.title} <span aria-hidden="true">↗</span></a>)}
+      {service.data.companionLink && <a href={service.data.companionLink.href}>{service.data.companionLink.label} <span aria-hidden="true">↗</span></a>}
+    </nav>
+  )}
+
+  <section class="service-problem" id="problems" aria-labelledby="problem-heading">
+    <div class="service-section-heading">
+      <span class="eyebrow">你是否遇到这些情况？</span>
+      <h2 id="problem-heading">表面看到的问题，往往只是冰山一角。</h2>
+      <p>在建议你砸更多钱或做更多动作之前，我会先找出流量、承接体验和跟进环节到底卡在哪里。</p>
+    </div>
+    <div class="pain-grid">
+      {service.data.painPoints.map((item: string, index: number) => (
+        <article>
+          <span>{String(index + 1).padStart(2, "0")}</span>
+          <p>{item}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="service-solutions dark-section" id="solutions" aria-labelledby="solutions-heading">
+    <div class="service-section-heading light">
+      <span class="eyebrow light">Wayne Omni 怎么帮上忙</span>
+      <h2 id="solutions-heading">修整套系统，不只是头痛医头。</h2>
+      <p>每个项目都把策略和执行打通，让这一环真正衔接上客户前后的决策路径。</p>
+    </div>
+    <InteractiveExplorer lang="zh" id="service-solutions" label="查看具体做法" dark items={service.data.solutions.map((solution: { title: string; description: string }) => ({ ...solution, label: solution.title, eyebrow: service.data.title }))} />
+  </section>
+
+  {service.data.agent && (
+    <section class="service-agent" id="agent" aria-labelledby="agent-heading">
+      <div class="service-agent-grid">
+        <div>
+          <span class="eyebrow">AI 代理日常执行 · 真人把关</span>
+          <h2 id="agent-heading">由「{service.data.agent.name}」负责日常运作。</h2>
+          <p>{service.data.agent.summary}</p>
+          <a class="button primary" href="/zh/ai-agents/">认识整支 AI 代理团队 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="service-agent-card" data-reveal="fade-up">
+          <h3>这个代理每天做什么</h3>
+          <ul>{service.data.agent.daily.map((item: string) => <li>{item}</li>)}</ul>
+          <p class="service-agent-approval"><b>Wayne 审核批准</b>{service.data.agent.approval}</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="service-fit" aria-labelledby="fit-heading">
+    <div class="service-section-heading">
+      <span class="eyebrow">适合谁</span>
+      <h2 id="fit-heading">适合想先把方向理清、再稳步放大的团队。</h2>
+    </div>
+    <ul class="fit-list">
+      {service.data.idealFor.map((item: string) => <li>{item}</li>)}
+    </ul>
+  </section>
+
+  <section class="service-detail" aria-labelledby="outcomes-heading">
+    <div class="detail-grid">
+      <div><span class="eyebrow">合作会带来什么</span></div>
+      <div>
+        <h2 id="outcomes-heading">{service.data.short}</h2>
+        <div class="detail-columns">
+          <div>
+            <span class="eyebrow">重点改善方向</span>
+            <ul class="detail-list">{service.data.outcomes.map((item: string, index: number) => <li data-reveal="fade-up" data-reveal-delay={index * 60}><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9l4 4L16 3" /></svg><span>{item}</span></li>)}</ul>
+          </div>
+          <div>
+            <span class="eyebrow">常见交付内容</span>
+            <ul class="detail-list">{service.data.deliverables.map((item: string, index: number) => <li data-reveal="fade-up" data-reveal-delay={index * 60}><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9l4 4L16 3" /></svg><span>{item}</span></li>)}</ul>
+          </div>
+        </div>
+        <p class="service-scope-note">最终工作范围会按你的实际瓶颈、现有工具和内部对接团队来定。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="service-process dark-section" id="process" aria-labelledby="process-heading">
+    <div class="service-section-heading light">
+      <span class="eyebrow light">合作节奏</span>
+      <h2 id="process-heading">每个阶段，决策都清清楚楚。</h2>
+    </div>
+    <InteractiveExplorer lang="zh" id="service-process" label="浏览执行步骤" dark items={service.data.process.map((step: { title: string; description: string }) => ({ ...step, label: step.title, eyebrow: "合作节奏" }))} />
+  </section>
+
+  <aside class="service-lead-offer" aria-labelledby="lead-offer-heading">
+    <div>
+      <span>{isAdService ? "围绕你的市场规划" : "量身定范围 · 贴合你的市场"}</span>
+      <h2 id="lead-offer-heading">想为「{service.data.title}」定制方案？</h2>
+      {isAdService
+        ? <p>告诉我你的目标、理想客户和现有基础，我会先看你的账户再建议方案。具体服务费已公开在<a href="/zh/pricing/">收费页面</a>。</p>
+        : <p>告诉我你的目标、理想客户和现有基础，我会先看你的账户或网站，再发一份围绕真实询盘量身写的书面方案。</p>}
+    </div>
+    <a class="button primary" href={`/zh/contact/?service=${service.id}#audit`} data-ga-event="contact_cta" data-ga-method="service_custom_plan" data-ga-location={`service_${service.id}_lead_offer`}>申请定制方案 <span aria-hidden="true">↗</span></a>
+  </aside>
+
+  <section class="service-faq" id="faq" aria-labelledby="faq-heading">
+    <div class="service-section-heading">
+      <span class="eyebrow">开工前先了解</span>
+      <h2 id="faq-heading">值得提早问清楚的问题。</h2>
+    </div>
+    <div class="faq-list">
+      {service.data.faqs.map((faq: { question: string; answer: string; link?: { words: string; href: string } }, index: number) => {
+        const linked = around(faq);
+        return (
+          <details>
+            <summary><span>{String(index + 1).padStart(2, "0")}</span>{faq.question}<i aria-hidden="true">+</i></summary>
+            <div class="faq-answer"><p>{linked ? <>{linked.before}<a href={linked.link.href}>{linked.link.words}</a>{linked.after}</> : faq.answer}</p></div>
+          </details>
+        );
+      })}
+    </div>
+  </section>
+
+  <CtaBand lang="zh" eyebrow="从卡点入手" title={service.data.ctaTitle} copy={service.data.ctaCopy} serviceId={service.id} showCalculator={showCalculator} />
+</BaseLayout>

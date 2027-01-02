@@ -2,7 +2,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 const root = new URL("../", import.meta.url);
-const contentDirectories = ["src/content/services", "src/content/case-studies", "src/content/insights"];
+const contentDirectories = ["src/content/services", "src/content/services-zh", "src/content/case-studies", "src/content/insights", "src/content/insights-zh"];
 const failures = [];
 const warnings = [];
 const placeholderPatterns = [

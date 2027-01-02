@@ -1,13 +1,24 @@
 ---
 import InteractiveExplorer from "./InteractiveExplorer.astro";
-interface Props { dark?: boolean }
-const { dark = false } = Astro.props;
-const stages = [
-  { label: "Attention", title: "Search, social and paid media", description: "Start with the right audience and a relevant promise. Connect the campaign to the experience someone will find after the click.", eyebrow: "From discovery to a visit", href: "/services/paid-media/", linkLabel: "Explore paid media", bullets: ["Audience and intent", "Creative and message", "A clear destination"] },
-  { label: "Experience", title: "Website or focused landing page", description: "Make the offer easy to understand. Bring the message, proof and next step together so visitors can make an informed decision.", eyebrow: "From a visit to understanding", href: "/services/landing-pages/", linkLabel: "Explore landing pages", bullets: ["Message continuity", "Useful proof", "Mobile-first journeys"] },
-  { label: "Action", title: "Enquiry, booking or purchase", description: "Remove unnecessary friction from the next step. Give each page a clear job and measure the actions that matter to the business.", eyebrow: "From understanding to intent", href: "/services/website-development/", linkLabel: "Explore website development", bullets: ["Clear calls to action", "Simple enquiry paths", "Meaningful event tracking"] },
-  { label: "Lead", title: "A lead in your inbox, counted", description: "Each enquiry arrives instantly by WhatsApp or email, is checked against your agreed lead definition, and is tracked back to the campaign or page that brought it. Your team takes the conversation from there.", eyebrow: "From intent to a conversation", href: "/contact/", linkLabel: "Request a custom plan", bullets: ["Instant lead alerts", "Written lead definition", "Your team follows up"] },
-  { label: "Learning", title: "Cost per lead decides the next move", description: "The agents compare what one real lead costs on every campaign and propose where budget should move. Wayne approves, and the next week starts from better numbers.", eyebrow: "From evidence to the next decision", href: "/ai-agents/", linkLabel: "See how the agents work", bullets: ["Daily cost per lead", "Lead quality feedback", "Budget moved to winners"] },
-];
+import type { Locale } from "../data/i18n";
+
+interface Props { dark?: boolean; lang?: Locale }
+const { dark = false, lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const stages = isZh
+  ? [
+      { label: "触达", title: "搜索、社媒与付费广告", description: "从对的人群和清晰卖点出发，确保广告承诺跟客户点进来后看到的页面完全衔接。", eyebrow: "从发现到访问", href: "/zh/services/paid-media/", linkLabel: "了解付费广告", bullets: ["精准受众与搜索意图", "广告素材与卖点表达", "清晰的承接页面"] },
+      { label: "体验", title: "企业网站或转化落地页", description: "让客户一眼看懂你卖什么、为什么信你、下一步怎么做，不再把广告点击白白浪费掉。", eyebrow: "从访问到看懂", href: "/zh/services/landing-pages/", linkLabel: "了解转化落地页", bullets: ["广告与页面内容一致", "真实可信的证明", "手机优先的阅读体验"] },
+      { label: "行动", title: "询问、预约或成交", description: "减少客户联系你的阻力，给每个页面一个明确任务，并准确追踪真正重要的商业动作。", eyebrow: "从看懂到行动", href: "/zh/services/website-development/", linkLabel: "了解网站建设", bullets: ["清晰的行动按钮", "顺畅的询问路径", "有意义的转化追踪"] },
+      { label: "询盘", title: "询盘进箱，条条有数", description: "每条询问即时通过 WhatsApp 或电邮送达，对照双方说好的标准核验，并回溯到对应的广告或页面，方便你的销售团队跟进。", eyebrow: "从意向到对话", href: "/zh/contact/", linkLabel: "定制获客方案", bullets: ["即时询盘提醒", "白纸黑字的询盘标准", "由你的团队直接跟进"] },
+      { label: "复盘", title: "单条询盘成本决定下一步", description: "AI 代理对比每个广告系列拿到一条真实询盘的成本，提出预算调整建议。Wayne 批准后，下周直接站在更好的数据基础上跑。", eyebrow: "从数据到决策", href: "/zh/ai-agents/", linkLabel: "了解 AI 代理运作", bullets: ["每天核算单条询盘成本", "结合你的询盘质量回馈", "预算向赢家倾斜"] },
+    ]
+  : [
+      { label: "Attention", title: "Search, social and paid media", description: "Start with the right audience and a relevant promise. Connect the campaign to the experience someone will find after the click.", eyebrow: "From discovery to a visit", href: "/services/paid-media/", linkLabel: "Explore paid media", bullets: ["Audience and intent", "Creative and message", "A clear destination"] },
+      { label: "Experience", title: "Website or focused landing page", description: "Make the offer easy to understand. Bring the message, proof and next step together so visitors can make an informed decision.", eyebrow: "From a visit to understanding", href: "/services/landing-pages/", linkLabel: "Explore landing pages", bullets: ["Message continuity", "Useful proof", "Mobile-first journeys"] },
+      { label: "Action", title: "Enquiry, booking or purchase", description: "Remove unnecessary friction from the next step. Give each page a clear job and measure the actions that matter to the business.", eyebrow: "From understanding to intent", href: "/services/website-development/", linkLabel: "Explore website development", bullets: ["Clear calls to action", "Simple enquiry paths", "Meaningful event tracking"] },
+      { label: "Lead", title: "A lead in your inbox, counted", description: "Each enquiry arrives instantly by WhatsApp or email, is checked against your agreed lead definition, and is tracked back to the campaign or page that brought it. Your team takes the conversation from there.", eyebrow: "From intent to a conversation", href: "/contact/", linkLabel: "Request a custom plan", bullets: ["Instant lead alerts", "Written lead definition", "Your team follows up"] },
+      { label: "Learning", title: "Cost per lead decides the next move", description: "The agents compare what one real lead costs on every campaign and propose where budget should move. Wayne approves, and the next week starts from better numbers.", eyebrow: "From evidence to the next decision", href: "/ai-agents/", linkLabel: "See how the agents work", bullets: ["Daily cost per lead", "Lead quality feedback", "Budget moved to winners"] },
+    ];
 ---
-<InteractiveExplorer id="growth-journey" label="Explore the customer journey" items={stages} variant="journey" dark={dark} />
+<InteractiveExplorer lang={lang} id="growth-journey" label={isZh ? "浏览完整获客旅程" : "Explore the customer journey"} items={stages} variant="journey" dark={dark} />

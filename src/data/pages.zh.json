@@ -1,0 +1,34 @@
+{
+  "home": {
+    "title": "精准获客、付费广告与 SEO 管理",
+    "description": "Wayne Omni 提供精准获客、付费广告与 SEO 管理服务。AI 代理每天追踪单条询盘成本与搜索可见度，每一项改动由 Wayne 亲自把关。"
+  },
+  "about": {
+    "title": "关于我",
+    "description": "Wayne Omni（Wayne Omnipotent Trading，马来西亚 SSM 注册）是你的精准获客与数字增长伙伴：一位策略师带领一整套每天运作的 AI 代理。"
+  },
+  "aiAgents": {
+    "title": "运作方式：AI 每天核算的营销系统",
+    "description": "了解 Wayne Omni 的 AI 代理如何每天监控单条询盘成本、搜索可见度和落地页表现，让预算和精力流向真正带来客户询问的渠道。"
+  },
+  "aiVisibility": {
+    "title": "AI 搜索可见度：SEO、AEO 与 GEO",
+    "description": "从 Google 和 AI 助手获取自然流量询盘。由 Wayne Omni 搜索代理持续执行 SEO、AEO 与 GEO，并由真人策略师把关审核。"
+  },
+  "services": {
+    "title": "付费广告、SEO 管理与网站服务",
+    "description": "Google Ads、Meta Ads、TikTok Ads、ChatGPT Ads、SEO 管理、转化落地页与企业网站建设——由 AI 代理每天巡检，Wayne 亲自审核批准。"
+  },
+  "calculator": {
+    "title": "B2C 与 B2B 广告预算与询盘计算器",
+    "description": "免费的 B2C 和 B2B 广告预算与获客计算器。在投广告前，先估算广告花费、点击数、询问量、有效询盘与成交单数。"
+  },
+  "insights": {
+    "title": "营销文章",
+    "description": "写给老板的实用指南：涵盖精准获客、SEO、单条询盘成本、Google Ads、Meta Ads 与 TikTok Ads。"
+  },
+  "contact": {
+    "title": "定制你的获客方案",
+    "description": "告诉我你的业务目标和想拿到的询盘，我可以为你规划付费广告、SEO 管理或网站方案，也可以直接约 30 分钟线上通话。"
+  }
+}

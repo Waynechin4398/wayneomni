@@ -1,29 +1,73 @@
 ---
 import site from "../data/site.json";
+import siteZh from "../data/site.zh.json";
 import Wordmark from "./Wordmark.astro";
-const nav = [
-  { href: "/ai-agents", label: "How it works" },
-  { href: "/services", label: "Services" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/calculator", label: "Calculator" },
-  ...(site.showWork ? [{ href: "/work", label: "Work" }] : []),
-  { href: "/about", label: "About" },
-  { href: "/insights", label: "Insights" },
-];
+import { getAlternatePath, type Locale } from "../data/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const nav = isZh
+  ? [
+      { href: "/zh/ai-agents/", label: "运作方式" },
+      { href: "/zh/services/", label: "服务" },
+      { href: "/zh/pricing/", label: "收费" },
+      { href: "/zh/calculator/", label: "计算器" },
+      { href: "/zh/about/", label: "关于我" },
+      { href: "/zh/insights/", label: "文章" },
+    ]
+  : [
+      { href: "/ai-agents", label: "How it works" },
+      { href: "/services", label: "Services" },
+      { href: "/pricing", label: "Pricing" },
+      { href: "/calculator", label: "Calculator" },
+      ...(site.showWork ? [{ href: "/work", label: "Work" }] : []),
+      { href: "/about", label: "About" },
+      { href: "/insights", label: "Insights" },
+    ];
 const pathname = Astro.url.pathname;
-const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-const menuItems = [...nav, { href: "/contact", label: "Get my lead plan" }];
+const normalize = (href: string) => (href.endsWith("/") ? href : `${href}/`);
+const isCurrent = (href: string) => {
+  const p = normalize(pathname);
+  const t = normalize(href);
+  return p === t || p.startsWith(t);
+};
+const contactHref = isZh ? "/zh/contact/" : "/contact";
+const ctaLabel = isZh ? "定制获客方案" : "Get my lead plan";
+const homeHref = isZh ? "/zh/" : "/";
+const menuItems = [...nav, { href: contactHref, label: ctaLabel }];
+
+const altLang: Locale = isZh ? "en" : "zh";
+const altHtmlLang = isZh ? "en" : "zh-Hans";
+const altHref = getAlternatePath(pathname, altLang);
+const altShortLabel = isZh ? "EN" : "中文";
+const altAriaLabel = isZh ? "Switch to English" : "切换到中文版";
+const whatsappHref = isZh ? siteZh.whatsappUrl : site.whatsappUrl;
 ---
-<header class="site-header" transition:persist="site-header">
-  <a class="brand" href="/" aria-label="Wayne Omni home">
+<header class="site-header">
+  <a class="brand" href={homeHref} aria-label={isZh ? "Wayne Omni 首页" : "Wayne Omni home"}>
     <Wordmark class="brand-wordmark" decorative />
   </a>
-  <nav class="desktop-nav" aria-label="Main navigation">
+  <nav class="desktop-nav" aria-label={isZh ? "主导航" : "Main navigation"}>
     {nav.map((item) => <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>)}
-    <a class="nav-cta" href="/contact"><i class="nav-cta-target" aria-hidden="true"></i>Get my lead plan</a>
+    <a class="lang-switch" href={altHref} lang={altHtmlLang} hreflang={altHtmlLang} aria-label={altAriaLabel}>{altShortLabel}</a>
+    <a class="nav-cta" href={contactHref}><i class="nav-cta-target" aria-hidden="true"></i>{ctaLabel}</a>
   </nav>
-  <button class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" aria-hidden="true" inert>
+  <div class="header-mobile-actions">
+    <a class="lang-switch lang-switch-mobile" href={altHref} lang={altHtmlLang} hreflang={altHtmlLang} aria-label={altAriaLabel}>{altShortLabel}</a>
+    <button
+      class="menu-toggle"
+      data-menu-toggle
+      data-label-open={isZh ? "菜单" : "Menu"}
+      data-label-close={isZh ? "关闭" : "Close"}
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >{isZh ? "菜单" : "Menu"}</button>
+  </div>
+  <nav id="mobile-nav" class="mobile-nav" aria-label={isZh ? "手机导航" : "Mobile navigation"} aria-hidden="true" inert>
     <div class="mobile-nav-inner">
       <div class="mobile-nav-links">
         {menuItems.map((item, index) => (
@@ -37,19 +81,24 @@ const menuItems = [...nav, { href: "/contact", label: "Get my lead plan" }];
       <div class="menu-preview" data-menu-preview data-label="Wayne Omni" aria-hidden="true"></div>
       <div class="mobile-nav-bottom">
         <div>
-          <span>Direct</span>
+          <span>{isZh ? "语言" : "Language"}</span>
+          <a href={getAlternatePath(pathname, "en")} lang="en" hreflang="en" aria-current={!isZh ? "page" : undefined}>English</a>
+          <a href={getAlternatePath(pathname, "zh")} lang="zh-Hans" hreflang="zh-Hans" aria-current={isZh ? "page" : undefined}>中文</a>
+        </div>
+        <div>
+          <span>{isZh ? "直接联系" : "Direct"}</span>
           <a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="menu">{site.contactEmail}</a>
         </div>
         <div>
-          <span>Connect</span>
-          <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="menu">WhatsApp</a>
+          <span>{isZh ? "即时沟通" : "Connect"}</span>
+          <a href={whatsappHref} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="menu">WhatsApp</a>
           <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="menu">Calendly</a>
         </div>
       </div>
-      <div class="motion-marquee menu-marquee" aria-label="Leads counted, budget moved, human approved">
+      <div class="motion-marquee menu-marquee" aria-label={isZh ? "每条询盘清清楚楚，预算流向赢家，真人审核把关" : "Leads counted, budget moved, human approved"}>
         <div class="motion-marquee-track">
-          <span>LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎</span>
-          <span aria-hidden="true">LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎</span>
+          <span>{isZh ? "每条询盘清清楚楚 ◎ 预算流向赢家 ◎ 真人审核把关 ◎" : "LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎"}</span>
+          <span aria-hidden="true">{isZh ? "每条询盘清清楚楚 ◎ 预算流向赢家 ◎ 真人审核把关 ◎" : "LEADS COUNTED ◎ BUDGET MOVED ◎ HUMAN APPROVED ◎"}</span>
         </div>
       </div>
     </div>

@@ -1,13 +1,20 @@
 ---
 // "Meet the agents": one card per AI agent — what it does every day and what Wayne approves.
-import data from "../data/agents.json";
+import dataEn from "../data/agents.json";
+import dataZh from "../data/agents.zh.json";
+import type { Locale } from "../data/i18n";
 
-interface Props { headingId?: string; eyebrow?: string; title?: string; copy?: string; showLink?: boolean; }
+interface Props { lang?: Locale; headingId?: string; eyebrow?: string; title?: string; copy?: string; showLink?: boolean; }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const data = isZh ? dataZh : dataEn;
 const {
   headingId = "agent-team-title",
-  eyebrow = "Meet the agents",
-  title = "Seven agents. One human in charge.",
-  copy = "Each agent owns one part of your marketing and works on it every day. Every card shows what it does, and what still needs Wayne’s approval.",
+  eyebrow = isZh ? "认识 AI 代理团队" : "Meet the agents",
+  title = isZh ? "七位 AI 代理，一位真人总负责。" : "Seven agents. One human in charge.",
+  copy = isZh
+    ? "每位代理负责获客链条里的一个环节，每天自动执行。每张卡片都写明了它每天做什么，以及哪些事必须由 Wayne 批准。"
+    : "Each agent owns one part of your marketing and works on it every day. Every card shows what it does, and what still needs Wayne’s approval.",
   showLink = false,
 } = Astro.props;
 ---
@@ -27,10 +34,10 @@ const {
           </header>
           <h3>{agent.name}</h3>
           <dl>
-            <div><dt>Every day</dt><dd>{agent.daily}</dd></div>
-            <div class="agent-approval"><dt>Wayne approves</dt><dd>{agent.approval}</dd></div>
+            <div><dt>{isZh ? "每天执行" : "Every day"}</dt><dd>{agent.daily}</dd></div>
+            <div class="agent-approval"><dt>{isZh ? "Wayne 审核批准" : "Wayne approves"}</dt><dd>{agent.approval}</dd></div>
           </dl>
-          <a href={agent.href}>See how it works <span aria-hidden="true">↗</span></a>
+          <a href={agent.href}>{isZh ? "了解运作方式" : "See how it works"} <span aria-hidden="true">↗</span></a>
         </article>
       </li>
     ))}
@@ -38,18 +45,20 @@ const {
       <article class="agent-card is-human">
         <header>
           <span class="agent-num">◎</span>
-          <span class="agent-status"><i aria-hidden="true"></i>Strategy · Brand · Sign-off</span>
+          <span class="agent-status"><i aria-hidden="true"></i>{isZh ? "策略 · 品牌 · 最终拍板" : "Strategy · Brand · Sign-off"}</span>
         </header>
         <h3>Wayne</h3>
-        <p>The human in the loop. I set the strategy, define the guardrails, review the work and stay accountable for the result. You always talk to a person, never to a bot.</p>
-        <a href="/about/">More about Wayne <span aria-hidden="true">↗</span></a>
+        <p>{isZh
+          ? "整个系统里的真人把关者。我定策略、设红线、审每一次改动，并对结果负责。你对接的永远是真人，不是机器人。"
+          : "The human in the loop. I set the strategy, define the guardrails, review the work and stay accountable for the result. You always talk to a person, never to a bot."}</p>
+        <a href={isZh ? "/zh/about/" : "/about/"}>{isZh ? "了解更多关于 Wayne" : "More about Wayne"} <span aria-hidden="true">↗</span></a>
       </article>
     </li>
   </ul>
   {showLink && (
     <div class="agent-team-foot">
-      <a class="button primary" href="/ai-agents/">See how the agent team works <span aria-hidden="true">↗</span></a>
-      <a class="button ghost" href="/services/">Explore services <span aria-hidden="true">↗</span></a>
+      <a class="button primary" href={isZh ? "/zh/ai-agents/" : "/ai-agents/"}>{isZh ? "了解 AI 代理团队怎么运作" : "See how the agent team works"} <span aria-hidden="true">↗</span></a>
+      <a class="button ghost" href={isZh ? "/zh/services/" : "/services/"}>{isZh ? "浏览所有服务" : "Explore services"} <span aria-hidden="true">↗</span></a>
     </div>
   )}
 </section>

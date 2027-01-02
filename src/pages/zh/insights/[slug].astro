@@ -1,0 +1,71 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import CtaBand from "../../../components/CtaBand.astro";
+import ArticleLeadCta from "../../../components/ArticleLeadCta.astro";
+
+export async function getStaticPaths() {
+  const insights = await getCollection("insightsZh", ({ data }) => !data.draft);
+  return insights.map((insight) => ({ params: { slug: insight.id }, props: { insight } }));
+}
+const { insight } = Astro.props;
+const { Content } = await render(insight);
+const categorySlug = encodeURIComponent(insight.data.category.trim().toLowerCase());
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.toString();
+const siteUrl = Astro.site?.toString();
+const orgId = siteUrl ? `${siteUrl}#organization` : "#organization";
+const aboutUrl = Astro.site ? new URL("/zh/about/", Astro.site).toString() : "/zh/about/";
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": `${canonicalUrl}#article`,
+  headline: insight.data.title,
+  description: insight.data.seoDescription ?? insight.data.excerpt,
+  articleSection: insight.data.category,
+  inLanguage: "zh-Hans",
+  image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
+  datePublished: insight.data.publishDate.toISOString(),
+  dateModified: (insight.data.updatedDate ?? insight.data.publishDate).toISOString(),
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
+  isPartOf: { "@id": siteUrl ? `${siteUrl}#website-zh` : "#website-zh" },
+  author: {
+    "@type": "Person",
+    "@id": `${aboutUrl}#wayne`,
+    name: insight.data.authorName,
+    url: aboutUrl,
+    jobTitle: insight.data.authorRole,
+    image: Astro.site ? new URL("/images/wayne-portrait.webp", Astro.site).toString() : "/images/wayne-portrait.webp",
+    worksFor: { "@id": orgId },
+  },
+  publisher: { "@id": orgId },
+};
+---
+<BaseLayout lang="zh" title={insight.data.seoTitle ?? insight.data.title} description={insight.data.seoDescription ?? insight.data.excerpt}>
+  <article class="legal article-content">
+    <a
+      class="eyebrow article-category-link"
+      href={`/zh/insights/?category=${categorySlug}`}
+      aria-label={`查看所有「${insight.data.category}」文章`}
+    >
+      {insight.data.category}<b aria-hidden="true">↗</b>
+    </a>
+    <h1>{insight.data.title}</h1>
+    <div class="article-meta" aria-label="文章信息">
+      <p><strong>{insight.data.authorName}</strong><span>{insight.data.authorRole}</span></p>
+      <p>
+        <span>发布于 <time datetime={insight.data.publishDate.toISOString()}>{insight.data.publishDate.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}</time></span>
+        {insight.data.updatedDate && <span>更新于 <time datetime={insight.data.updatedDate.toISOString()}>{insight.data.updatedDate.toLocaleDateString("zh-CN", { year: "numeric", month: "long", day: "numeric" })}</time></span>}
+      </p>
+    </div>
+    <Content />
+    <ArticleLeadCta lang="zh" />
+  </article>
+  <CtaBand lang="zh" />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(articleSchema)} />
+</BaseLayout>
+
+<style>
+  .article-category-link { transition: color .18s ease; }
+  .article-category-link b { color: var(--cobalt); font-size: .8rem; }
+  .article-category-link:hover { background: var(--lime); }
+</style>

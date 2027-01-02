@@ -1,14 +1,19 @@
 ---
 // Human-in-the-loop guardrails: what stays under human control.
-import data from "../data/agents.json";
-interface Props { headingId?: string }
-const { headingId = "guardrails-title" } = Astro.props;
+import dataEn from "../data/agents.json";
+import dataZh from "../data/agents.zh.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { headingId?: string; lang?: Locale }
+const { headingId = "guardrails-title", lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const data = isZh ? dataZh : dataEn;
 ---
 <section class="guardrails section dark-section" aria-labelledby={headingId}>
   <div class="guardrails-head">
-    <span class="eyebrow light">Human in the loop</span>
-    <h2 id={headingId}>AI does the work. A human stays responsible.</h2>
-    <p>The fair question about AI marketing is “who checks it?”. Here is the answer, in writing.</p>
+    <span class="eyebrow light">{isZh ? "真人把关机制" : "Human in the loop"}</span>
+    <h2 id={headingId}>{isZh ? "AI 负责跑腿，真人承担责任。" : "AI does the work. A human stays responsible."}</h2>
+    <p>{isZh ? "谈到 AI 营销，老板最该问的一句话是「谁来检查？」。以下白纸黑字告诉你答案。" : "The fair question about AI marketing is “who checks it?”. Here is the answer, in writing."}</p>
   </div>
   <ul class="guardrail-grid">
     {data.guardrails.map((item, index) => (

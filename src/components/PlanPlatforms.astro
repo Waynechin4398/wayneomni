@@ -1,12 +1,17 @@
 ---
-// Where the ad budget can go, shown in the coloured part of every plan card on /pricing/.
+// Where the ad budget can go, shown in the coloured part of every plan card on /pricing/ and /zh/pricing/.
 // The names come from src/data/pricing.json, which the "Platforms & setup" section also uses.
 import pricing from "../data/pricing.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 ---
 <div class="fees-card-spread">
-  <p>Spend your ad budget across</p>
-  <ul aria-label="Ad platforms">
+  <p>{isZh ? "广告费可自由分配到" : "Spend your ad budget across"}</p>
+  <ul aria-label={isZh ? "广告平台" : "Ad platforms"}>
     {pricing.platforms.map((platform) => <li>{platform}</li>)}
   </ul>
-  <p>You pay one service fee on the total.</p>
+  <p>{isZh ? "只按总广告费收一份服务费。" : "You pay one service fee on the total."}</p>
 </div>

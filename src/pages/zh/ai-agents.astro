@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pages from "../../data/pages.zh.json";
+import PageHero from "../../components/PageHero.astro";
+import SectionIntro from "../../components/SectionIntro.astro";
+import AgentTeam from "../../components/AgentTeam.astro";
+import AgentLoop from "../../components/AgentLoop.astro";
+import CompareTable from "../../components/CompareTable.astro";
+import Guardrails from "../../components/Guardrails.astro";
+import GrowthConsole from "../../components/GrowthConsole.astro";
+import FaqBlock from "../../components/FaqBlock.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import LeadLedger from "../../components/LeadLedger.astro";
+
+const faqs = [
+  { question: "AI 代理具体怎么帮我提升获客效果？", answer: "靠每天把账算清。AI 代理每天读取每个广告系列的花费、询盘数和询盘质量，算出每条真实询问的成本，建议把预算从不出询盘的广告挪到出询盘的广告。每一笔调整在执行前，都会由 Wayne 亲自审核批准。" },
+  { question: "AI 会在没有真人检查的情况下自己跑广告或花我的钱吗？", answer: "不会。AI 代理只负责监测、起草和提建议。预算变动、新广告、新页面和跟进讯息上线前，都必须经过 Wayne 审核，广告花费严格按照批准的计划执行。" },
+  { question: "AI 代理会覆盖哪些渠道？", answer: "Google 搜索、Meta（Facebook 和 Instagram）、TikTok、LinkedIn、SEO 与 AI 搜索可见度、转化落地页，以及电邮或 WhatsApp 跟进。具体渠道组合按你的市场定制，并由每天测得的询盘成本和搜索数据来引导调整。" },
+  { question: "怎么防止便宜但没用的垃圾询盘拿走预算？", answer: "你的团队每周在共用表格里标出每条询盘的质量。数据核算代理会把这些回馈算进去，所以衡量广告好坏的标准是「有效询盘成本」，而不是单纯填表数量。" },
+  { question: "我每周会看到什么汇报？", answer: "一份简洁明了的询盘周报：本周拿到多少询盘、哪些广告系列带来的、上周调了什么和为什么调，以及 AI 代理建议下周怎么动。" },
+  { question: "这跟我自己用 ChatGPT 有什么区别？", answer: "聊天工具一次只能回答一个问题。这套 AI 代理直接对接你的广告和询盘数据，每天跑同一套检查流程，而且由一位对你每月询盘目标负责的真人策略师监督拍板。" },
+  { question: "广告和页面支持哪些语言？", answer: "英文、中文和马来文。每个语言市场按受众习惯独立策划，而不是逐字生硬翻译。" },
+  { question: "我的询盘和客户资料怎么处理？", answer: "全部归你所有，并按照马来西亚《个人资料保护法令》（PDPA）处理。开工前我会清楚告知会用到哪些工具来处理资料。" },
+  { question: "我们怎么开始合作？", answer: "做完 30 秒获客方案快测，或者直接预约 30 分钟线上通话。告诉我你的目标、市场和客户是谁，我先看你现有的基础，再发一份书面范围、优先顺序和方案给你。" },
+];
+---
+<BaseLayout lang="zh" title={pages.aiAgents.title} description={pages.aiAgents.description}>
+  <PageHero dark eyebrow="运作方式 · AI 每天核算的精准获客" title="每条询盘都有数，每一分预算花在刀口上。" intro="我自建的 AI 代理每天追踪每个广告系列的单条询盘成本。预算流向真正带来客户询问的广告，从不出效果的地方撤回。每一次调整都由我亲自批准。这就是整套运作模式。" />
+
+  <section class="loop-section section" id="the-loop">
+    <SectionIntro number="01" eyebrow="每日循环" title="一天的工作怎么跑。" copy="核算询盘、对比成本、提出预算调整、真人审核把关、调拨预算、明天重来。大多数代理一个月才做一次，我的 AI 代理每天都在做。" />
+    <AgentLoop lang="zh" />
+  </section>
+
+  <section class="pricing-measure section dark-section" aria-labelledby="ledger-title">
+    <div class="pricing-measure-grid">
+      <div class="measure-copy">
+        <span class="eyebrow light">数字长什么样</span>
+        <h2 id="ledger-title">一张表，决定钱往哪里放。</h2>
+        <p>你每周看到的，就是 AI 代理每天干活用的同一张表：每个广告系列的预算占比、询盘数、成本相对均值的高低，以及下一步动作。衡量标准永远是真实询盘，不是点击数。</p>
+        <a class="button primary" href="/zh/contact/">申请定制方案 <span aria-hidden="true">↗</span></a>
+      </div>
+      <LeadLedger lang="zh" dark />
+    </div>
+  </section>
+
+  <AgentTeam lang="zh" title="七位 AI 代理，盯紧同一个询盘目标。" copy="每位代理负责获客链条里的一个环节。每张卡片都写明了它每天做什么，以及哪些事必须由 Wayne 批准。" />
+
+  <section class="console-feature section dark-section">
+    <SectionIntro number="02" eyebrow="循环里的一天" title="AI 代理每天早上交给我的工作清单。" copy="点选不同代理，看看它们在普通工作日会完成哪些任务。每一项都以草稿或建议的形式交到我手上，等我审核后才会执行。" light />
+    <div class="console-feature-grid">
+      <div class="console-manifesto">
+        <span>WAYNE OMNI / AI 代理团队</span>
+        <p>AI 代理手脚快、不知疲倦，但它们无法承担责任。所以询盘目标和最终拍板，永远握在真人手里。</p>
+        <a href="/zh/contact/">定制我的获客方案 ↗</a>
+      </div>
+      <div>
+        <GrowthConsole lang="zh" />
+        <p class="console-demo-note">以上为 AI 代理日常任务示意例子，并非真实客户数据。</p>
+      </div>
+    </div>
+  </section>
+
+  <CompareTable lang="zh" />
+
+  <section class="dogfood section" aria-labelledby="dogfood-title">
+    <SectionIntro number="03" eyebrow="我们自己先用" title="先跑在自己身上，才交到你手上。" copy="这套 AI 代理系统已经在跑 Wayne Omni 自己的日常获客工作。以下都是今天就在运转的实际功能。" />
+    <div class="dogfood-grid">
+      <article data-reveal="fade-up">
+        <strong>每天</strong>
+        <h3>持续研究并发布实用文章</h3>
+        <p>网站持续上线关于单条询盘成本、付费广告与 SEO 的实用指南，由代理协助调研起草并经质量把关后发布。</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay="60">
+        <strong>全天候</strong>
+        <h3>网站询盘 AI 自动初筛</h3>
+        <p>每一条通过 Wayne Omni 联系表单发来的询问，都会由 AI 代理自动整理摘要、判断优先级并拟好回复草稿，最后由真人亲自回复。</p>
+      </article>
+      <article data-reveal="fade-up" data-reveal-delay="120">
+        <strong>3 种</strong>
+        <h3>广告与内容语言</h3>
+        <p>广告文案与落地页支持英文、中文和马来文，同一套循环覆盖三种语言受众。</p>
+      </article>
+    </div>
+  </section>
+
+  <Guardrails lang="zh" />
+
+  <FaqBlock lang="zh" faqs={faqs} eyebrow="AI 精准获客详解" title="开始前值得先问清楚的问题。" />
+
+  <CtaBand lang="zh" growthCheck eyebrow="30 秒获客方案快测" title="准备好拿一份定制方案了吗？" copy="回答三个简短问题，马上看到最适合你生意的起步方向。" />
+</BaseLayout>

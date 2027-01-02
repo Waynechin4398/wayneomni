@@ -1,31 +1,47 @@
 ---
 // Illustrative "lead ledger": how the agents compare lead cost across campaigns and move budget.
 // Example numbers only. Never present these as client results.
-// No ringgit amounts on purpose: the site never shows a price or cost per lead.
-interface Props { dark?: boolean }
-const { dark = false } = Astro.props;
-const rows = [
-  { campaign: "Google Search · service keywords", spend: 620, leads: 31, action: "Add 20% budget", tone: "up" },
-  { campaign: "Meta lead form · offer A", spend: 410, leads: 14, action: "Keep testing", tone: "hold" },
-  { campaign: "Meta retargeting · site visitors", spend: 150, leads: 9, action: "Add 15% budget", tone: "up" },
-  { campaign: "TikTok video · hook B", spend: 270, leads: 4, action: "Pause, budget moved", tone: "down" },
-];
+import type { Locale } from "../data/i18n";
+
+interface Props { dark?: boolean; lang?: Locale }
+const { dark = false, lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const rows = isZh
+  ? [
+      { campaign: "Google 搜索 · 服务关键词", spend: 620, leads: 31, action: "加码 20% 预算", tone: "up" },
+      { campaign: "Meta 表单广告 · 方案 A", spend: 410, leads: 14, action: "继续测试", tone: "hold" },
+      { campaign: "Meta 再营销 · 网站访客", spend: 150, leads: 9, action: "加码 15% 预算", tone: "up" },
+      { campaign: "TikTok 视频 · 开头 B", spend: 270, leads: 4, action: "暂停，预算挪出", tone: "down" },
+    ]
+  : [
+      { campaign: "Google Search · service keywords", spend: 620, leads: 31, action: "Add 20% budget", tone: "up" },
+      { campaign: "Meta lead form · offer A", spend: 410, leads: 14, action: "Keep testing", tone: "hold" },
+      { campaign: "Meta retargeting · site visitors", spend: 150, leads: 9, action: "Add 15% budget", tone: "up" },
+      { campaign: "TikTok video · hook B", spend: 270, leads: 4, action: "Pause, budget moved", tone: "down" },
+    ];
 const total = rows.reduce((acc, row) => ({ spend: acc.spend + row.spend, leads: acc.leads + row.leads }), { spend: 0, leads: 0 });
 const average = total.spend / total.leads;
 const share = (spend: number) => `${Math.round((spend / total.spend) * 100)}%`;
 const versusAverage = (row: { spend: number; leads: number }) => {
   const diff = Math.round(((row.spend / row.leads) / average - 1) * 100);
-  return diff === 0 ? "Average" : `${diff > 0 ? "+" : "−"}${Math.abs(diff)}%`;
+  if (diff === 0) return isZh ? "平均" : "Average";
+  return `${diff > 0 ? "+" : "−"}${Math.abs(diff)}%`;
 };
 ---
 <figure class:list={["lead-ledger", { dark }]}>
   <figcaption>
-    <span>Lead ledger · week 3</span>
-    <b><i aria-hidden="true"></i>Agents updated today</b>
+    <span>{isZh ? "询盘账本 · 第 3 周" : "Lead ledger · week 3"}</span>
+    <b><i aria-hidden="true"></i>{isZh ? "AI 代理今日已更新" : "Agents updated today"}</b>
   </figcaption>
   <table>
     <thead>
-      <tr><th scope="col">Campaign</th><th scope="col">Budget share</th><th scope="col">Leads</th><th scope="col">Lead cost vs average</th><th scope="col">Next move</th></tr>
+      <tr>
+        <th scope="col">{isZh ? "广告系列" : "Campaign"}</th>
+        <th scope="col">{isZh ? "预算占比" : "Budget share"}</th>
+        <th scope="col">{isZh ? "询盘数" : "Leads"}</th>
+        <th scope="col">{isZh ? "成本对比均值" : "Lead cost vs average"}</th>
+        <th scope="col">{isZh ? "下一步动作" : "Next move"}</th>
+      </tr>
     </thead>
     <tbody>
       {rows.map((row) => (
@@ -39,8 +55,14 @@ const versusAverage = (row: { spend: number; leads: number }) => {
       ))}
     </tbody>
     <tfoot>
-      <tr><th scope="row">This week</th><td>100%</td><td>{total.leads}</td><td>Average</td><td><span>Wayne approved</span></td></tr>
+      <tr>
+        <th scope="row">{isZh ? "本周合计" : "This week"}</th>
+        <td>100%</td>
+        <td>{total.leads}</td>
+        <td>{isZh ? "均值" : "Average"}</td>
+        <td><span>{isZh ? "Wayne 已批准" : "Wayne approved"}</span></td>
+      </tr>
     </tfoot>
   </table>
-  <p class="lead-ledger-note">Illustrative example of the weekly view. Not client data.</p>
+  <p class="lead-ledger-note">{isZh ? "以上为每周视图示意例子，并非真实客户数据。" : "Illustrative example of the weekly view. Not client data."}</p>
 </figure>

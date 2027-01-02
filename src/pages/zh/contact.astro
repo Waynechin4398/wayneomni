@@ -1,0 +1,309 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import pages from "../../data/pages.zh.json";
+import PageHero from "../../components/PageHero.astro";
+import site from "../../data/site.json";
+import siteZh from "../../data/site.zh.json";
+
+const serviceOptions = [
+  { slug: "seo-management", value: "SEO Management", label: "SEO 管理" },
+  { slug: "google-ads", value: "Google Ads", label: "Google Ads 广告" },
+  { slug: "meta-ads", value: "Meta Ads", label: "Meta Ads（Facebook / Instagram）" },
+  { slug: "tiktok-ads", value: "TikTok Ads", label: "TikTok Ads 广告" },
+  { slug: "chatgpt-ads", value: "ChatGPT Ads", label: "ChatGPT Ads 广告" },
+  { slug: "paid-media", value: "Paid Media (Multi-channel)", label: "多平台付费广告" },
+  { slug: "landing-pages", value: "Landing Pages", label: "转化落地页" },
+  { slug: "website-development", value: "Website Development", label: "企业网站建设" },
+  { slug: "ai-visibility", value: "AI Visibility (AEO & GEO)", label: "AI 搜索可见度（AEO 与 GEO）" },
+  { slug: "unsure", value: "Not sure yet — advise me", label: "还不确定，请帮我建议" },
+];
+---
+<BaseLayout lang="zh" title={pages.contact.title} description={pages.contact.description}>
+  <PageHero dark eyebrow="申请定制方案" title="告诉我你想把哪块业务做起来。" intro="分享你的目标、市场，以及你在付费广告、SEO 管理或网站方面需要的协助。我会先看你现有的基础，再亲自回复一份量身建议和书面范围。你也可以直接约 30 分钟线上通话，或者 WhatsApp 找我。" />
+  <section class="brief-section" id="audit" aria-labelledby="brief-title">
+    <div class="brief-intro">
+      <span class="eyebrow">定制获客需求</span>
+      <h2 id="brief-title">你的目标、你的客户、你的区域。</h2>
+      <p>留几项基本信息，就足够我先帮你看看市场和现有网站。表单会直接寄到我手上，我会在一个工作日内亲自回复，附上建议的下一步和定制范围。</p>
+      <p>送出后，你的电邮信箱也会收到一份备份，方便你留底。</p>
+    </div>
+    <div class="brief-shell">
+      <form class="project-brief" data-project-brief data-async action={site.leadEndpoint} method="post" data-contact-email={site.contactEmail} data-booking-url={site.bookingUrl}>
+        <div class="form-field">
+          <label for="brief-name">你的名字 <span aria-hidden="true">*</span></label>
+          <input id="brief-name" name="name" type="text" autocomplete="name" maxlength="120" required />
+        </div>
+        <div class="form-field">
+          <label for="brief-email">电邮地址 <span aria-hidden="true">*</span></label>
+          <input id="brief-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required />
+        </div>
+        <div class="form-field">
+          <label for="brief-company">公司名称</label>
+          <input id="brief-company" name="company" type="text" autocomplete="organization" maxlength="160" />
+        </div>
+        <div class="form-field">
+          <label for="brief-site">公司网站</label>
+          <input id="brief-site" name="website" type="text" autocomplete="url" inputmode="url" placeholder="example.com" maxlength="300" />
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="brief-service">感兴趣的服务</label>
+          <select id="brief-service" name="service" data-service-select>
+            <option value="">请选择一项</option>
+            {serviceOptions.map((option) => (
+              <option value={option.value} data-slug={option.slug}>{option.label}</option>
+            ))}
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="brief-audience">你的客户是谁？</label>
+          <select id="brief-audience" name="audience">
+            <option value="">请选择一项</option>
+            <option value="B2C">个人消费者（B2C）</option>
+            <option value="B2B">企业客户（B2B）</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="brief-leads">每个月大约需要多少条询盘</label>
+          <select id="brief-leads" name="leads_needed">
+            <option value="">请选择一项</option>
+            <option value="Up to 20">20 条以内</option>
+            <option value="About 20 to 60">约 20 至 60 条</option>
+            <option value="About 60 to 120">约 60 至 120 条</option>
+            <option value="More than 120">超过 120 条</option>
+            <option value="Not sure yet">还不确定</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="brief-industry">所在行业</label>
+          <input id="brief-industry" name="industry" type="text" maxlength="80" placeholder="例如：牙科诊所、装修工程、B2B 软件" />
+        </div>
+        <div class="form-field">
+          <label for="brief-area">服务区域</label>
+          <input id="brief-area" name="area" type="text" maxlength="80" placeholder="例如：吉隆坡、雪隆区或全马" />
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="brief-spend">目前每月广告花费</label>
+          <select id="brief-spend" name="ad_spend">
+            <option value="">请选择一项（选填）</option>
+            <option value="Not running ads yet">目前还没投广告</option>
+            <option value="Under RM1,000">RM1,000 以下</option>
+            <option value="RM1,000 to RM3,000">RM1,000 至 RM3,000</option>
+            <option value="RM3,000 to RM10,000">RM3,000 至 RM10,000</option>
+            <option value="More than RM10,000">RM10,000 以上</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="brief-heard">你是怎么找到 Wayne Omni 的？</label>
+          <select id="brief-heard" name="heard">
+            <option value="">请选择一项（选填）</option>
+            <option value="Google search">Google 搜索</option>
+            <option value="Google ad">Google 广告</option>
+            <option value="ChatGPT or another AI assistant">ChatGPT 或其他 AI 助手</option>
+            <option value="Facebook or Instagram">Facebook 或 Instagram</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="BNI or a referral">BNI 或朋友推荐</option>
+            <option value="Other">其他</option>
+          </select>
+        </div>
+        <div class="form-field form-field-wide">
+          <label for="brief-details">还有什么想让我先了解的？ <span aria-hidden="true">*</span></label>
+          <p id="brief-details-hint">例如你卖什么、大概客单价、之前试过什么方式，以及打算什么时候开始。</p>
+          <textarea id="brief-details" name="brief" rows="8" minlength="15" maxlength="1600" aria-describedby="brief-details-hint" required></textarea>
+        </div>
+        <div class="form-hp" aria-hidden="true">
+          <label for="brief-fax">请留空</label>
+          <input id="brief-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <label class="form-consent form-field-wide">
+          <input type="checkbox" name="consent" required />
+          <span>我同意 Wayne Omni 按照<a href="/zh/privacy/">隐私政策</a>和 <a href="/pdpa/zh/">PDPA 通知</a>的说明，使用以上资料来回复我的询问。<span aria-hidden="true">*</span></span>
+        </label>
+        {site.turnstileSiteKey && <div class="form-turnstile form-field-wide" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
+        <div class="form-actions form-field-wide">
+          <button class="button primary" type="submit">送出定制方案申请 <span aria-hidden="true">↗</span></button>
+          <p class="form-note">带 * 为必填栏位。你的资料只会用来回复你。</p>
+          <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="brief-success" data-brief-success hidden tabindex="-1" aria-labelledby="brief-success-title">
+        <span class="brief-success-mark" aria-hidden="true">✓</span>
+        <span class="eyebrow">已收到申请</span>
+        <h3 id="brief-success-title">谢谢你<span data-success-name></span>，我已经收到你的需求。</h3>
+        <p data-success-copy>我会先看你的市场和现有基础，在一个工作日内亲自回复你，附上建议的下一步和定制范围。</p>
+        <div class="button-row">
+          <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="brief_success">现在就约 30 分钟通话 <span aria-hidden="true">↗</span></a>
+          <a class="button ghost" href={siteZh.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="brief_success">WhatsApp 找我 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="contact-layout">
+    <div class="contact-copy">
+      <span class="eyebrow">直接联系</span>
+      <h2>选你最方便的方式开始。</h2>
+      <p>想深入聊业务和方案，可以直接约 30 分钟线上通话；如果只是想先问一两句，发 WhatsApp 给我最快。</p>
+      <div class="button-row">
+        <a class="button primary" href={siteZh.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="在 WhatsApp 联系 Wayne（新窗口打开）" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location="contact_page">
+          WhatsApp 联系我 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <div class="prelaunch-note"><strong>直接发邮件给 Wayne</strong><br /><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="contact_page">{site.contactEmail}</a></div>
+    </div>
+    <aside class="schedule-card" id="schedule" aria-labelledby="schedule-title">
+      <div class="schedule-card-top">
+        <span class="eyebrow">Calendly</span>
+        <span>30 分钟</span>
+      </div>
+      <h2 id="schedule-title">预约一场 30 分钟线上通话。</h2>
+      <p>挑一个你方便的时间，我们直接聊你的目标、市场和最适合你生意的渠道组合。</p>
+      <div class="schedule-details">
+        <div><span>形式</span><strong>线上视频或语音通话</strong></div>
+        <div><span>时长</span><strong>30 分钟</strong></div>
+        <div><span>适合讨论</span><strong>增长目标 · 渠道搭配 · 定制范围</strong></div>
+      </div>
+      <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="contact_page">
+        查看可预约时段 <span aria-hidden="true">↗</span>
+      </a>
+      <p class="schedule-note">点击后会直接在本页弹出 Calendly 预约窗口。</p>
+    </aside>
+  </section>
+</BaseLayout>
+
+<script>
+  import { trackSavedLead } from "../../scripts/track-saved-lead";
+
+  type TurnstileApi = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
+  type BriefWindow = Window & { turnstile?: TurnstileApi; gtag?: (...args: unknown[]) => void; __onTurnstileLoad?: () => void };
+  const w = window as BriefWindow;
+  let turnstileId: string | undefined;
+
+  const renderTurnstile = () => {
+    const slot = document.querySelector<HTMLElement>("[data-turnstile]");
+    if (!slot || !w.turnstile || slot.dataset.rendered === "true") return;
+    slot.dataset.rendered = "true";
+    turnstileId = w.turnstile.render(slot, { sitekey: slot.dataset.sitekey, theme: "light", appearance: "interaction-only", action: "project_brief" });
+  };
+
+  const loadTurnstile = () => {
+    if (!document.querySelector("[data-turnstile]")) return;
+    if (w.turnstile) return renderTurnstile();
+    if (document.querySelector("script[data-turnstile-api]")) return;
+    w.__onTurnstileLoad = renderTurnstile;
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onTurnstileLoad";
+    script.async = true;
+    script.defer = true;
+    script.dataset.turnstileApi = "true";
+    document.head.append(script);
+  };
+
+  const localizeError = (raw?: string) => {
+    if (!raw) return "送出时遇到一点问题，请稍后再试。";
+    if (/valid email/i.test(raw)) return "请填写正确的电邮地址。";
+    if (/enter your name/i.test(raw)) return "请填写你的名字。";
+    if (/little more/i.test(raw)) return "请多写一两句说明你的需求（至少 15 个字）。";
+    if (/consent/i.test(raw)) return "请先勾选同意条款。";
+    return raw;
+  };
+
+  const mailtoFallback = (form: HTMLFormElement, data: Record<string, string>) => {
+    const to = form.dataset.contactEmail ?? "";
+    const subject = data.company ? `定制方案申请：${data.name} — ${data.company}` : `定制方案申请：${data.name}`;
+    const plan = [data.service && `感兴趣的服务：${data.service}`, data.audience && `客户类型：${data.audience}`, data.leads_needed && `每月询盘需求：${data.leads_needed}`, data.industry && `行业：${data.industry}`, data.area && `服务区域：${data.area}`, data.ad_spend && `目前广告花费：${data.ad_spend}`].filter(Boolean) as string[];
+    const body = [`姓名：${data.name}`, `电邮：${data.email}`, `公司：${data.company || "未填写"}`, `网站：${data.website || "未填写"}`, ...plan, "", "详细需求：", data.brief].join("\n");
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const initializeProjectBriefZh = () => {
+    const form = document.querySelector<HTMLFormElement>("[data-project-brief]");
+    if (!form || form.dataset.briefReady === "true") return;
+    form.dataset.briefReady = "true";
+    turnstileId = undefined;
+    loadTurnstile();
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = (params.get("service") ?? "").trim().toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
+    const serviceSelect = form.querySelector<HTMLSelectElement>("[data-service-select]");
+    if (serviceSelect && requestedService) {
+      const match = Array.from(serviceSelect.options).find(
+        (opt) => opt.dataset.slug === requestedService || opt.value.toLowerCase() === requestedService,
+      );
+      if (match) serviceSelect.value = match.value;
+    }
+    const requestedAudience = (params.get("audience") ?? "").trim().toUpperCase();
+    const audienceSelect = form.querySelector<HTMLSelectElement>("#brief-audience");
+    if (audienceSelect && !audienceSelect.value && (requestedAudience === "B2B" || requestedAudience === "B2C")) {
+      audienceSelect.value = requestedAudience;
+    }
+
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const success = document.querySelector<HTMLElement>("[data-brief-success]");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (form.dataset.sending === "true") return;
+      const formData = new FormData(form);
+      const data: Record<string, string> = {};
+      formData.forEach((value, key) => { data[key] = String(value).trim(); });
+      data.page = window.location.pathname;
+      const firstTouch = (window as unknown as { woFirstTouch?: () => string }).woFirstTouch;
+      if (firstTouch) data.first_touch = firstTouch();
+      if (w.turnstile && turnstileId !== undefined) data["cf-turnstile-response"] = w.turnstile.getResponse(turnstileId) ?? "";
+
+      form.dataset.sending = "true";
+      button?.classList.add("is-loading");
+      button?.setAttribute("aria-busy", "true");
+      if (status) status.textContent = "正在送出你的需求…";
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json().catch(() => ({ ok: false, error: "" })) as { ok?: boolean; id?: string; error?: string; copy?: boolean; fields?: Record<string, string> };
+        if (!response.ok || !result.ok) {
+          const fieldName = result.fields ? Object.keys(result.fields)[0] : "";
+          const field = fieldName ? form.querySelector<HTMLElement>(`[name="${fieldName}"]`) : null;
+          field?.focus();
+          throw Object.assign(new Error(localizeError(result.error)), { retryable: response.status >= 500 || response.status === 0 });
+        }
+
+        w.gtag?.("event", "generate_lead", { form_name: "project_brief_zh", method: "website_form", page_location: window.location.href });
+        trackSavedLead(result.id);
+        const firstName = (data.name || "").split(/\s+/)[0];
+        if (success) {
+          const nameSlot = success.querySelector<HTMLElement>("[data-success-name]");
+          if (nameSlot) nameSlot.textContent = firstName ? `，${firstName}` : "";
+          const copy = success.querySelector<HTMLElement>("[data-success-copy]");
+          if (copy && result.copy) copy.textContent = `一份备份正在发往 ${data.email}。我会先看你的市场和现有基础，在一个工作日内亲自回复你，附上建议的下一步和定制范围。`;
+          form.hidden = true;
+          success.hidden = false;
+          success.focus({ preventScroll: true });
+          success.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+        }
+      } catch (error) {
+        const message = error instanceof TypeError || !(error instanceof Error) ? "暂时连不上服务器。" : error.message;
+        const retryable = !(error instanceof Error) || (error as Error & { retryable?: boolean }).retryable !== false;
+        if (status) {
+          status.textContent = "";
+          status.append(`${message} `);
+          if (retryable) {
+            const link = document.createElement("a");
+            link.href = mailtoFallback(form, data);
+            link.textContent = "改用电邮直接发送";
+            status.append(link, "。");
+          }
+        }
+        if (w.turnstile && turnstileId !== undefined) w.turnstile.reset(turnstileId);
+      } finally {
+        form.dataset.sending = "false";
+        button?.classList.remove("is-loading");
+        button?.removeAttribute("aria-busy");
+      }
+    });
+  };
+
+  document.addEventListener("astro:page-load", initializeProjectBriefZh);
+  if (document.readyState !== "loading") initializeProjectBriefZh();
+</script>

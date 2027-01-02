@@ -1,26 +1,45 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import InteractiveExplorer from "./InteractiveExplorer.astro";
-interface Props { services: CollectionEntry<"services">[] }
-const { services } = Astro.props;
-const goals: Record<string, string> = {
-  "website-development": "Make my website work harder",
-  "landing-pages": "Turn more clicks into enquiries",
-  "paid-media": "Run ads on more than one platform",
-  "google-ads": "Get enquiries from Google search",
-  "meta-ads": "Get leads from Facebook and Instagram",
-  "tiktok-ads": "Reach buyers on TikTok",
-  "chatgpt-ads": "Reach people while they ask ChatGPT",
-  "seo-management": "Get organic leads from Google and AI search",
-};
+import { SERVICE_GROUP_ZH, type Locale } from "../data/i18n";
+
+interface Props {
+  services: CollectionEntry<"services">[] | CollectionEntry<"servicesZh">[];
+  lang?: Locale;
+}
+const { services, lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const goals: Record<string, string> = isZh
+  ? {
+      "website-development": "让企业网站真正带来询问",
+      "landing-pages": "把更多广告点击转成客户询问",
+      "paid-media": "在多个平台同步投放广告",
+      "google-ads": "从 Google 搜索拿到精准询盘",
+      "meta-ads": "从 Facebook 和 Instagram 拿询盘",
+      "tiktok-ads": "在 TikTok 触达潜在买家",
+      "chatgpt-ads": "在客户问 ChatGPT 时触达他们",
+      "seo-management": "从 Google 和 AI 搜索获取自然询盘",
+    }
+  : {
+      "website-development": "Make my website work harder",
+      "landing-pages": "Turn more clicks into enquiries",
+      "paid-media": "Run ads on more than one platform",
+      "google-ads": "Get enquiries from Google search",
+      "meta-ads": "Get leads from Facebook and Instagram",
+      "tiktok-ads": "Reach buyers on TikTok",
+      "chatgpt-ads": "Reach people while they ask ChatGPT",
+      "seo-management": "Get organic leads from Google and AI search",
+    };
 const options = services.map(({ id, data }) => ({
   label: goals[id] ?? data.title,
   title: data.title,
-  eyebrow: `${data.group} / A useful starting point`,
+  eyebrow: isZh
+    ? `${SERVICE_GROUP_ZH[data.group] ?? data.group} / 推荐起点`
+    : `${data.group} / A useful starting point`,
   description: data.painPoints[0],
   bullets: data.outcomes,
-  href: `/services/${id}/`,
-  linkLabel: "See the approach & scope",
+  href: isZh ? `/zh/services/${id}/` : `/services/${id}/`,
+  linkLabel: isZh ? "查看做法与交付范围" : "See the approach & scope",
 }));
 ---
-<InteractiveExplorer id="service-finder" label="What would you like to improve?" items={options} variant="finder" dark />
+<InteractiveExplorer lang={lang} id="service-finder" label={isZh ? "你最想先改善哪一块？" : "What would you like to improve?"} items={options} variant="finder" dark />

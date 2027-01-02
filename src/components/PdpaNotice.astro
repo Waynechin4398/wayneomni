@@ -12,8 +12,9 @@ const languages = [
   { lang: "zh-Hans", label: "中文", href: "/pdpa/zh/" },
 ];
 const languageLabel = { en: "Language", ms: "Bahasa", "zh-Hans": "语言" }[lang];
+const siteLocale = lang === "zh-Hans" ? "zh" : "en";
 ---
-<BaseLayout title={title} description={description} noindex>
+<BaseLayout title={title} description={description} lang={siteLocale} htmlLang={lang} noindex>
   <article class="legal pdpa" lang={lang}>
     <span class="eyebrow">Malaysia · PDPA</span>
     <h1>{title}</h1>

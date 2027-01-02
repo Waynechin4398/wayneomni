@@ -1,12 +1,20 @@
 ---
 // Channel-based agency vs Wayne Omni lead generation. Qualitative on purpose: no unsupported numbers.
-import data from "../data/agents.json";
-interface Props { headingId?: string; eyebrow?: string; title?: string; copy?: string }
+import dataEn from "../data/agents.json";
+import dataZh from "../data/agents.zh.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale; headingId?: string; eyebrow?: string; title?: string; copy?: string }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const data = isZh ? dataZh : dataEn;
 const {
   headingId = "compare-title",
-  eyebrow = "Why Wayne Omni",
-  title = "Stop paying for busywork. Build for real enquiries.",
-  copy = "Most agencies sell isolated hours and report clicks. You care about qualified enquiries. That is what we scope around, and what the agents measure every day.",
+  eyebrow = isZh ? "为什么选择 Wayne Omni" : "Why Wayne Omni",
+  title = isZh ? "别再为表面功夫买单，把钱花在真实询盘上。" : "Stop paying for busywork. Build for real enquiries.",
+  copy = isZh
+    ? "大多数传统代理按工时收费、拿点击量交差。你在乎的是有效的客户询问——这正是我们制定方案和每天巡检的唯一标准。"
+    : "Most agencies sell isolated hours and report clicks. You care about qualified enquiries. That is what we scope around, and what the agents measure every day.",
 } = Astro.props;
 ---
 <section class="compare-section section" aria-labelledby={headingId}>
@@ -15,11 +23,11 @@ const {
     <h2 id={headingId}>{title}</h2>
     <p>{copy}</p>
   </div>
-  <div class="compare-table" role="table" aria-label="Channel-based agency compared with Wayne Omni lead generation">
+  <div class="compare-table" role="table" aria-label={isZh ? "传统营销代理与 Wayne Omni 精准获客对比" : "Channel-based agency compared with Wayne Omni lead generation"}>
     <div class="compare-row compare-row-head" role="row">
-      <span role="columnheader" class="sr-only">Area</span>
-      <span role="columnheader">Channel-based agency</span>
-      <span role="columnheader">Wayne Omni lead generation</span>
+      <span role="columnheader" class="sr-only">{isZh ? "对比项" : "Area"}</span>
+      <span role="columnheader">{isZh ? "传统营销代理" : "Channel-based agency"}</span>
+      <span role="columnheader">{isZh ? "Wayne Omni 精准获客" : "Wayne Omni lead generation"}</span>
     </div>
     {data.compare.map((row) => (
       <div class="compare-row" role="row" data-reveal="fade-up">

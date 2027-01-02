@@ -1,8 +1,13 @@
 ---
 // The daily agent loop: five steps, one of them a human review.
-import data from "../data/agents.json";
-interface Props { light?: boolean }
-const { light = false } = Astro.props;
+import dataEn from "../data/agents.json";
+import dataZh from "../data/agents.zh.json";
+import type { Locale } from "../data/i18n";
+
+interface Props { light?: boolean; lang?: Locale }
+const { light = false, lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const data = isZh ? dataZh : dataEn;
 ---
 <ol class:list={["agent-loop", { light }]}>
   {data.loop.map((step, index) => (
@@ -10,8 +15,10 @@ const { light = false } = Astro.props;
       <span class="agent-loop-num">{String(index + 1).padStart(2, "0")}</span>
       <h3>{step.title}</h3>
       <p>{step.copy}</p>
-      {"human" in step && step.human && <b>Human checkpoint</b>}
+      {"human" in step && step.human && <b>{isZh ? "真人把关节点" : "Human checkpoint"}</b>}
     </li>
   ))}
 </ol>
-<p class:list={["agent-loop-note", { light }]}><span aria-hidden="true">↻</span> The loop repeats every day. Only step 04 needs a person, and that step is never skipped.</p>
+<p class:list={["agent-loop-note", { light }]}><span aria-hidden="true">↻</span> {isZh
+  ? "这套循环每天都会重跑一遍。只有第 04 步需要真人拍板，而且这一步绝对不会跳过。"
+  : "The loop repeats every day. Only step 04 needs a person, and that step is never skipped."}</p>

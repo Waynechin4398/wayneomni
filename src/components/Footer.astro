@@ -1,25 +1,73 @@
 ---
 import site from "../data/site.json";
+import siteZh from "../data/site.zh.json";
 import Wordmark from "./Wordmark.astro";
+import { getAlternatePath, type Locale } from "../data/i18n";
+
+interface Props {
+  lang?: Locale;
+}
+
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
 const year = new Date().getFullYear();
+const pathname = Astro.url.pathname;
+const enHref = getAlternatePath(pathname, "en");
+const zhHref = getAlternatePath(pathname, "zh");
 ---
 <footer class="site-footer">
   <div class="footer-main">
     <div class="footer-brand">
       <Wordmark class="footer-wordmark" surface="dark" />
-      <span class="eyebrow light">{site.location}</span>
-      <h2>{site.tagline}</h2>
+      <span class="eyebrow light">{isZh ? siteZh.location : site.location}</span>
+      <h2>{isZh ? siteZh.tagline : site.tagline}</h2>
     </div>
     <div class="footer-links">
-      <div><span>Explore</span><a href="/ai-agents">How it works</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/calculator">Budget Calculator</a><a href="/services/seo-management">SEO Management</a><a href="/ai-visibility">AI Visibility</a>{site.showWork && <a href="/work">Work</a>}<a href="/about">About</a><a href="/insights">Insights</a></div>
-      <div><span>Start</span><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a><a href="/contact">Get my lead plan</a><a href="/contact#schedule">Schedule a meeting</a><a href={site.linkedinUrl} rel="noopener me" target="_blank" data-ga-event="social_click" data-ga-method="linkedin" data-ga-location="footer">LinkedIn</a></div>
-      <div><span>Legal</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/pdpa">PDPA notice</a></div>
+      {isZh ? (
+        <>
+          <div>
+            <span>浏览</span>
+            <a href="/zh/ai-agents/">运作方式</a>
+            <a href="/zh/services/">服务项目</a>
+            <a href="/zh/pricing/">广告收费</a>
+            <a href="/zh/calculator/">预算计算器</a>
+            <a href="/zh/services/seo-management/">SEO 管理</a>
+            <a href="/zh/ai-visibility/">AI 搜索可见度</a>
+            <a href="/zh/about/">关于我</a>
+            <a href="/zh/insights/">营销文章</a>
+          </div>
+          <div>
+            <span>开始合作</span>
+            <a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a>
+            <a href="/zh/contact/">定制获客方案</a>
+            <a href="/zh/contact/#schedule">预约 30 分钟通话</a>
+            <a href={site.linkedinUrl} rel="noopener me" target="_blank" data-ga-event="social_click" data-ga-method="linkedin" data-ga-location="footer">LinkedIn</a>
+          </div>
+          <div>
+            <span>法律条款</span>
+            <a href="/zh/privacy/">隐私政策</a>
+            <a href="/zh/terms/">服务条款</a>
+            <a href="/zh/cookies/">Cookie 政策</a>
+            <a href="/pdpa/zh/">PDPA 通知</a>
+          </div>
+        </>
+      ) : (
+        <>
+          <div><span>Explore</span><a href="/ai-agents">How it works</a><a href="/services">Services</a><a href="/pricing">Pricing</a><a href="/calculator">Budget Calculator</a><a href="/services/seo-management">SEO Management</a><a href="/ai-visibility">AI Visibility</a>{site.showWork && <a href="/work">Work</a>}<a href="/about">About</a><a href="/insights">Insights</a></div>
+          <div><span>Start</span><a href={`mailto:${site.contactEmail}`} data-ga-event="contact_email" data-ga-method="email" data-ga-location="footer">{site.contactEmail}</a><a href="/contact">Get my lead plan</a><a href="/contact#schedule">Schedule a meeting</a><a href={site.linkedinUrl} rel="noopener me" target="_blank" data-ga-event="social_click" data-ga-method="linkedin" data-ga-location="footer">LinkedIn</a></div>
+          <div><span>Legal</span><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="/pdpa">PDPA notice</a></div>
+        </>
+      )}
     </div>
   </div>
   <div class="footer-bottom">
-    <span>© {year} {site.legalName}. {site.ssmNumber ? `SSM ${site.ssmNumber}` : "SSM details to be inserted before public launch."}</span>
-    <a class="back-to-top" href="#main-content">Back to top <span aria-hidden="true">↑</span></a>
-    <span>English · 中文 · Bahasa Melayu</span>
+    <span>© {year} {site.legalName}. {site.ssmNumber ? `SSM ${site.ssmNumber}` : ""}</span>
+    <a class="back-to-top" href="#main-content">{isZh ? "回到顶部" : "Back to top"} <span aria-hidden="true">↑</span></a>
+    <nav class="footer-lang" aria-label={isZh ? "切换语言" : "Language switcher"}>
+      <a href={enHref} lang="en" hreflang="en" aria-current={!isZh ? "page" : undefined}>English</a>
+      <span aria-hidden="true">·</span>
+      <a href={zhHref} lang="zh-Hans" hreflang="zh-Hans" aria-current={isZh ? "page" : undefined}>中文</a>
+    </nav>
   </div>
   <div class="footer-word" data-footer-drift aria-hidden="true"><Wordmark decorative surface="dark" /></div>
 </footer>

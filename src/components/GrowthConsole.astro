@@ -1,20 +1,48 @@
-<div class="console" data-growth-console aria-label="Interactive agent console (illustrative)">
-  <div class="console-top"><span class="console-kicker">Agent console <b>01</b></span><span class="status"><i></i> Agents working</span></div>
-  <div class="console-tabs" role="tablist" aria-label="AI agents">
-    {["Measure", "Ads", "Web", "Video", "Content", "Follow-up"].map((channel, index) => (
-      <button role="tab" data-channel={channel} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>{channel}</button>
+---
+import type { Locale } from "../data/i18n";
+
+interface Props { lang?: Locale }
+const { lang = "en" } = Astro.props;
+const isZh = lang === "zh";
+const channels = isZh
+  ? [
+      { id: "Measure", label: "数据核算" },
+      { id: "Ads", label: "广告投放" },
+      { id: "Web", label: "落地页" },
+      { id: "Video", label: "短视频" },
+      { id: "Content", label: "内容" },
+      { id: "Follow-up", label: "跟进" },
+    ]
+  : [
+      { id: "Measure", label: "Measure" },
+      { id: "Ads", label: "Ads" },
+      { id: "Web", label: "Web" },
+      { id: "Video", label: "Video" },
+      { id: "Content", label: "Content" },
+      { id: "Follow-up", label: "Follow-up" },
+    ];
+---
+<div class="console" data-growth-console data-lang={lang} aria-label={isZh ? "互动式 AI 代理控制台（示意）" : "Interactive agent console (illustrative)"}>
+  <div class="console-top"><span class="console-kicker">{isZh ? "AI 代理控制台" : "Agent console"} <b>01</b></span><span class="status"><i></i> {isZh ? "AI 代理运作中" : "Agents working"}</span></div>
+  <div class="console-tabs" role="tablist" aria-label={isZh ? "AI 代理" : "AI agents"}>
+    {channels.map((channel, index) => (
+      <button role="tab" data-channel={channel.id} aria-selected={index === 0 ? "true" : "false"} tabindex={index === 0 ? 0 : -1}>{channel.label}</button>
     ))}
   </div>
   <div class="console-stage cobalt" data-console-stage aria-live="polite">
-    <div class="console-axis" aria-hidden="true"><span>Read</span><span>Create</span><span>Review</span></div>
-    <div class="signal-card"><span data-console-label>Measurement Agent · today</span><strong data-console-value>3× cost → pause</strong><p data-console-detail>One campaign costs three times more per lead than the rest. Budget move drafted for Wayne’s review.</p></div>
+    <div class="console-axis" aria-hidden="true"><span>{isZh ? "读取" : "Read"}</span><span>{isZh ? "生成" : "Create"}</span><span>{isZh ? "审核" : "Review"}</span></div>
+    <div class="signal-card">
+      <span data-console-label>{isZh ? "数据核算代理 · 今日" : "Measurement Agent · today"}</span>
+      <strong data-console-value>{isZh ? "成本高 3 倍 → 暂停" : "3× cost → pause"}</strong>
+      <p data-console-detail>{isZh ? "有一个广告系列的单条询盘成本是其他的 3 倍。已起草预算挪动方案，等待 Wayne 审核。" : "One campaign costs three times more per lead than the rest. Budget move drafted for Wayne’s review."}</p>
+    </div>
     <div class="signal-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="console-orbit" aria-hidden="true"><b></b><b></b><b></b></div>
   </div>
-  <div class="console-foot"><span data-console-module>Module 01 / 06</span><span>Illustrative · Human approval required</span></div>
+  <div class="console-foot"><span data-console-module>{isZh ? "模块 01 / 06" : "Module 01 / 06"}</span><span>{isZh ? "示意示例 · 需真人批准" : "Illustrative · Human approval required"}</span></div>
 </div>
 <script>
-  const channelData = {
+  const channelDataEn = {
     Measure: ["Measurement Agent · today", "3× cost → pause", "One campaign costs three times more per lead than the rest. Budget move drafted for Wayne’s review.", "cobalt"],
     Ads: ["Ads Agent · today", "Winner → scale", "The cheapest-lead ad gets two new variations and 20% more budget, waiting for approval.", "coral"],
     Web: ["Web Agent · today", "Ad → page", "Landing page headline matched to the ad that brings the most enquiries.", "lime"],
@@ -22,21 +50,31 @@
     Content: ["Content Agent · today", "Offer → post", "Next week’s posts drafted in English, 中文 and Bahasa Melayu, each with a reason to enquire.", "pink"],
     "Follow-up": ["Follow-up Agent · today", "Quiet → nudge", "Follow-up drafted for leads that have not replied in 48 hours.", "amber"],
   };
+  const channelDataZh = {
+    Measure: ["数据核算代理 · 今日", "成本高 3 倍 → 暂停", "有一个广告系列的单条询盘成本是其他的 3 倍。已起草预算挪动方案，等待 Wayne 审核。", "cobalt"],
+    Ads: ["广告投放代理 · 今日", "跑赢 → 加码", "询盘成本最低的广告新增两组变体并加码 20% 预算，等待 Wayne 批准。", "coral"],
+    Web: ["网站与落地页代理 · 今日", "广告 → 页面", "落地页大标题已对齐到带来最多询问的那条广告，减少访客跳出。", "lime"],
+    Video: ["短视频代理 · 今日", "爆款开头 → 剪辑", "把带来最多询问的开头改写成 3 个短视频测试版本。", "cyan"],
+    Content: ["内容代理 · 今日", "卖点 → 贴文", "下周的英文、中文与马来文贴文已起草，每篇都带明确的询问理由。", "pink"],
+    "Follow-up": ["跟进代理 · 今日", "静默 → 提醒", "为 48 小时未回复的潜在客户起草好温和跟进讯息，等待审核发出。", "amber"],
+  };
   const initializeGrowthConsoles = () => document.querySelectorAll<HTMLElement>("[data-growth-console]").forEach((consoleElement) => {
     if (consoleElement.dataset.consoleReady === "true") return;
     consoleElement.dataset.consoleReady = "true";
+    const isZh = consoleElement.dataset.lang === "zh";
+    const channelData = isZh ? channelDataZh : channelDataEn;
     const tabs = Array.from(consoleElement.querySelectorAll<HTMLButtonElement>("[data-channel]"));
     const activate = (button: HTMLButtonElement) => {
-        const channel = button.dataset.channel as keyof typeof channelData;
-        const [label, value, detail, tone] = channelData[channel];
-        tabs.forEach((item) => {
-          item.setAttribute("aria-selected", String(item === button));
-          item.tabIndex = item === button ? 0 : -1;
-        });
-        const stage = consoleElement.querySelector<HTMLElement>("[data-console-stage]");
-        stage?.classList.add("is-switching");
-        window.setTimeout(() => {
-          if (stage) stage.className = `console-stage ${tone}`;
+      const channel = button.dataset.channel as keyof typeof channelDataEn;
+      const [label, value, detail, tone] = channelData[channel];
+      tabs.forEach((item) => {
+        item.setAttribute("aria-selected", String(item === button));
+        item.tabIndex = item === button ? 0 : -1;
+      });
+      const stage = consoleElement.querySelector<HTMLElement>("[data-console-stage]");
+      stage?.classList.add("is-switching");
+      window.setTimeout(() => {
+        if (stage) stage.className = `console-stage ${tone}`;
         const labelEl = consoleElement.querySelector("[data-console-label]");
         const valueEl = consoleElement.querySelector("[data-console-value]");
         const detailEl = consoleElement.querySelector("[data-console-detail]");
@@ -44,8 +82,8 @@
         if (labelEl) labelEl.textContent = label;
         if (valueEl) valueEl.textContent = value;
         if (detailEl) detailEl.textContent = detail;
-          if (moduleEl) moduleEl.textContent = `Module ${String(tabs.indexOf(button) + 1).padStart(2, "0")} / 06`;
-        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 190);
+        if (moduleEl) moduleEl.textContent = `${isZh ? "模块" : "Module"} ${String(tabs.indexOf(button) + 1).padStart(2, "0")} / 06`;
+      }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 190);
     };
     tabs.forEach((button, index) => {
       button.addEventListener("click", () => activate(button));
