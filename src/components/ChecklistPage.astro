@@ -1,0 +1,341 @@
+---
+// Shared Google Ads Audit Checklist download page for /google-ads-audit-checklist/ (EN)
+// and /zh/google-ads-audit-checklist/ (ZH).
+// Uses LandingLayout.astro and Wordmark.astro (current eye logo) so it stays self-contained
+// and has zero conflict with PR #79.
+import "@fontsource-variable/unbounded/wght.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/dm-mono/400.css";
+import "@fontsource/dm-mono/500.css";
+import LandingLayout from "../layouts/LandingLayout.astro";
+import Wordmark from "../components/Wordmark.astro";
+import site from "../data/site.json";
+import pricing from "../data/pricing.json";
+import "../styles/checklist.css";
+
+interface Props {
+  lang: "en" | "zh";
+}
+
+const { lang } = Astro.props;
+const minFee = `RM${pricing.minimumFee.toLocaleString("en-US")}`;
+const origin = Astro.site?.toString() ?? "https://wayneomni.com";
+const enUrl = new URL("/google-ads-audit-checklist/", origin).toString();
+const zhUrl = new URL("/zh/google-ads-audit-checklist/", origin).toString();
+
+const COPY = {
+  en: {
+    htmlLang: "en",
+    ogLocale: "en_MY",
+    title: "Free Google Ads audit checklist (3-page PDF)",
+    description: `A free 30-point Google Ads audit checklist (3-page PDF): ownership, conversion tracking, search terms, location settings, ads, landing pages and bidding, plus the order to fix them.`,
+    imageAlt: "Wayne Omni — Free 30-point Google Ads audit checklist (3-page PDF)",
+    skipLink: "Skip to content",
+    pricingNav: "Pricing",
+    altPath: "/zh/google-ads-audit-checklist/",
+    altLang: "zh-Hans",
+    altLabel: "中文",
+    heroEyebrow: "Free 3-page PDF checklist",
+    heroTitle: "Audit your own Google Ads in an hour.",
+    heroIntro: "30 checks in 7 sections — from account ownership and conversion tracking to search terms, location settings and landing pages — plus the order to fix what you find. Print it and tick each check off.",
+    insideEyebrow: "What's inside",
+    insideTitle: "The checks I run first on any account.",
+    bullets: [
+      "Account ownership and billing: who owns the account and who pays Google",
+      "Conversion tracking: are calls, forms and WhatsApp clicks really counted?",
+      "Search terms and negative keywords across your customers' languages",
+      "Location, network, schedule and auto-applied settings that leak budget",
+      "Ads, landing pages, bidding and a 5-step priority fix list",
+    ],
+    guideLead: "Prefer reading online? The full guide is here:",
+    guideLinkText: "Google Ads audit checklist",
+    guideHref: "/insights/google-ads-audit-checklist/",
+    pricingTitle: "Want us to run your Google Ads instead?",
+    pricingBody: `Paid ads service fee starts from ${minFee}/month. Ad spend is separate — if you have your own ad account, the platform bills you directly; if you don't, I pay the platform and show you the platform's invoices.`,
+    pricingLinkText: "See full pricing",
+    nameLabel: "First name",
+    namePlaceholder: "Optional",
+    emailLabel: "Email",
+    emailPlaceholder: "you@company.com",
+    hpLabel: "Leave this empty",
+    consentBefore: "I agree that Wayne Omni may use these details to email me the checklist and reply if I follow up, as described in the ",
+    privacyLabel: "Privacy Notice",
+    consentAnd: " and ",
+    pdpaLabel: "PDPA notice",
+    pdpaHref: "/pdpa/",
+    consentAfter: ".",
+    submitLabel: "Email me the checklist",
+    sendingLabel: "Sending…",
+    formNote: "No newsletter. One email with the PDF link.",
+    genericError: "Something went wrong. Please try again.",
+    successEyebrow: "Sent",
+    successTitle: "Check your inbox.",
+    successBody: "Your 3-page PDF link is on its way. You can also download it right now.",
+    pdfHref: "/downloads/google-ads-audit-checklist.pdf",
+    downloadLabel: "Download the PDF",
+    contactLabel: "Talk to Wayne",
+    footerPricing: "Pricing",
+    footerContact: "Contact",
+    footerPrivacy: "Privacy",
+    footerPdpa: "PDPA notice",
+    footerTerms: "Terms",
+  },
+  zh: {
+    htmlLang: "zh-Hans",
+    ogLocale: "zh_CN",
+    title: "免费 Google Ads 账户自查清单（3 页 PDF）",
+    description: `免费 30 项 Google Ads 账户自查清单（3 页 PDF）：账户归属、转化追踪、搜索词、地区设定、广告文案、landing page 与出价，并附修复优先顺序。`,
+    imageAlt: "Wayne Omni — 免费 30 项 Google Ads 账户自查清单（3 页 PDF）",
+    skipLink: "跳到主要内容",
+    pricingNav: "收费标准",
+    altPath: "/google-ads-audit-checklist/",
+    altLang: "en",
+    altLabel: "English",
+    heroEyebrow: "免费 3 页 PDF 自查清单",
+    heroTitle: "一小时自己查完 Google Ads 账户。",
+    heroIntro: "7 大板块共 30 项检查，涵盖账户归属、转化追踪、搜索词、地区设定、广告文案、landing page 与出价，并附优先修复顺序。可打印出来逐项打勾。",
+    insideEyebrow: "清单里有什么",
+    insideTitle: "我接手任何账户时，最先查的 30 件事。",
+    bullets: [
+      "账户归属与账单：谁有管理员权限、谁付钱给 Google",
+      "转化追踪：表单、来电和 WhatsApp 点击有没有准确记录",
+      "搜索词与否定关键词：覆盖英文、马来文与中文搜索习惯",
+      "地区、网络、投放时段与自动建议设定，堵住预算漏洞",
+      "广告文案、landing page、出价策略，外加 5 步优先修复清单",
+    ],
+    guideLead: "想先在网页上细读完整说明？（英文指南）：",
+    guideLinkText: "Google Ads 自查清单完整指南",
+    guideHref: "/insights/google-ads-audit-checklist/",
+    pricingTitle: "想交给我们代投 Google Ads？",
+    pricingBody: `广告代投服务费每月 ${minFee} 起，广告费另计：如果你有自己的广告账户，平台直接向你扣款；如果没有，我代付给平台，并给你看平台的官方发票。`,
+    pricingLinkText: "查看完整收费",
+    nameLabel: "怎么称呼你",
+    namePlaceholder: "选填，例如：陈先生 / Lisa",
+    emailLabel: "电邮地址",
+    emailPlaceholder: "you@company.com",
+    hpLabel: "这一格请留空",
+    consentBefore: "我同意 Wayne Omni 使用这些资料电邮发送自查清单，并在我后续询问时回复我，详情见",
+    privacyLabel: "隐私政策",
+    consentAnd: "及",
+    pdpaLabel: "PDPA 说明",
+    pdpaHref: "/pdpa/zh/",
+    consentAfter: "。",
+    submitLabel: "把清单寄到我的电邮",
+    sendingLabel: "正在寄出…",
+    formNote: "不发电子报，只寄一封附带 PDF 下载链接的电邮。",
+    genericError: "暂时没有送出去，请再试一次。",
+    successEyebrow: "已寄出",
+    successTitle: "请查收你的电邮。",
+    successBody: "3 页 PDF 下载链接已寄往你的邮箱，你现在也可以直接下载。",
+    pdfHref: "/downloads/google-ads-audit-checklist-zh.pdf",
+    downloadLabel: "立即下载中文版 PDF",
+    contactLabel: "联络 Wayne",
+    footerPricing: "收费标准",
+    footerContact: "联络我们",
+    footerPrivacy: "隐私政策",
+    footerPdpa: "PDPA 说明",
+    footerTerms: "服务条款",
+  },
+} as const;
+
+const c = COPY[lang];
+---
+<LandingLayout
+  title={c.title}
+  description={c.description}
+  lang={c.htmlLang}
+  ogLocale={c.ogLocale}
+  image="/og.png"
+  imageAlt={c.imageAlt}
+  themeColor="#111111"
+>
+  <Fragment slot="head">
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+  </Fragment>
+
+  <a class="skip-link" href="#main-content">{c.skipLink}</a>
+
+  <header class="ck-topbar">
+    <div class="ck-topbar-in">
+      <a class="ck-brand" href="/" aria-label="Wayne Omni">
+        <Wordmark surface="dark" />
+      </a>
+      <nav class="ck-top-links" aria-label={lang === "zh" ? "页面导航" : "Page navigation"}>
+        <a class="ck-top-link" href="/pricing/">{c.pricingNav}</a>
+        <a class="ck-lang-switch" href={c.altPath} lang={c.altLang} hreflang={c.altLang}>{c.altLabel}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ck-hero">
+      <div class="ck-wrap">
+        <span class="ck-eyebrow is-lime">{c.heroEyebrow}</span>
+        <h1>{c.heroTitle}</h1>
+        <p>{c.heroIntro}</p>
+      </div>
+    </section>
+
+    <section class="ck-main" id="checklist" aria-labelledby="checklist-title">
+      <div class="ck-wrap ck-grid">
+        <div class="ck-intro">
+          <span class="ck-eyebrow is-muted">{c.insideEyebrow}</span>
+          <h2 id="checklist-title">{c.insideTitle}</h2>
+          <ul class="ck-list">
+            {c.bullets.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="ck-guide-note">
+            {c.guideLead} <a href={c.guideHref}>{c.guideLinkText}</a>{lang === "zh" ? "。" : "."}
+          </p>
+          <div class="ck-pricing-box">
+            <h3>{c.pricingTitle}</h3>
+            <p>{c.pricingBody}</p>
+            <p><a href="/pricing/">{c.pricingLinkText} <span aria-hidden="true">↗</span></a></p>
+          </div>
+        </div>
+
+        <div class="ck-card">
+          <form
+            class="ck-form"
+            data-checklist-form
+            data-lang={lang}
+            data-sending-label={c.sendingLabel}
+            data-generic-error={c.genericError}
+            action="/api/checklist"
+            method="post"
+          >
+            <input type="hidden" name="lang" value={lang} />
+            <div class="ck-field">
+              <label for="ck-name">{c.nameLabel}</label>
+              <input id="ck-name" name="name" type="text" autocomplete="given-name" maxlength="120" placeholder={c.namePlaceholder} />
+            </div>
+            <div class="ck-field">
+              <label for="ck-email">{c.emailLabel} <span aria-hidden="true">*</span></label>
+              <input id="ck-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" placeholder={c.emailPlaceholder} required />
+            </div>
+            <div class="ck-hp" aria-hidden="true">
+              <label for="ck-fax">{c.hpLabel}</label>
+              <input id="ck-fax" name="fax" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <label class="ck-consent">
+              <input type="checkbox" name="consent" required />
+              <span>
+                {c.consentBefore}<a href="/privacy/">{c.privacyLabel}</a>{c.consentAnd}<a href={c.pdpaHref}>{c.pdpaLabel}</a>{c.consentAfter} <span aria-hidden="true">*</span>
+              </span>
+            </label>
+            {site.turnstileSiteKey && <div class="form-turnstile" data-turnstile data-sitekey={site.turnstileSiteKey}></div>}
+            <div class="ck-actions">
+              <button class="ck-btn primary" type="submit">{c.submitLabel} <span aria-hidden="true">↗</span></button>
+              <p class="ck-note">{c.formNote}</p>
+              <p class="ck-status" data-form-status role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="ck-success" data-checklist-success hidden tabindex="-1" aria-labelledby="ck-success-title">
+            <span class="ck-success-mark" aria-hidden="true">✓</span>
+            <span class="ck-eyebrow is-muted">{c.successEyebrow}</span>
+            <h3 id="ck-success-title">{c.successTitle}</h3>
+            <p>{c.successBody}</p>
+            <div class="ck-btn-row">
+              <a class="ck-btn primary" href={c.pdfHref} data-ga-event="checklist_pdf" data-ga-location={`checklist_success_${lang}`}>{c.downloadLabel} <span aria-hidden="true">↓</span></a>
+              <a class="ck-btn ghost" href="/contact/">{c.contactLabel}</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ck-footer">
+    <div class="ck-footer-in">
+      <a class="ck-brand" href="/" aria-label="Wayne Omni">
+        <Wordmark surface="dark" />
+      </a>
+      <nav class="ck-footer-links" aria-label={lang === "zh" ? "页脚链接" : "Footer links"}>
+        <a href="/pricing/">{c.footerPricing}</a>
+        <a href="/contact/">{c.footerContact}</a>
+        <a href="/privacy/">{c.footerPrivacy}</a>
+        <a href={c.pdpaHref}>{c.footerPdpa}</a>
+        <a href="/terms/">{c.footerTerms}</a>
+      </nav>
+      <p class="ck-footer-legal">{site.legalName} (SSM {site.ssmNumber})</p>
+    </div>
+  </footer>
+</LandingLayout>
+
+<script>
+  type CkWindow = Window & {
+    turnstile?: { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
+    gtag?: (...args: unknown[]) => void;
+    __onCkTurnstile?: () => void;
+    woFirstTouch?: () => string;
+  };
+  const w = window as CkWindow;
+
+  const init = () => {
+    const form = document.querySelector<HTMLFormElement>("[data-checklist-form]");
+    if (!form || form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
+    let turnstileId: string | undefined;
+    const slot = form.querySelector<HTMLElement>("[data-turnstile]");
+    if (slot) {
+      w.__onCkTurnstile = () => {
+        if (w.turnstile) {
+          turnstileId = w.turnstile.render(slot, {
+            sitekey: slot.dataset.sitekey,
+            theme: "light",
+            appearance: "interaction-only",
+            action: "checklist",
+          });
+        }
+      };
+      const script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__onCkTurnstile";
+      script.async = true;
+      document.head.append(script);
+    }
+    const status = form.querySelector<HTMLElement>("[data-form-status]");
+    const button = form.querySelector<HTMLButtonElement>("button[type='submit']");
+    const success = document.querySelector<HTMLElement>("[data-checklist-success]");
+    const sendingLabel = form.dataset.sendingLabel || "Sending…";
+    const genericError = form.dataset.genericError || "Something went wrong. Please try again.";
+    const lang = form.dataset.lang || "en";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (form.dataset.sending === "true") return;
+      const data: Record<string, string> = {};
+      new FormData(form).forEach((value, key) => { data[key] = String(value).trim(); });
+      data.page = window.location.pathname;
+      data.lang = lang;
+      if (w.woFirstTouch) data.first_touch = w.woFirstTouch();
+      if (w.turnstile && turnstileId !== undefined) data["cf-turnstile-response"] = w.turnstile.getResponse(turnstileId) ?? "";
+      form.dataset.sending = "true";
+      if (button) button.disabled = true;
+      if (status) status.textContent = sendingLabel;
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "content-type": "application/json", accept: "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || !result.ok) throw new Error(result.error || genericError);
+        w.gtag?.("event", "generate_lead", { lead_type: "checklist", form_location: `checklist_page_${lang}` });
+        form.hidden = true;
+        if (success) { success.hidden = false; success.focus(); }
+      } catch (error) {
+        if (status) status.textContent = error instanceof Error ? error.message : genericError;
+        if (turnstileId !== undefined) w.turnstile?.reset(turnstileId);
+      } finally {
+        form.dataset.sending = "false";
+        if (button) button.disabled = false;
+      }
+    });
+  };
+
+  init();
+  document.addEventListener("astro:page-load", init);
+</script>

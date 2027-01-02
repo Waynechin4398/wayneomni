@@ -18,6 +18,7 @@ const staticPaths = [
   "/marketing-team/zh/",
   "/pricing/",
   "/services/",
+  "/zh/google-ads-audit-checklist/",
   ...(siteData.showWork ? ["/work/"] : []),
 ];
 
