@@ -3,10 +3,10 @@ title: Meta Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: Meta Ads Management Malaysia (Facebook & Instagram)
-seoDescription: Facebook and Instagram ads for Malaysian businesses. Lead ads, click-to-WhatsApp and website campaigns with Pixel and Conversions API tracking and real lead quality.
+seoTitle: Meta Ads Management (Facebook & Instagram)
+seoDescription: Facebook and Instagram ads management. Lead ads, click-to-WhatsApp and website campaigns with Pixel and Conversions API tracking and real lead quality.
 short: Create demand on Facebook and Instagram, and turn it into real enquiries.
-intro: Facebook and Instagram campaigns for Malaysian businesses, from lead ads and click-to-WhatsApp to website conversions, with the creative, tracking and follow-up planned together.
+intro: Facebook and Instagram campaigns, from lead ads and click-to-WhatsApp to website conversions, with the creative, tracking and follow-up planned together.
 painPoints:
   - Lead ads bring lots of names, but many are fake, unreachable or never answer WhatsApp.
   - Ads Manager reports results that the sales team does not recognise.
@@ -36,11 +36,12 @@ deliverables:
   - Campaign and audience structure
   - Lead form or WhatsApp flow design
   - Creative testing plan and production direction
+  - Ad images and ad video editing
   - Offline conversion setup where your CRM supports it
   - Weekly optimisation notes and monthly report
 faqs:
-  - question: How is Meta Ads management scoped and quoted?
-    answer: Management is quoted in writing after reviewing your offer, number of campaigns, languages, creative needs and tracking setup. Your ad budget is paid directly to Meta from your own Business Manager account.
+  - question: How much does Meta Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. The amounts are on the Pricing page. If you have your own ad account, Meta bills you directly. If you don't, I pay Meta and show you Meta's invoices.
   - question: Should I use lead ads or send people to WhatsApp?
     answer: Both can work. Instant forms are easy to complete but attract more low-intent submissions. Click-to-WhatsApp starts a real conversation but needs someone to reply quickly. I choose based on your sales process and team capacity, and often test both.
   - question: Do you also manage Instagram ads?
@@ -50,7 +51,7 @@ faqs:
   - question: Can you guarantee a cost per lead?
     answer: No. Costs depend on your market, season, creative and offer. What I can promise is clean tracking, disciplined testing and honest reporting on lead quality.
   - question: Who owns the ad account and the Pixel?
-    answer: You do. Everything stays in your Business Manager, and I work through partner access that you control.
+    answer: If you have your own ad account, you own both. They stay in your Business Manager, and I work through partner access that you control. If you don't have one, ownership is agreed before the work starts.
 process:
   - title: Audit account and tracking
     description: Review past campaigns, Pixel and Conversions API events, lead forms and how leads are followed up.

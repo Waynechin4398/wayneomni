@@ -26,7 +26,7 @@ interface Props {
 
 const {
   title = `${site.brand} — ${site.descriptor}`,
-  description = "Wayne Omni is a lead generation and digital growth partner in Malaysia. Paid Ads, SEO Management and landing pages run daily by AI agents and approved by Wayne.",
+  description = "Wayne Omni is a lead generation and digital growth partner. Paid Ads, SEO Management and landing pages run daily by AI agents and approved by Wayne.",
   noindex = false,
 } = Astro.props;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
@@ -45,7 +45,7 @@ const structuredData = {
       url: siteUrl,
       logo: Astro.site ? new URL("/images/icon-512.png", Astro.site).toString() : "/images/icon-512.png",
       image: Astro.site ? new URL("/og.png", Astro.site).toString() : "/og.png",
-      description: "Wayne Omni is a lead generation and digital growth company in Malaysia. We combine Google Ads, Meta Ads, TikTok Ads, SEO Management and landing pages, with AI agents monitoring cost per lead and search visibility daily and Wayne approving every change.",
+      description: "Wayne Omni is a lead generation and digital growth company. We combine Google Ads, Meta Ads, TikTok Ads, SEO Management and landing pages, with AI agents monitoring cost per lead and search visibility daily and Wayne approving every change.",
       slogan: site.tagline,
       email: site.contactEmail,
       telephone: site.phoneE164,
@@ -55,10 +55,8 @@ const structuredData = {
         contactType: "sales",
         telephone: site.phoneE164,
         email: site.contactEmail,
-        areaServed: "MY",
         availableLanguage: ["English", "Chinese", "Malay"],
       },
-      areaServed: ["Malaysia", "Singapore", "Southeast Asia"],
       knowsAbout: ["Lead generation", "B2B lead generation", "B2C lead generation", "Cost per lead optimisation", "Google Ads management", "Meta Ads management", "TikTok Ads management", "LinkedIn lead generation", "SEO management", "AI marketing agents", "Landing pages", "Conversion tracking", "SEO", "Answer engine optimisation (AEO)", "Generative engine optimisation (GEO)"],
     },
     {
@@ -124,5 +122,8 @@ const structuredData = {
       </svg>
       <span>WhatsApp</span>
     </a>
+    <script>
+      import "../scripts/calendly-popup";
+    </script>
   </body>
 </html>

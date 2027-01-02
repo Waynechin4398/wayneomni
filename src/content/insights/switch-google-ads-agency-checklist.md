@@ -62,7 +62,7 @@ There are three common situations:
 | --- | --- | --- |
 | Account in your name, you have Admin access | Best case. You own the account | Proceed with the checklist below |
 | Account in your name, but you only have Standard or no access | You own it in theory, but can't control it | Ask the agency for Admin access now |
-| Account created and paid for by the agency | The agency may treat it as theirs | Ask them to give you Admin access or transfer it. If they refuse, you may need a new account |
+| Account created and paid for by the agency | It may not be yours to keep, so check your written agreement | Ask for Admin access or a transfer. If that isn't possible, you may need a new account |
 
 According to [Google's help page on access levels](https://support.google.com/google-ads/answer/9978556?hl=en), only **Admin** users can give access, change access levels and unlink manager accounts. Google also recommends having **at least two Admins**, in case one becomes unavailable.
 
@@ -151,7 +151,7 @@ They shouldn't, as long as billing is in your name. Ads can stop if the old agen
 
 ### Can my agency refuse to give me access?
 
-They can delay, and if they created the account under their own login, they control it. Check your contract. Going forward, always make sure the account is in your name with you as Admin.
+They can delay, and if they created the account under their own login, they control it. Check your contract. Going forward, the safest set-up is an account in your name with you as Admin. If a provider runs the ads without one, agree in writing what you keep if you leave, and ask to see Google's invoices.
 
 ### Do I need to tell Google I'm switching agency?
 
@@ -163,7 +163,7 @@ Usually a few days for access and linking, plus two to four weeks for the new ma
 
 ### Can Wayne Omni take over my Google Ads?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) handles clean account handovers without disrupting working campaigns. The account stays in your name, you keep Admin access, AI agents handle daily checks and Wayne approves every change.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) handles clean account handovers without disrupting working campaigns. If the account is yours, it stays in your name and you keep Admin access. If you don't have an account of your own, Wayne Omni can pay Google and show you the invoices. AI agents handle daily checks and Wayne approves every change.
 
 ---
 

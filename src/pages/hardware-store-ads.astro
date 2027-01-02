@@ -30,7 +30,7 @@ const waHref = `${site.whatsappUrl.split("?")[0]}?text=${encodeURIComponent("你
 const compareRows = [
   { label: "谁来做", them: "一个团队，人工算在收费里", me: "我亲自做，AI 系统帮忙" },
   { label: "谁管理广告", them: "员工整理报表，耗时且滞后", me: "AI 每天监管并汇报，数据透明清晰" },
-  { label: "广告出问题", them: "员工没办法及时发现问题，无法及时处理", me: "AI 立刻提醒，我立马解决问题" },
+  { label: "广告出问题", them: "员工没办法及时发现问题，无法及时处理", me: "AI 发现问题就提醒我，我马上处理" },
 ];
 const hours = Array.from({ length: 24 }, (_, hour) => hour);
 
@@ -143,7 +143,7 @@ const faqSchema = {
       <p class="lead">大公司要养一整个团队，这笔人工会算进你的收费。我一个人做，重复的工作交给自己开发的 AI 营销系统，所以可以收得比较低。</p>
       <div class="cmp" role="table" aria-label="大公司和 Wayne Omni 的比较">
         <div class="r hd" role="row"><span class="k" role="columnheader"><span class="sr">比较项目</span></span><span class="o" role="columnheader">大公司</span><span class="n" role="columnheader">找 Wayne Omni</span></div>
-        <div class="r" role="row"><span class="k" role="rowheader">每个月服务费</span><span class="o" role="cell"><b class="big">RM7,000</b></span><span class="n" role="cell"><b class="big"><span class="nb">不到</span><span class="nb">它的一半</span></b></span></div>
+        <div class="r" role="row"><span class="k" role="rowheader">每个月服务费</span><span class="o" role="cell"><b class="big">RM7,000</b></span><span class="n" role="cell"><b class="big">RM500 起</b></span></div>
         {compareRows.map((row) => (
           <div class="r" role="row"><span class="k" role="rowheader">{row.label}</span><span class="o" role="cell">{row.them}</span><span class="n" role="cell">{row.me}</span></div>
         ))}
@@ -196,7 +196,7 @@ const faqSchema = {
           <div class="field"><label for="visit-area">店在哪一区？</label><input id="visit-area" type="text" name="area" maxlength="80" required /></div>
           <div class="field"><label for="visit-item">最想多卖什么货？ <small>可以不填</small></label><input id="visit-item" type="text" name="item" maxlength="120" /></div>
           <div class="trap" aria-hidden="true"><label for="visit-fax">这一格请留空</label><input id="visit-fax" type="text" name="fax" tabindex="-1" autocomplete="off" /></div>
-          <div class="field ok"><input id="visit-consent" type="checkbox" name="consent" required /><span><label for="visit-consent">我同意 Wayne Omni 用这些资料联络我。</label><a href="/pdpa/" target="_blank" rel="noopener">PDPA 说明</a></span></div>
+          <div class="field ok"><input id="visit-consent" type="checkbox" name="consent" required /><span><label for="visit-consent">我同意 Wayne Omni 用这些资料联络我。</label><a href="/pdpa/zh/" target="_blank" rel="noopener">PDPA 说明</a></span></div>
           {site.turnstileSiteKey && (
             <Fragment>
               <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} data-appearance="interaction-only" data-language="zh-cn"></div>
@@ -220,12 +220,13 @@ const faqSchema = {
     </div></section>
   </main>
 
-  <footer><span>Wayne Omni</span><a href="/privacy/" target="_blank" rel="noopener">隐私政策</a><a href="/pdpa/" target="_blank" rel="noopener">PDPA</a></footer>
+  <footer><span>Wayne Omni</span><a href="/privacy/" target="_blank" rel="noopener">隐私政策</a><a href="/pdpa/zh/" target="_blank" rel="noopener">PDPA</a></footer>
   <div class="stick"><WhatsAppButton href={waHref} location="hardware_store_sticky">WhatsApp 问 Wayne</WhatsAppButton></div>
 </LandingLayout>
 
 <script>
   import { trackLinkClicks } from "../scripts/track-links";
+  import { trackSavedLead } from "../scripts/track-saved-lead";
   import { normalisePhone } from "../../server/leads/phone.js";
 
   type LandingWindow = Window & {
@@ -305,9 +306,10 @@ const faqSchema = {
         body: JSON.stringify(data),
         signal: timeout.signal,
       });
-      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
+      const result = (await response.json().catch(() => ({}))) as { ok?: boolean; id?: string; error?: string; fields?: Record<string, string> };
       if (response.ok && result.ok) {
         w.gtag?.("event", "generate_lead", { form_name: "hardware_store_visit", method: "website_form", page_location: window.location.href });
+        trackSavedLead(result.id);
         const done = byId("sent");
         form.hidden = true;
         done.classList.add("on");

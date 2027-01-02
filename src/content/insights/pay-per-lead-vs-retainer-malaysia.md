@@ -40,21 +40,21 @@ This guide explains how each model works, what you actually pay, where each one 
 | What you pay | Fixed fee + your own ad spend | A price per lead delivered | Fixed monthly fee, ad spend included, for a lead target |
 | Who carries ad spend risk | You | The agency | The agency, after a calibration period |
 | Cost per lead known in advance | No | Yes | Yes, after a calibration period |
-| Control over ad accounts | High (account in your name) | Low (agency's account) | Medium (agency runs ads, you own the leads) |
+| Control over ad accounts | High, if the account is in your name | Low (agency's account) | Medium (agency runs ads, you own the leads) |
 | Risk of junk leads | Lower, but you still pay if leads are poor | Higher, unless lead rules are strict | Lower, if invalid leads are replaced |
 | Typical commitment | Monthly or 3 months | Varies, often none | Often 3 months |
 | Best for | Businesses that want control and can judge results | Simple, high-volume enquiries | Businesses that want a predictable number of leads |
 
 ## Monthly retainer: how it works
 
-You pay the agency a fixed fee to manage your ads, and you pay Google, Meta or TikTok directly for the ad spend. Everything runs in your own ad accounts.
+You pay the agency a fixed fee to manage your ads, and the ad spend is separate. Usually the ads run in your own ad accounts, and Google, Meta or TikTok bills you directly.
 
-For example, with Wayne Omni's [Google Ads management](/services/google-ads/), you pay Google directly for your ad budget from your own account, while management is quoted as a clear monthly scope based on your campaigns and goals. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing models in more detail.
+Some monthly fees follow your ad spend instead. Wayne Omni's [Google Ads management](/services/google-ads/), for example, has a monthly [service fee](/pricing/) based on your total ad spend, with a minimum and a maximum. If you have your own account, Google bills you directly; if you don't, Wayne Omni pays Google and shows you the invoices. Our post on [Google Ads management cost in Malaysia](/insights/google-ads-management-cost-malaysia/) compares retainer pricing models in more detail.
 
 **What's good about it**
 
-- Full transparency: you see every ringgit of ad spend in your own account.
-- You keep the account, history and data if you switch agency.
+- Full transparency: you see every ringgit of ad spend, in your own account or on the platform's invoices.
+- If the account is yours, you keep it, its history and its data when you switch agency.
 - The agency has no reason to chase cheap, low-quality leads, because its fee doesn't depend on volume.
 
 **Where it goes wrong**
@@ -102,7 +102,7 @@ What makes a hybrid model safer than pure pay per lead is a written **lead defin
 | You want a predictable number of enquiries each month | Hybrid lead package | Cost per lead is known and leads are defined |
 | You sell a simple, fast-decision service (aircon, cleaning, tuition trial) | Pay per lead or hybrid | Short sales cycle suits lead-based pricing |
 | You sell high-value B2B deals with long sales cycles | Retainer or B2B hybrid with strict qualification | Pure pay per lead tends to favour quantity |
-| You want to build your own ad account history for the long term | Retainer | The account and data stay yours |
+| You want to build your own ad account history for the long term | Retainer, run in your own account | The account and data stay yours |
 | You've been burned by an agency that reported only clicks | Hybrid lead package | You pay for enquiries, not activity |
 
 Not sure how many leads you actually need? Work backwards from your sales target and close rate. Our guide to [Google Ads cost per lead in Malaysia](/insights/google-ads-cost-per-lead-malaysia/) shows how to calculate the cost per lead you can afford.
@@ -130,7 +130,7 @@ Neither is "cheaper" in every month. The question is whether you'd rather carry 
 
 ### Is pay per lead better than a retainer?
 
-Neither is better for everyone. Pay per lead reduces your spend risk but needs a strict lead definition. A retainer gives more control and keeps the ad account yours, but you carry the risk if results are poor.
+Neither is better for everyone. Pay per lead reduces your spend risk but needs a strict lead definition. A retainer gives more control, especially when the ads run in your own account, but you carry the risk if results are poor.
 
 ### How much does pay per lead cost in Malaysia?
 
@@ -138,7 +138,7 @@ It depends on the industry, ticket size and how strictly a lead is defined. Pric
 
 ### Do I own the leads in a pay-per-lead model?
 
-You should. Always check the contract before signing. With Wayne Omni, your leads, customer data and landing page content belong to you, and on single-channel management your ad accounts stay in your own name.
+You should. Always check the contract before signing. With Wayne Omni, your leads, customer data and landing page content belong to you, and any ad account you own stays in your name.
 
 ### Why is there a minimum term?
 

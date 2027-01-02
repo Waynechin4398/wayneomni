@@ -18,7 +18,7 @@
 
 import { triageLead } from "./triage.js";
 import { buildLeadAlert, buildLeadCopy, sendWithResend } from "./email.js";
-import { PHONE_FORM, PHONE_FORM_TEXT, phoneErrorPage, phoneLine, validatePhoneLead } from "./phone-lead.js";
+import { getPhoneForm, phoneErrorPage, phoneFormText, phoneLine, phoneSuccessUrl, validatePhoneLead } from "./phone-lead.js";
 import { clean } from "./text.js";
 
 export const SITE = {
@@ -56,12 +56,10 @@ const wantsJson = (request) =>
   (request.headers.get("accept") || "").includes("application/json") ||
   (request.headers.get("content-type") || "").includes("application/json");
 
-const isPhoneForm = (request) => new URL(request.url).searchParams.get("form") === PHONE_FORM;
-
-// phoneText: the Chinese wording of payload.error, used when the phone form sent the request.
-function reply(request, status, payload, phoneText) {
-  const phoneForm = isPhoneForm(request);
-  if (phoneForm && phoneText) payload = { ...payload, error: phoneText };
+// phoneTextKey: key inside phoneFormText(formKey), used when a phone landing-page form sent the request.
+function reply(request, status, payload, phoneTextKey) {
+  const phoneForm = getPhoneForm(request);
+  if (phoneForm && phoneTextKey) payload = { ...payload, error: phoneFormText(phoneForm)[phoneTextKey] };
   if (wantsJson(request)) {
     return new Response(JSON.stringify(payload), {
       status,
@@ -69,9 +67,9 @@ function reply(request, status, payload, phoneText) {
     });
   }
   // No-JavaScript fallback: plain form post → redirect to a thank-you page or show the error.
-  if (payload.ok) return Response.redirect(new URL(phoneForm ? "/hardware-store-ads/#sent" : "/contact/thanks/", request.url).toString(), 303);
+  if (payload.ok) return Response.redirect(new URL(phoneForm ? phoneSuccessUrl(phoneForm) : "/contact/thanks/", request.url).toString(), 303);
   const message = String(payload.error || "Something went wrong.").replace(/[<>&]/g, "");
-  if (phoneForm) return phoneErrorPage(status, message);
+  if (phoneForm) return phoneErrorPage(status, message, phoneForm);
   return new Response(
     `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brief not sent · Wayne Omni</title><body style="font-family:system-ui,sans-serif;max-width:560px;margin:12vh auto;padding:0 20px;line-height:1.6"><h1>That didn't go through.</h1><p>${message}</p><p><a href="/contact/#audit">Go back to the form</a> or email <a href="mailto:wayne@wayneomni.com">wayne@wayneomni.com</a>.</p></body>`,
     { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } },
@@ -231,24 +229,25 @@ export async function handleLeadRequest(request, env, waitUntil) {
     return new Response("Method not allowed", { status: 405, headers: { allow: "POST" } });
   }
   if (!isAllowedOrigin(request.headers.get("origin"), request.url)) {
-    return reply(request, 403, { ok: false, error: "This form can only be sent from wayneomni.com." }, PHONE_FORM_TEXT.origin);
+    return reply(request, 403, { ok: false, error: "This form can only be sent from wayneomni.com." }, "origin");
   }
   if (!env.DB) {
     console.error("DB binding missing");
-    return reply(request, 503, { ok: false, error: "The form is being set up. Please email or WhatsApp instead." }, PHONE_FORM_TEXT.unavailable);
+    return reply(request, 503, { ok: false, error: "The form is being set up. Please email or WhatsApp instead." }, "unavailable");
   }
 
   let body;
   try {
     body = await readBody(request);
   } catch {
-    return reply(request, 400, { ok: false, error: "Couldn't read the form. Please try again." }, PHONE_FORM_TEXT.unreadable);
+    return reply(request, 400, { ok: false, error: "Couldn't read the form. Please try again." }, "unreadable");
   }
 
   // Honeypot: real people never see this field. Pretend success so bots learn nothing.
   if (clean(body.fax, 200)) return reply(request, 200, { ok: true });
 
-  const { lead, consent, errors } = isPhoneForm(request) ? validatePhoneLead(body) : validateLead(body);
+  const phoneForm = getPhoneForm(request);
+  const { lead, consent, errors } = phoneForm ? validatePhoneLead(body, phoneForm) : validateLead(body);
   if (Object.keys(errors).length) {
     return reply(request, 422, { ok: false, error: Object.values(errors)[0], fields: errors });
   }
@@ -256,20 +255,20 @@ export async function handleLeadRequest(request, env, waitUntil) {
   const ip = request.headers.get("cf-connecting-ip") || "";
   const tokenOk = await verifyTurnstile(env, clean(body["cf-turnstile-response"] ?? body.turnstile, 4096), ip);
   if (!tokenOk) {
-    return reply(request, 400, { ok: false, error: "The spam check didn't pass. Please refresh the page and try again." }, PHONE_FORM_TEXT.spamCheck);
+    return reply(request, 400, { ok: false, error: "The spam check didn't pass. Please refresh the page and try again." }, "spamCheck");
   }
 
   const ipHash = ip ? (await sha256Hex(`${env.IP_SALT || "wayne-omni-leads"}:${ip}`)).slice(0, 32) : null;
   try {
     if (ipHash && (await countSince(env.DB, "ip_hash", ipHash, 60)) >= 5) {
-      return reply(request, 429, { ok: false, error: "That's a lot of briefs in a short time. Please try again later or WhatsApp me." }, PHONE_FORM_TEXT.tooMany);
+      return reply(request, 429, { ok: false, error: "That's a lot of briefs in a short time. Please try again later or WhatsApp me." }, "tooMany");
     }
     // Phone leads have no email: count earlier briefs that start with the same phone line instead.
     const recent = lead.phone
       ? await countSince(env.DB, "email", "", 10, "AND substr(brief, 1, length(?3)) = ?3", [phoneLine(lead.phone)])
       : await countSince(env.DB, "email", lead.email, 10);
     if (recent >= 2) {
-      return reply(request, 429, { ok: false, error: "I've already got your brief — I'll be in touch soon." }, PHONE_FORM_TEXT.alreadySent);
+      return reply(request, 429, { ok: false, error: "I've already got your brief — I'll be in touch soon." }, "alreadySent");
     }
   } catch (error) {
     console.error("rate limit check failed", error);
@@ -304,7 +303,7 @@ export async function handleLeadRequest(request, env, waitUntil) {
     }
   } catch (error) {
     console.error("lead insert failed", error);
-    return reply(request, 500, { ok: false, error: "Couldn't save your brief just now. Please try again, or email or WhatsApp me." }, PHONE_FORM_TEXT.notSaved);
+    return reply(request, 500, { ok: false, error: "Couldn't save your brief just now. Please try again, or email or WhatsApp me." }, "notSaved");
   }
 
   const isPreview = host !== "wayneomni.com" && host !== "www.wayneomni.com";

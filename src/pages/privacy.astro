@@ -1,16 +1,57 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
 import site from "../data/site.json";
+import { pixelId, updatedOn } from "../data/chatgpt-pixel";
 ---
-<BaseLayout title="Privacy Policy" noindex>
-  <article class="legal">
-    <span class="eyebrow">Legal · Draft for review</span><h1>Privacy Policy</h1>
-    <p class="legal-notice">This pre-launch draft must still be reviewed and completed with the final hosting providers and data processors before public launch.</p>
-    <h2>Information collected</h2><p>Wayne Omni may collect information you choose to provide through enquiry forms, project briefs or direct communication, together with limited technical data needed to operate and understand the website.</p>
-    <h2>How information may be used</h2><p>Information may be used to respond to enquiries, evaluate project fit, provide requested services, improve the website, maintain security and meet legal obligations.</p>
-    <h2>Project brief form</h2><p>When you send the project brief on the contact page, your name, email, company, website and message are stored securely in a Cloudflare D1 database, together with the page you sent it from, an approximate country and a one-way hashed version of your IP address used only to prevent spam. Cloudflare Turnstile may check that the submission comes from a person.</p><p>Your brief is emailed to Wayne, and a one-off copy is emailed to the address you entered, using the email provider Resend. An AI model (Cloudflare Workers AI) reads the brief to prepare an internal summary and a draft reply for Wayne. Wayne reviews every reply personally; no decision about you is made automatically and nothing AI-written is sent to you without his review. Form submissions are kept for up to 24 months unless you ask for them to be deleted sooner.</p>
-    <h2>Analytics</h2><p>The website uses Google Analytics 4 to understand how visitors use the site, for example which pages are viewed and when a form is submitted. Form contents and contact details are not sent to Google Analytics.</p>
-    <h2>Sharing and retention</h2><p>Personal information should only be shared with service providers required to operate the business or when legally required. It should be retained only as long as needed for the stated purpose.</p>
-    <h2>Your choices</h2><p>You may request access, correction or deletion of personal data where applicable by emailing <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
-  </article>
-</BaseLayout>
+<LegalPage
+  title="Privacy Policy"
+  description="How wayneomni.com handles your personal data, in brief, with a link to the full PDPA notice."
+  updated={updatedOn("2027-01-02", "en-GB")}
+>
+  <p>This page sums up how this website handles your personal data. The full details are in the <a href="/pdpa/">PDPA notice</a>, which is also in <a href="/pdpa/ms/" hreflang="ms" lang="ms">Bahasa Malaysia</a> and <a href="/pdpa/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>.</p>
+  <p>Wayne Omni is the public name of {site.legalName} (SSM {site.ssmNumber}), the business responsible for your data. On this page, “I” means Wayne, who runs it.</p>
+  <p class="legal-notice"><strong>In short:</strong> I use what you send to reply to you. Your enquiry is saved with Cloudflare and emailed to me, and an AI model writes me a summary. Some of this happens outside Malaysia. You can ask to see, correct or delete your data at any time.</p>
+
+  <h2>What I collect</h2>
+  <ul>
+    <li><strong>Contact form:</strong> your name, email address and message, plus any optional answers you give.</li>
+    <li><strong>Hardware store form (Chinese page):</strong> your name, WhatsApp number and shop area, plus the product you want to sell if you add it.</li>
+    <li><strong>Marketing team landing page form (English and Chinese):</strong> your name, WhatsApp number and what your business sells, plus your rough monthly ad budget if you add it.</li>
+    <li><strong>Added when you send any form:</strong> the date and time, your consent tick, the page you sent it from, how you first reached this website, your country, your browser type, and a scrambled (hashed) version of your IP address.</li>
+    <li><strong>WhatsApp, email, phone and Calendly:</strong> whatever you send or tell me there.</li>
+    <li><strong>When you browse:</strong> the pages you view, the buttons and links you click, and general details about your device and location. The <a href="/cookies/">Cookie Policy</a> lists what is saved in your browser.</li>
+  </ul>
+
+  <h2>Why I use it</h2>
+  <p>I use it to reply to you, arrange a call or meeting, prepare a proposal, do the work and keep business records if we work together. I also use it to {pixelId && "see which ads bring enquiries, "}block spam, improve the website and meet legal duties. Sending a form does not sign you up for a newsletter.</p>
+
+  <h2>How AI is used</h2>
+  <p>After you send a form, an AI model run by Cloudflare writes me a short summary, suggests a priority and drafts a reply. If you use the hardware store form or the marketing team landing page form, your WhatsApp number is not sent to the AI. I decide how to respond, and nothing the AI writes is sent to you before I have reviewed it.</p>
+
+  <h2>Who receives it</h2>
+  <ul>
+    <li><strong>Cloudflare</strong> hosts the website, stores enquiries, runs the AI model, forwards my email and measures page visits.</li>
+    <li><strong>Resend</strong> emails your enquiry to me. For the contact form, it also emails a copy to you.</li>
+    <li><strong>Google</strong> provides Google Analytics and the mailbox where I receive enquiries. Google explains <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how it uses information from sites that use its services</a>. What you type into a form is not sent to Google Analytics.</li>
+    {pixelId && <li><strong>OpenAI</strong> provides the ChatGPT Ads pixel, which shows me which ads on ChatGPT bring enquiries. It receives the page address, your IP address, details about your browser and device, its cookie IDs, whether a form was sent, whether a call was booked, and whether you tapped a WhatsApp, Calendly, phone or email link. What you type into a form is not sent to OpenAI. OpenAI also uses this data to run and improve its own services, under <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer">its own privacy policy</a>.</li>}
+    <li><strong>WhatsApp (Meta) and Calendly</strong> receive your data only if you choose to use them.</li>
+    <li><strong>Professional advisers or government authorities</strong> may receive it where this is needed for the purposes above or required by law.</li>
+  </ul>
+  <p>These providers run systems outside Malaysia. The <a href="/pdpa/">PDPA notice</a> explains what this means and what to do if you do not agree.</p>
+
+  <h2>How long I keep it</h2>
+  <p>I keep form enquiries for up to 24 months. You can ask me to delete yours sooner.</p>
+
+  <h2>Your choices and rights</h2>
+  <p>You can ask me to show you, correct or delete your data, to stop using it, or to stop sending you marketing. The <a href="/pdpa/">PDPA notice</a> lists all your rights, how long I have to answer, and how to complain to the Commissioner.</p>
+
+  <h2>Contact</h2>
+  <ul>
+    <li><strong>Contact person:</strong> Wayne, founder of Wayne Omni</li>
+    <li><strong>Phone and WhatsApp:</strong> <a href={`tel:${site.phoneE164}`}>{site.phone}</a></li>
+    <li><strong>Email:</strong> <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></li>
+  </ul>
+
+  <h2>Changes to this page</h2>
+  <p>When these practices change, I update this page and the date at the top.</p>
+</LegalPage>

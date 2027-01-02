@@ -11,7 +11,7 @@ The portal is private: no page on the public site links to it, and `public/_head
 | Section | What it controls | File |
 | --- | --- | --- |
 | Page SEO | Title and meta description of Home, About, AI Agents, AI Visibility, Services, Insights, Work, Contact | `src/data/pages.json` |
-| Services | Service page copy, plus SEO title / SEO description per service (incl. Google, Meta, TikTok Ads) | `src/content/services/*.md` |
+| Services | Service page copy, plus SEO title / SEO description per service (incl. Google, Meta, TikTok, ChatGPT Ads) | `src/content/services/*.md` |
 | Insights | Articles: category, dates, author, draft switch, SEO title / description, body | `src/content/insights/*.md` |
 | Site settings | Brand, contact, analytics IDs, show/hide portfolio | `src/data/site.json` |
 
@@ -35,7 +35,7 @@ Decap only shows a pull request in the queue when all of these are true:
    One article per pull request.
 
 The frontmatter must use the Insights fields above, with `category` set to one of:
-Google Ads, Meta Ads, TikTok Ads, SEO, Website Development, Lead Generation.
+Google Ads, Meta Ads, TikTok Ads, ChatGPT Ads, SEO, Website Development, Lead Generation.
 
 Example:
 

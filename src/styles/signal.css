@@ -115,7 +115,8 @@ body { font-family: var(--body); font-size: 17px; line-height: 1.55; color: var(
 .site-header.scrolled { background: transparent; box-shadow: none; border-color: transparent; backdrop-filter: none; }
 .brand { transition: opacity .3s ease, transform .3s ease; }
 .brand-wordmark { display: block; width: clamp(170px, 15vw, 240px); height: auto; }
-.site-header.scrolled .brand { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+/* Hides at once: a fade would leave the logo over the text that scrolls up behind it. It still fades back in at the top. */
+.site-header.scrolled .brand { opacity: 0; transform: translateY(-12px); pointer-events: none; transition-duration: 0s; }
 body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events: auto; }
 .desktop-nav {
   margin-left: auto;
@@ -139,14 +140,24 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 .nav-cta-target { width: 14px; height: 14px; flex: none; border-radius: 50%; border: 3px solid currentColor; box-shadow: inset 0 0 0 2px var(--white); background: currentColor; }
 .desktop-nav > .nav-cta[aria-current="page"], .nav-cta:hover, .nav-cta:focus-visible { background: var(--ink); color: var(--lime); }
 .nav-cta:hover .nav-cta-target { box-shadow: inset 0 0 0 2px var(--ink); }
-@media (prefers-reduced-motion: no-preference) { .nav-cta::before { background: var(--ink); } }
+/* The sweep layer covers the button on hover and focus, so its colour must suit the hover text colour. */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-cta::before { background: var(--ink); }
+  .menu-toggle::before { background: var(--lime); }
+}
 .menu-toggle { background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--pill); font: 500 .74rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
 @media (hover: hover) and (pointer: fine) and (min-width: 901px) {
   .menu-toggle { min-height: 50px; min-width: 76px; padding: 0 1.1rem; background: var(--white); color: var(--ink); border: 2px solid var(--ink); }
   .menu-toggle:hover { background: var(--lime); }
 }
+/* Six links, the CTA and the Menu button do not fit beside the logo here. The Menu button repeats the links, so it goes. */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (max-width: 1040px) {
+  body:not(.menu-open) .menu-toggle { display: none; }
+  body:not(.menu-open) .desktop-nav { margin-right: 0; }
+}
+/* Reduced motion: the header stays put instead of sliding away and back, so it keeps its ground and its logo. */
 @media (prefers-reduced-motion: reduce) {
-  .site-header { background: rgba(242,241,236,.96); }
+  .site-header, .site-header.scrolled { background: rgba(242,241,236,.96); pointer-events: auto; }
   .site-header.scrolled .brand { opacity: 1; transform: none; pointer-events: auto; }
 }
 
@@ -323,8 +334,8 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 .services-showcase.is-dark .service-rows, .services-showcase.is-dark .service-rows li { border-color: rgba(242,241,236,.22); }
 .services-showcase.is-dark .service-row { color: var(--paper); }
 .services-showcase.is-dark .service-row:hover, .services-showcase.is-dark .service-row:focus-visible { background: var(--lime); color: var(--ink); }
-.services-showcase.is-dark .service-row:hover .service-row-title { color: var(--ink); }
-.services-showcase.is-dark .service-row:hover .service-row-arrow { background: var(--ink); color: var(--lime); border-color: var(--ink); }
+.services-showcase.is-dark .service-row:is(:hover, :focus-visible) .service-row-title { color: var(--ink); }
+.services-showcase.is-dark .service-row:is(:hover, :focus-visible) .service-row-arrow { background: var(--ink); color: var(--lime); border-color: var(--ink); }
 .services-showcase-foot { padding: 2rem var(--pad) 0; display: flex; justify-content: flex-end; }
 .service-preview { position: fixed; z-index: 30; left: 0; top: 0; width: 260px; min-height: 300px; padding: 1.1rem; display: none; flex-direction: column; justify-content: space-between; background: var(--lime); color: var(--ink); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 10px 10px 0 var(--ink); pointer-events: none; opacity: 0; transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(-6deg) scale(.85); transition: opacity .2s ease, transform .35s cubic-bezier(.22,1,.36,1); }
 .service-preview.is-visible { opacity: 1; transform: translate3d(var(--px, 0), var(--py, 0), 0) rotate(-4deg) scale(1); }
@@ -388,7 +399,9 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 .footer-word svg { display: block; width: 100%; height: auto; }
 
 /* ---------- Page heroes ---------- */
-.page-hero { min-height: 74vh; padding-top: calc(92px + clamp(3rem, 9vw, 7rem)); background: var(--lime); color: var(--ink); border-bottom: 0; overflow: hidden; position: relative; }
+/* The header is fixed and floats over the hero, so the hero leaves room for it. A page that wants a tighter
+   hero sets --hero-top; overriding the padding itself would put the logo on top of the title. */
+.page-hero { --header-room: 92px; min-height: 74vh; padding-top: calc(var(--header-room) + var(--hero-top, clamp(3rem, 9vw, 7rem))); background: var(--lime); color: var(--ink); border-bottom: 0; overflow: hidden; position: relative; }
 .page-hero h1 { font: 800 clamp(2.8rem, 6.4vw, 7rem)/.94 var(--display); letter-spacing: -.035em; max-width: 13ch; margin: 1.4rem 0 1.8rem; }
 .page-hero > :is(h1, p) { max-width: min(13ch, calc(100% - clamp(150px, 22vw, 340px))); }
 .page-hero > p { max-width: min(62ch, calc(100% - clamp(150px, 22vw, 340px))); }
@@ -403,8 +416,26 @@ body.menu-open .site-header .brand { opacity: 1; transform: none; pointer-events
 /* Sticky bars sit under the floating header and slide up when it hides */
 .filters, .service-subnav, .insight-filter-shell { transition: top .35s cubic-bezier(.22,1,.36,1); }
 .filters { top: 88px; background: rgba(242,241,236,.96); border-bottom: 2px solid var(--ink); }
-body:has(.site-header.header-hidden) :is(.filters, .service-subnav, .insight-filter-shell) { top: 0 !important; }
+@media (prefers-reduced-motion: no-preference) { body:has(.site-header.header-hidden) :is(.filters, .service-subnav, .insight-filter-shell) { top: 0 !important; } }
 body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled { background: rgba(242,241,236,.96); }
+/* Where something stays at the top, jumps and keyboard focus stop below it (--top-room, --field-room).
+   Links use a margin: padding on html would move the page each time a link in the header gets focus.
+   Form fields need that padding, because browsers scroll to the text cursor and ignore the field's margin.
+   :where() adds no weight, so sections with their own scroll-margin-top keep it. */
+:where(html:has(.service-subnav, .insight-filter-shell)) { --top-room: 92px; }
+@media (prefers-reduced-motion: reduce) { :where(html) { --top-room: 132px; --field-room: 118px; } }
+/* The service and Insights bars stay at the top on computers and tablets. On phones, upright or sideways, they scroll away. */
+@media (min-width: 621px) and (min-height: 501px) {
+  .service-subnav, .insight-filter-shell { position: sticky; }
+  :where(html:has(.service-subnav)) { --top-room: 168px; }
+  :where(html:has(.insight-filter-shell)) { --top-room: 216px; }
+}
+:where(main, main [id]:not(input, select, textarea), main :is(a, button, summary, figure), .site-footer a) { scroll-margin-top: var(--top-room, 0); }
+html:has(main :is(input, select, textarea):focus) { scroll-padding-top: var(--field-room, auto); }
+/* Links in the sticky bars only need to clear the header. */
+:where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 0px; }
+@media (prefers-reduced-motion: reduce) { :where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 76px; } }
+@media (prefers-reduced-motion: reduce) and (min-width: 901px) { :where(html) { --field-room: 134px; } :where(.service-subnav, .insight-filter-shell) :where(a, button) { --top-room: 92px; } }
 .filters button { border: 2px solid var(--ink); border-radius: var(--pill); font: 600 .8rem/1 var(--body); letter-spacing: 0; text-transform: none; padding: .7rem 1rem; }
 .filters button.active { background: transparent; color: var(--ink); }
 .motion-filter-pill { background: var(--lime); border: 2px solid var(--ink); border-radius: var(--pill); }
@@ -498,7 +529,7 @@ body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled
 .brief-success h3 { margin: .9rem 0 .8rem; font: 800 clamp(1.9rem, 3.4vw, 3.2rem)/1 var(--display); letter-spacing: -.04em; max-width: 14ch; }
 .brief-success p { max-width: 44ch; line-height: 1.7; margin: 0 0 1.6rem; }
 .brief-success-mark { position: absolute; top: clamp(1.2rem, 3vw, 2rem); right: clamp(1.2rem, 3vw, 2rem); width: 58px; height: 58px; display: grid; place-content: center; border-radius: 50%; background: var(--ink); color: var(--lime); font-size: 1.6rem; font-weight: 800; }
-.brief-success .button.primary { background: var(--ink); color: var(--lime); }
+.brief-success .button.primary:not(:hover, :focus-visible) { background: var(--ink); color: var(--lime); }
 @keyframes brief-success-in { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .brief-success { animation: none; } }
 @media (max-width: 600px) { .brief-success-mark { position: static; width: 48px; height: 48px; margin-bottom: 1rem; } .brief-success { box-shadow: 6px 6px 0 var(--ink); } }
@@ -554,7 +585,8 @@ body:has(.filters, .service-subnav, .insight-filter-shell) .site-header.scrolled
   .value-row:nth-child(2) .value-word { text-align: left; }
   .client-chips { grid-template-columns: 1fr; }
   .filters, .service-subnav { top: 76px; }
-  .page-hero, .case-hero { padding-top: calc(76px + 3rem); }
+  .page-hero { --header-room: 76px; padding-top: calc(var(--header-room) + var(--hero-top, 3rem)); }
+  .case-hero { padding-top: calc(76px + 3rem); }
   .page-hero::after { width: 46vw; right: -16vw; top: 10%; opacity: .35; }
   .page-hero > :is(h1, p) { max-width: 100%; }
 }

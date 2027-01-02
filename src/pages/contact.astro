@@ -9,6 +9,7 @@ const serviceOptions = [
   { slug: "google-ads", label: "Google Ads" },
   { slug: "meta-ads", label: "Meta Ads" },
   { slug: "tiktok-ads", label: "TikTok Ads" },
+  { slug: "chatgpt-ads", label: "ChatGPT Ads" },
   { slug: "paid-media", label: "Paid Media (Multi-channel)" },
   { slug: "landing-pages", label: "Landing Pages" },
   { slug: "website-development", label: "Website Development" },
@@ -77,7 +78,7 @@ const serviceOptions = [
         </div>
         <div class="form-field">
           <label for="brief-area">Area you serve</label>
-          <input id="brief-area" name="area" type="text" maxlength="80" placeholder="e.g. Klang Valley, Penang, all Malaysia" />
+          <input id="brief-area" name="area" type="text" maxlength="80" placeholder="e.g. one city or nationwide" />
         </div>
         <div class="form-field form-field-wide">
           <label for="brief-spend">Current monthly ad spend</label>
@@ -159,15 +160,17 @@ const serviceOptions = [
         <div><span>Duration</span><strong>30 minutes</strong></div>
         <div><span>Useful for</span><strong>Growth goals · Channel mix · Custom scope</strong></div>
       </div>
-      <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="View available meeting times on Calendly (opens in a new tab)" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="contact_page">
+      <a class="button primary" href={site.bookingUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_calendly" data-ga-method="calendly" data-ga-location="contact_page">
         View available times <span aria-hidden="true">↗</span>
       </a>
-      <p class="schedule-note">Your Calendly booking page will open in a new tab.</p>
+      <p class="schedule-note">Calendly’s booking window opens on this page.</p>
     </aside>
   </section>
 </BaseLayout>
 
 <script>
+  import { trackSavedLead } from "../scripts/track-saved-lead";
+
   type TurnstileApi = { render: (el: HTMLElement, opts: Record<string, unknown>) => string; reset: (id?: string) => void; getResponse: (id?: string) => string | undefined };
   type BriefWindow = Window & { turnstile?: TurnstileApi; gtag?: (...args: unknown[]) => void; __onTurnstileLoad?: () => void };
   const w = window as BriefWindow;
@@ -248,7 +251,7 @@ const serviceOptions = [
           headers: { "content-type": "application/json", accept: "application/json" },
           body: JSON.stringify(data),
         });
-        const result = await response.json().catch(() => ({ ok: false, error: "" })) as { ok?: boolean; error?: string; copy?: boolean; fields?: Record<string, string> };
+        const result = await response.json().catch(() => ({ ok: false, error: "" })) as { ok?: boolean; id?: string; error?: string; copy?: boolean; fields?: Record<string, string> };
         if (!response.ok || !result.ok) {
           const fieldName = result.fields ? Object.keys(result.fields)[0] : "";
           const field = fieldName ? form.querySelector<HTMLElement>(`[name="${fieldName}"]`) : null;
@@ -257,6 +260,7 @@ const serviceOptions = [
         }
 
         w.gtag?.("event", "generate_lead", { form_name: "project_brief", method: "website_form", page_location: window.location.href });
+        trackSavedLead(result.id);
         const firstName = (data.name || "").split(/\s+/)[0];
         if (success) {
           const nameSlot = success.querySelector<HTMLElement>("[data-success-name]");

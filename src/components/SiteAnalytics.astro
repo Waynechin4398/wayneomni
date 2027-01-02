@@ -1,5 +1,6 @@
 ---
-// GA4 tag + first-touch source, shared by BaseLayout and LandingLayout. Goes inside <head>.
+// GA4 tag, first-touch source and ChatGPT Ads pixel, shared by BaseLayout and LandingLayout. Goes inside <head>.
+import { pixelId } from "../data/chatgpt-pixel";
 ---
 <!-- Google tag (gtag.js) -->
 <script is:inline>
@@ -58,3 +59,31 @@
     }, true);
   })();
 </script>
+{pixelId && (
+  <script is:inline>
+    // ChatGPT Ads pixel: runs in a hidden page of its own, see src/pages/chatgpt-pixel.astro. Production only. To test
+    // somewhere else, add ?chatgpt_pixel_test=1 to the address.
+    (function(){
+      if (!/^(www\.)?wayneomni\.com$/.test(location.hostname) && !/[?&]chatgpt_pixel_test=1(&|$)/.test(location.search)) return;
+      window.chatgptPixel = []; // calls wait here until the hidden page is ready
+      var frame = document.createElement('iframe');
+      frame.src = '/chatgpt-pixel/' + location.search; // the ad click ID arrives in the landing page's address
+      frame.title = 'ChatGPT Ads pixel';
+      frame.hidden = true;
+      // After load, so it cannot slow the page. Outside <body>, so it stays when ClientRouter swaps the page.
+      window.addEventListener('load', function(){ document.documentElement.append(frame); }, { once: true });
+
+      // Taps on a contact link, one of each kind until the page is reloaded. They have names of their own, apart from "lead_created":
+      // a tap shows interest, not a message or a booking. Booked calls are counted in scripts/calendly-popup.ts. The link
+      // itself is not passed on, because a calculator puts the visitor's figures in it.
+      var kinds = { 'wa.me': 'whatsapp_click', 'calendly.com': 'book_call_click', 'tel:': 'phone_click', 'mailto:': 'email_click' };
+      document.addEventListener('click', function(event){
+        var link = event.target.closest && event.target.closest('a[href]');
+        var kind = link && (kinds[link.hostname] ? link.hostname : link.protocol);
+        if (!kinds[kind]) return;
+        window.chatgptPixel.push(['measure', 'custom', { type: 'custom' }, { custom_event_name: kinds[kind] }]);
+        delete kinds[kind];
+      });
+    })();
+  </script>
+)}

@@ -154,7 +154,7 @@ Not by itself. More budget buys more clicks, often at a similar or slightly high
 
 ### Can Wayne Omni help lower my cost per lead?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is custom-scoped around your campaigns, with your ad budget paid directly to Google from your own account. AI agents review search terms, locations and lead quality daily, and Wayne approves every change before it goes live.
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is planned around your campaigns. If you have your own account, Google bills you directly; if you don't, Wayne Omni pays Google and shows you the invoices. AI agents review search terms, locations and lead quality daily, and Wayne approves every change before it goes live.
 
 ---
 

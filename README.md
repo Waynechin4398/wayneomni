@@ -39,6 +39,12 @@ The content schemas live in `src/content.config.ts`. Case-study metrics require 
 
 After changing a heading, run `node scripts/hardware-store-check.mjs` on a fresh build. It reports characters missing from the heading font; `scripts/build-landing-fonts.sh` rebuilds it.
 
+## Pricing page
+
+`/pricing/` shows the paid ads service fees. Every amount on the page, its meta description and its structured data comes from `src/data/pricing.json`. Change prices there only. The annual plan figures are calculated from the monthly fees and `annualSaving`, the percentage a client saves by paying the service fee for a full year upfront. Landing pages, websites and SEO Management are quoted separately and have no public prices.
+
+The same file holds the ad platform names shown on the cards and in the "Platforms & setup" section (`platforms`), the ticked list of included services (`services`), what is listed as quoted separately beside it (`quotedSeparately`), the ad spend amounts in the worked examples (`examples`) and the amounts in the ad spend picker (`picker`). The Monthly / Annual switch and the picker are plain radio buttons and CSS, so they work without JavaScript.
+
 ## Quality checks
 
 ```sh
@@ -70,6 +76,16 @@ Hosted login uses GitHub OAuth through the Cloudflare Pages Functions in `functi
 ## Analytics and launch placeholders
 
 Analytics identifiers, SSM number, business address and final contact destinations are intentionally blank in `src/data/site.json`. Confirm the real values, complete legal review and configure consent before enabling non-essential analytics or advertising tags.
+
+## ChatGPT Ads pixel
+
+Off until `analytics.chatgptPixel` in `src/data/site.json` holds the Pixel ID from Ads Manager. `chatgptPixelDate` is the go-live day (YYYY-MM-DD). The ID turns on the script and the pixel text on `/cookies/`, `/privacy/` and the three `/pdpa/` pages in the same deploy.
+
+- The pixel runs in a hidden page, `/chatgpt-pixel/`, and not in the layouts. OpenAI's script reads the forms on its own page and sends hashed names, emails and phone numbers. That is on by default outside Japan, so keep it away from forms.
+- `trackSavedLead()` sends one `lead_created` when `/api/lead` returns an id. Call it in any new form that saves a lead.
+- A tap on a WhatsApp, Calendly, phone or email link sends the custom event `whatsapp_click`, `book_call_click`, `phone_click` or `email_click`. It goes by the link's address, so new links need nothing extra. A tap is not a message or a booking. OpenAI can report custom events but cannot optimise a campaign for them.
+- Calendly links open Calendly's pop-up on the page (`src/scripts/calendly-popup.ts`). A call booked there sends one `appointment_scheduled`. A call booked in a separate Calendly tab cannot be counted.
+- Only `wayneomni.com` and `www.wayneomni.com` send anything. To test a build that has an ID on another host, add `?chatgpt_pixel_test=1` to the address. That sends real events to OpenAI.
 
 ## AI-assisted content
 

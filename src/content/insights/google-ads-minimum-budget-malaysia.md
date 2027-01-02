@@ -32,7 +32,7 @@ There is **no official minimum**. In practice:
 - **RM1,500 a month or more** (about RM50 a day) is where most Malaysian SMEs start getting enough clicks for the campaign to learn within one to two months.
 - **Competitive industries** in the Klang Valley, such as legal, finance, aesthetics and B2B, usually need more, because each click costs more.
 
-This is ad spend only, paid directly to Google. Management fees are separate; see [how much Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/).
+This is ad spend only, which is what Google charges for clicks. Management fees are separate; see [how much Google Ads management costs in Malaysia](/insights/google-ads-management-cost-malaysia/).
 
 ## How Google Ads budgets actually work
 
@@ -119,7 +119,7 @@ Google bills your payment method either automatically after costs build up or fr
 
 ### Should the management fee come out of my ad budget?
 
-No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. With Wayne Omni's [Google Ads management](/services/google-ads/), your ad spend is always paid directly to Google from your own account, and management is quoted separately in writing based on scope.
+No. Keep them separate. Your ad budget is paid to Google; the management fee is paid to whoever runs the account. Wayne Omni's [Google Ads management](/services/google-ads/) has a separate [service fee](/pricing/) based on your total monthly ad spend. If you have your own account, Google bills you directly for the ads; if you don't, Wayne Omni pays Google and shows you the invoices.
 
 ### How long should I test before deciding if Google Ads works?
 

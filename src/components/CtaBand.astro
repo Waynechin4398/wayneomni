@@ -9,6 +9,9 @@ interface Props {
   serviceId?: string;
   growthCheck?: boolean;
   showCalculator?: boolean;
+  /** With a location, the band shows a "Contact me" and a WhatsApp button, both tracked under it. */
+  contactLocation?: string;
+  contactHref?: string;
 }
 
 const {
@@ -18,6 +21,8 @@ const {
   serviceId,
   growthCheck = false,
   showCalculator = false,
+  contactLocation,
+  contactHref = "/contact/",
 } = Astro.props;
 const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
 ---
@@ -61,6 +66,11 @@ const ctaLocation = serviceId ? `service_${serviceId}_final` : "site_cta";
           Estimate your ad budget <span>↗</span>
         </a>
       )}
+    </div>
+  ) : contactLocation ? (
+    <div class="cta-actions">
+      <a class="button light-button" href={contactHref} data-ga-event="contact_cta" data-ga-method="contact_form" data-ga-location={contactLocation}>Contact me <span>↗</span></a>
+      <a class="button cta-secondary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer" data-ga-event="contact_whatsapp" data-ga-method="whatsapp" data-ga-location={contactLocation}>Message on WhatsApp <span>↗</span></a>
     </div>
   ) : (
     <a class="button light-button" href="/contact">Get my lead plan <span>↗</span></a>

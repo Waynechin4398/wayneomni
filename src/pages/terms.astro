@@ -1,25 +1,43 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
 import site from "../data/site.json";
 ---
-<BaseLayout title="Terms & Conditions" noindex>
-  <article class="legal">
-    <span class="eyebrow">Legal · Draft for review</span><h1>Terms &amp; Conditions</h1>
-    <p class="legal-notice">This is a pre-launch content draft, not legal advice. Final commercial terms and governing details must still be reviewed before public launch.</p>
-    <h2>Business identity</h2><p>This website is operated by {site.legalName}, registered in Malaysia under SSM number {site.ssmNumber}. Enquiries may be directed to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
-    <h2>Website information</h2><p>Content on this website is provided for general information about Wayne Omni services. It does not constitute a guarantee of marketing, search ranking, financial or business outcomes.</p>
-    <h2>Project &amp; ongoing engagements</h2><p>Every paid engagement — including Paid Ads management, SEO Management, AI Visibility, landing pages, websites or custom lead generation — is governed by a separate written proposal or agreement describing scope, fees, deliverables, responsibilities, timing, intellectual property and acceptance criteria.</p>
-    <h2 id="service-terms">Working principles for client engagements</h2>
-    <p>These points summarise how Wayne Omni engagements typically run. The written agreement for each client sets out the exact scope, fees and terms, and takes priority over this summary.</p>
-    <ul>
-      <li><strong>Written scope before work starts.</strong> Fees, deliverables, billing schedule and notice terms are agreed in writing before launch.</li>
-      <li><strong>Ad budgets and platform accounts.</strong> Advertising budgets paid to Google, Meta, TikTok or LinkedIn are billed directly by the relevant platform unless otherwise agreed in writing. Client ad accounts, websites, analytics, Search Console and customer data remain in the client’s own name.</li>
-      <li><strong>Lead definitions and measurement.</strong> Where lead tracking applies, both parties agree in writing on what counts as a qualified enquiry so reporting reflects real business activity rather than clicks alone.</li>
-      <li><strong>Client responsibilities.</strong> Timely feedback, access to necessary accounts, prompt follow-up on enquiries and sales closing stay with the client’s team. Wayne Omni commits to transparent execution and honest reporting, not guaranteed rankings, AI mentions or sales revenue.</li>
-      <li><strong>Data handling.</strong> Leads and customer data belonging to the client are handled in line with Malaysia’s Personal Data Protection Act (PDPA).</li>
-    </ul>
-    <h2>Portfolio content</h2><p>Project descriptions are intended to explain relevant experience. Client assets, names and results should only be published with appropriate rights and permission.</p>
-    <h2>Availability and changes</h2><p>The website and its content may be changed, suspended or withdrawn without notice. Reasonable care will be taken, but uninterrupted availability is not guaranteed.</p>
-    <h2>Third-party services</h2><p>Links or integrations may lead to third-party services governed by their own terms and privacy practices.</p>
-  </article>
-</BaseLayout>
+<LegalPage
+  title="Terms & Conditions"
+  description="Terms for using wayneomni.com, and how Wayne Omni usually works with clients."
+  updated="2 January 2027"
+>
+  <p class="legal-notice"><strong>In short:</strong> this website gives general information, not guarantees. If you become a client, a written agreement sets the exact scope, fees and terms.</p>
+
+  <h2>Who runs this website</h2>
+  <p>This website is operated by {site.legalName}, registered in Malaysia under SSM number {site.ssmNumber}. Wayne Omni is its public name. Send enquiries to <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+
+  <h2>Information on this website</h2>
+  <p>The content here is general information about Wayne Omni services. It does not guarantee any marketing, search ranking, financial or business result.</p>
+
+  <h2>Paid work</h2>
+  <p>Every paid engagement has its own written proposal or agreement. This includes Paid Ads management, SEO Management, AI Visibility, landing pages, websites and custom lead generation. The document covers scope, fees, deliverables, responsibilities, timing, intellectual property and acceptance criteria.</p>
+
+  <h2 id="service-terms">How client work usually runs</h2>
+  <p>These points are a summary. Each client’s written agreement sets the exact scope, fees and terms, and takes priority over this summary.</p>
+  <ul>
+    <li><strong>Written scope before work starts.</strong> Fees, deliverables, billing schedule and notice terms are agreed in writing before launch.</li>
+    <li><strong>Ad budgets and accounts.</strong> For Google, Meta, TikTok and LinkedIn, if the client has their own ad account, the platform bills the client directly; if the client has no ad account, the ads run without a client-owned account and Wayne Omni pays the platform. For ChatGPT Ads, the client opens and owns the ad account in their company’s name (with Wayne Omni’s help if needed) and pays OpenAI directly. The written agreement sets how the budget is handled in each case. Ad accounts the client owns, websites, analytics, Search Console and customer data stay in the client’s own name.</li>
+    <li><strong>What counts as a lead.</strong> Where leads are tracked, both sides agree in writing on what counts as a qualified enquiry, so reports reflect real business activity and not just clicks.</li>
+    <li><strong>What the client does.</strong> The client’s team gives timely feedback and access to the accounts needed, follows up enquiries promptly and closes the sales.</li>
+    <li><strong>What Wayne Omni commits to.</strong> Transparent work and honest reporting. Rankings, AI mentions and sales revenue are not guaranteed.</li>
+    <li><strong>Client data.</strong> Leads and customer data that belong to the client are handled in line with Malaysia’s Personal Data Protection Act (PDPA).</li>
+  </ul>
+
+  <h2>Project examples</h2>
+  <p>Project descriptions are there to explain relevant experience. Client assets, names and results should only be published with the right permission.</p>
+
+  <h2>Availability and changes</h2>
+  <p>This website and its content may be changed, suspended or withdrawn without notice. Wayne Omni takes reasonable care, but does not guarantee that the website will always be available.</p>
+
+  <h2>Other companies’ services</h2>
+  <p>Some links and tools lead to services run by other companies. Their own terms and privacy practices apply.</p>
+
+  <h2>Your personal data</h2>
+  <p>The <a href="/privacy/">Privacy Policy</a>, <a href="/cookies/">Cookie Policy</a> and <a href="/pdpa/">PDPA notice</a> explain how this website handles your data.</p>
+</LegalPage>

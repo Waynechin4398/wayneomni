@@ -158,7 +158,7 @@ Many B2B buyers search during office hours. Check your data after a month; if we
 
 ### Can Wayne Omni run Google Ads for my B2B company?
 
-Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is custom-scoped around your B2B offer, target regions and sales cycle, with your ad budget paid directly to Google from your own account. AI agents check search terms, negatives and lead quality daily, and Wayne approves every change. If you want a multi-channel B2B approach combining Search, LinkedIn and SEO, [request a custom plan](/contact/?service=google-ads).
+Yes. Wayne Omni's [Google Ads management](/services/google-ads/) is planned around your B2B offer, target regions and sales cycle. If you have your own account, Google bills you directly; if you don't, Wayne Omni pays Google and shows you the invoices. AI agents check search terms, negatives and lead quality daily, and Wayne approves every change. If you want a multi-channel B2B approach combining Search, LinkedIn and SEO, [request a custom plan](/contact/?service=google-ads).
 
 ---
 

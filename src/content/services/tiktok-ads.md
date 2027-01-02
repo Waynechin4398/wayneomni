@@ -3,10 +3,10 @@ title: TikTok Ads
 number: "03"
 group: Acquire
 parent: paid-media
-seoTitle: TikTok Ads Management Malaysia — Lead Gen & TikTok Shop
-seoDescription: TikTok Ads for Malaysian brands and sellers. In-feed, Spark Ads, lead generation and TikTok Shop GMV Max, measured against real sales, not only platform ROI.
+seoTitle: TikTok Ads Management — Lead Gen & TikTok Shop
+seoDescription: TikTok Ads for brands and sellers. In-feed, Spark Ads, lead generation and TikTok Shop GMV Max, measured against real sales, not only platform ROI.
 short: Reach buyers on TikTok with creative that feels native, and measure what it really sells.
-intro: TikTok Ads Manager and TikTok Shop campaigns for Malaysian brands, from Spark Ads and lead generation to GMV Max, with creative built for the feed and results checked against real sales.
+intro: TikTok Ads Manager and TikTok Shop campaigns for brands and sellers, from Spark Ads and lead generation to GMV Max, with creative built for the feed and results checked against real sales.
 painPoints:
   - Ads look like ads, so people scroll past in the first second.
   - TikTok reports strong ROI, but it is unclear how much of it would have sold anyway through organic or affiliate content.
@@ -23,7 +23,7 @@ solutions:
     description: Platform results are compared with organic and affiliate sales, and holdout tests are used where the budget allows, so you see what the ads added.
 idealFor:
   - TikTok Shop sellers and ecommerce brands
-  - Consumer brands targeting younger Malaysian audiences
+  - Consumer brands targeting younger audiences
   - Service businesses testing TikTok lead generation
   - Brands with creators or in-house video capacity
 outcomes:
@@ -36,12 +36,13 @@ deliverables:
   - Pixel and events setup
   - Campaign structure for leads, traffic or TikTok Shop
   - Creative and creator testing plan
+  - Ad images and ad video editing
   - Spark Ads workflow
   - Weekly optimisation notes and monthly report
 faqs:
-  - question: How is TikTok Ads management scoped and quoted?
-    answer: Management is quoted in writing based on your campaign goals (lead generation, traffic or TikTok Shop), creative testing volume and tracking setup. Your ad spend is paid directly to TikTok from your own account.
-  - question: Is TikTok Ads worth it for a service business in Malaysia?
+  - question: How much does TikTok Ads management cost?
+    answer: I charge a service fee based on your total monthly ad spend across all platforms, plus a one-time account setup fee. The amounts are on the Pricing page. If you have your own ad account, TikTok bills you directly. If you don't, I pay TikTok and show you TikTok's invoices.
+  - question: Is TikTok Ads worth it for a service business?
     answer: It can be, especially for consumer services with a visual story. TikTok is better at creating interest than capturing people already searching, so it often works alongside Google Search rather than replacing it. I usually recommend a small, well-tracked test first.
   - question: What is the difference between Spark Ads and normal ads?
     answer: Spark Ads promote an existing TikTok post from your account or a creator's, keeping its likes and comments. Normal in-feed ads are uploaded only as ads. Spark Ads often feel more native, but need the post owner's authorisation.
@@ -50,7 +51,7 @@ faqs:
   - question: Can you guarantee viral results or ROAS?
     answer: No. Reach and sales depend on creative, product, price and timing. I commit to structured testing and honest measurement.
   - question: Who owns the TikTok accounts?
-    answer: You do. Ads Manager, Business Center and TikTok Shop stay in your name, and I work through access you can remove.
+    answer: Accounts you already have are yours. Your Ads Manager, Business Center and TikTok Shop stay in your name, and I work through access you can remove. If you don't have an ad account, the ads run without a client-owned one, as agreed in writing before the work starts.
 process:
   - title: Audit account and content
     description: Review Ads Manager, Pixel or Shop setup, past videos and what has already worked organically.
